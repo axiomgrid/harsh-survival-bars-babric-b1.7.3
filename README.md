@@ -53,7 +53,7 @@ $env:JAVA_HOME = (Get-ChildItem ".gradle-local\jdk17" -Directory | Select-Object
 $env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
 .\.gradle-local\gradle-8.10.2\bin\gradle.bat build --no-daemon
 ```
-Copy `build/libs/hardcore-survival-bars-b1.7.3-1.0.0.jar` into your Babric Beta 1.7.3 `mods/` folder alongside **StationAPI**.
+Copy `build/libs/harsh-survival-bars-b1.7.3-1.0.0.jar` into your Babric Beta 1.7.3 `mods/` folder alongside **StationAPI**.
 
 ## Formal Verification (Lean 4)
 A 4-layer, dependency-free Lean 4 formal specification of HSB's gameplay invariants lives in [`formal/`](formal/README.md) (`HSB/State.lean` → `HSB/Transitions.lean` → `HSB/Lemmas/` → `HSB/Specs/`). Run `lake build` inside `formal/` to verify all cross-feature contracts.

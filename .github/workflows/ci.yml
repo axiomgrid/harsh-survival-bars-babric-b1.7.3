@@ -31,7 +31,7 @@ jobs:
       - name: Upload built mod jar
         uses: actions/upload-artifact@v4
         with:
-          name: hardcore-survival-bars-jar
+          name: harsh-survival-bars-jar
           path: build/libs/*.jar
 
   verify-lean4:

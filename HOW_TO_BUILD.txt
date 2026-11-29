@@ -2,7 +2,7 @@
 HOW TO COMPILE THE .JAR ON WINDOWS (WITHOUT GRADLE 9.8.1 ERRORS)
 ====================================================================
 
-1. Extract this ZIP folder anywhere on your PC (e.g. Downloads\hardcore-survival-bars).
+1. Extract this ZIP folder anywhere on your PC (e.g. Downloads\harsh-survival-bars).
 2. Open PowerShell inside this extracted folder:
    - Hold Shift + Right-Click in the empty space of the folder -> "Open PowerShell window here" or "Open in Terminal"
 3. Copy and paste this single PowerShell command and press Enter:
@@ -10,4 +10,4 @@ HOW TO COMPILE THE .JAR ON WINDOWS (WITHOUT GRADLE 9.8.1 ERRORS)
 Invoke-WebRequest -Uri "https://services.gradle.org/distributions/gradle-8.10.2-bin.zip" -OutFile "gradle8.zip"; Expand-Archive -Path "gradle8.zip" -DestinationPath ".gradle-local" -Force; .\.gradle-local\gradle-8.10.2\bin\gradle.bat build --no-daemon
 
 4. Once it prints BUILD SUCCESSFUL, your compiled mod jar will be located at:
-   build\libs\hardcore-survival-bars-b1.7.3-1.0.0.jar
+   build\libs\harsh-survival-bars-b1.7.3-1.0.0.jar

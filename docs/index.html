@@ -927,20 +927,16 @@
       <div class="dl-banner">
         <div>
           <div style="font-size:1.08rem; font-weight:800; color:#f8fafc;">
-            hardcore-survival-bars-b1.7.3-1.0.0.jar
+            harsh-survival-bars-b1.7.3-1.0.0.jar
           </div>
           <div style="font-size:0.87rem; color:#cbd5e1; margin-top:2px;">
             Universal Client &amp; Dedicated Server jar &bull; Minecraft Beta 1.7.3 (Babric + StationAPI)
           </div>
           <div class="dl-meta">
             <span class="pill green">Version 1.0.0</span>
-            <span class="pill blue">148.5 KB (152,032 bytes)</span>
+            <span class="pill blue">Universal Client &amp; Server</span>
             <span class="pill amber">Requires Java 17</span>
             <span class="pill purple">StationAPI 2.0.0-alpha.3+</span>
-          </div>
-          <div style="margin-top:8px; font-size:0.78rem; color:var(--muted);">
-            SHA-256: <code id="jar-sha256" style="font-size:0.75rem;">dfdb6685169f999164b2c3921f67f3efb83d8c406ee3e32b225fb97ed0324a0e</code>
-            <button type="button" class="copy-btn" data-copy="jar-sha256" style="position:static; margin-left:6px; padding:2px 8px;">Copy</button>
           </div>
         </div>
         <a class="dl-btn" href="https://modrinth.com/mod/harsh-survival-bars" target="_blank" rel="noopener" style="padding:12px 22px; font-size:0.96rem;">
@@ -958,7 +954,7 @@
             <li>Install <strong>Java 17</strong> (Adoptium / Temurin 17) and <a class="ext-link" href="https://prismlauncher.org/" target="_blank" rel="noopener">Prism Launcher</a> (or MultiMC).</li>
             <li>Download the official <strong>Babric Beta 1.7.3</strong> instance zip from <a class="ext-link" href="https://babric.github.io/" target="_blank" rel="noopener">babric.github.io</a> and import it via <em>Add Instance &rarr; Import</em>.</li>
             <li>Download <strong>StationAPI</strong> (<code>2.0.0-alpha.3</code> or newer for Beta 1.7.3) from <a class="ext-link" href="https://modrinth.com/mod/stationapi" target="_blank" rel="noopener">Modrinth</a> and place it into the instance's <code>mods/</code> folder.</li>
-            <li>Download HSB from <a class="ext-link" href="https://modrinth.com/mod/harsh-survival-bars" target="_blank" rel="noopener">Modrinth</a> (or click <strong>Download on Modrinth</strong> above) and drop <code>hardcore-survival-bars-b1.7.3-1.0.0.jar</code> into the same <code>mods/</code> folder alongside StationAPI.</li>
+            <li>Download HSB from <a class="ext-link" href="https://modrinth.com/mod/harsh-survival-bars" target="_blank" rel="noopener">Modrinth</a> (or click <strong>Download on Modrinth</strong> above) and drop <code>harsh-survival-bars-b1.7.3-1.0.0.jar</code> into the same <code>mods/</code> folder alongside StationAPI.</li>
             <li>Open <em>Edit Instance &rarr; Settings &rarr; Java</em>, select your <strong>Java 17</strong> executable, and click <strong>Launch</strong>!</li>
           </ol>
         </div>
@@ -970,8 +966,8 @@
           </div>
           <ol class="step-list">
             <li>Create a <strong>Babric Beta 1.7.3</strong> dedicated server (via the Babric server installer) running on <strong>Java 17</strong>.</li>
-            <li>Drop <strong>StationAPI</strong> and <code>hardcore-survival-bars-b1.7.3-1.0.0.jar</code> into the server's <code>mods/</code> folder (exact same universal <code>.jar</code> as the client).</li>
-            <li>Make sure <strong>every connecting player</strong> also has Babric + StationAPI + <code>hardcore-survival-bars-b1.7.3-1.0.0.jar</code> installed in their client <code>mods/</code> folder.</li>
+            <li>Drop <strong>StationAPI</strong> and <code>harsh-survival-bars-b1.7.3-1.0.0.jar</code> into the server's <code>mods/</code> folder (exact same universal <code>.jar</code> as the client).</li>
+            <li>Make sure <strong>every connecting player</strong> also has Babric + StationAPI + <code>harsh-survival-bars-b1.7.3-1.0.0.jar</code> installed in their client <code>mods/</code> folder.</li>
             <li>Start the server: HSB locks Hard difficulty and auto-creates the initial shared world checkpoint at <code>&lt;world&gt;/hsb_saves/sleep_save/</code>.</li>
             <li><strong>Co-op Rules:</strong> Everyone online must sleep in a <strong>Bed on the same night</strong> to update the shared checkpoint. If <em>any</em> player dies, the server broadcasts a 3-second warning and hot-rolls the entire world back automatically!</li>
           </ol>
@@ -1027,7 +1023,7 @@
             </tr>
             <tr>
               <td>Mod fails dependency check for <code>stationapi</code></td>
-              <td>Make sure <strong>StationAPI 2.0.0-alpha.3+</strong> is placed inside the same <code>mods/</code> folder as <code>hardcore-survival-bars-b1.7.3-1.0.0.jar</code>.</td>
+              <td>Make sure <strong>StationAPI 2.0.0-alpha.3+</strong> is placed inside the same <code>mods/</code> folder as <code>harsh-survival-bars-b1.7.3-1.0.0.jar</code>.</td>
             </tr>
             <tr>
               <td>Right-clicking a Water Bucket places water instead of drinking</td>
@@ -1489,7 +1485,7 @@
 $env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
 .\.gradle-local\gradle-8.10.2\bin\gradle.bat build --no-daemon</pre>
           </div>
-          <p style="font-size:0.84rem; color:var(--muted);">Output: <code>build/libs/hardcore-survival-bars-b1.7.3-1.0.0.jar</code></p>
+          <p style="font-size:0.84rem; color:var(--muted);">Output: <code>build/libs/harsh-survival-bars-b1.7.3-1.0.0.jar</code></p>
         </div>
         <div class="card">
           <div class="card-title" style="margin-bottom:6px;">Verify Lean 4 Formal Specs</div>
