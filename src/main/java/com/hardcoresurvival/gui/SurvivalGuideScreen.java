@@ -167,7 +167,7 @@ public class SurvivalGuideScreen extends Screen {
 
         this.drawCenteredTextWithShadow(
                 this.textRenderer,
-                "\u00a7eHSB (Hardcore Survival Bars) \u00a77- Guide (" + (this.currentPage + 1) + "/" + PAGE_TITLES.length + ")",
+                "\u00a7eHSB (Harsh Survival Bars) \u00a77- Guide (" + (this.currentPage + 1) + "/" + PAGE_TITLES.length + ")",
                 centerX,
                 10,
                 0xFFFFFF

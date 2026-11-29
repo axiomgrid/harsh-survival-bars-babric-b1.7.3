@@ -271,7 +271,7 @@ public final class SaveSlotManager {
         }
         props.setProperty("tag", sanitizeTag(newTag));
         try (OutputStream out = new FileOutputStream(metaFile)) {
-            props.store(out, "Hardcore Survival Bars Sleep Checkpoint");
+            props.store(out, "Harsh Survival Bars Sleep Checkpoint");
             return null;
         } catch (IOException e) {
             return "Failed to save tag: " + e.getMessage();

@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to **HSB (Hardcore Survival Bars)** for Minecraft Beta 1.7.3 (Babric + StationAPI) are documented here.
+All notable changes to **HSB (Harsh Survival Bars)** for Minecraft Beta 1.7.3 (Babric + StationAPI) are documented here.
 
 ## [1.0.0] - Initial Release
 

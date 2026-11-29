@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="logo.png" alt="HSB (Hardcore Survival Bars) Logo" width="180" />
+  <img src="logo.png" alt="HSB (Harsh Survival Bars) Logo" width="180" />
 </p>
 
-# HSB (Hardcore Survival Bars) — Babric + StationAPI for Minecraft Beta 1.7.3
+# HSB (Harsh Survival Bars) — Babric + StationAPI for Minecraft Beta 1.7.3
 
 *Vibecoded by Lorenzo Granado*
 
-A hardcore wilderness-survival mod for Minecraft Beta 1.7.3 with **five survival bars**, **locked Hard difficulty & Tiny render distance**, **smooth biome temperature mechanics & craftable Thermometer**, **realistic linear Dawn Rest & speed scaling**, **water purification**, **single Death-only Bed checkpoints with co-op world rollback**, **custom Statistics**, an **in-game Survival Guide**, a **Death Memorial**, **non-destructive Spectator Ghost View**, and a **4-layer Lean 4 formal model**.
+A harsh wilderness-survival mod for Minecraft Beta 1.7.3 with **five survival bars**, **locked Hard difficulty & Tiny render distance**, **smooth biome temperature mechanics & craftable Thermometer**, **realistic linear Dawn Rest & speed scaling**, **water purification**, **single Death-only Bed checkpoints with co-op world rollback**, **custom Statistics**, an **in-game Survival Guide**, a **Death Memorial**, **non-destructive Spectator Ghost View**, and a **4-layer Lean 4 formal model**.
 
 Download on **[Modrinth](https://modrinth.com/mod/hardcore-survival-bars)** • See [`index.html`](index.html) ([live docs](https://axiomgrid.github.io/hardcore-survival-bars-babric-b1.7.3/)) for the full tabbed documentation site with embedded sprites and an interactive Dawn Rest simulator.
 

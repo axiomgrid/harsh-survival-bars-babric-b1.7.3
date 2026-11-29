@@ -1,4 +1,4 @@
-# HSB (Hardcore Survival Bars) — Formal Specification in Lean 4
+# HSB (Harsh Survival Bars) — Formal Specification in Lean 4
 
 A layered, dependency-free (zero Mathlib) Lean 4 formal model of HSB's gameplay rules and cross-feature invariants.
 

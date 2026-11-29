@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "hardcoresurvival",
   "version": "${version}",
-  "name": "HSB (Hardcore Survival Bars)",
-  "description": "Hardcore Beta 1.7.3 survival mod adding five survival bars (Health, Temperature, Nutrition, Hydration, Rest), locked Hard/Tiny settings, water purification, world save files, in-game Survival Guide, Death Memorial, custom statistics, and non-destructive Spectator Ghost View.",
+  "name": "HSB (Harsh Survival Bars)",
+  "description": "Harsh Beta 1.7.3 wilderness survival mod adding five survival bars (Health, Temperature, Nutrition, Hydration, Rest), locked Hard/Tiny settings, water purification, world save files, in-game Survival Guide, Death Memorial, custom statistics, and non-destructive Spectator Ghost View.",
   "authors": [
     "Custom Babric Mod"
   ],

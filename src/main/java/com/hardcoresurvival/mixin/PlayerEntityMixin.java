@@ -466,7 +466,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Survival
                     : "Unknown World";
             try (PrintWriter out = new PrintWriter(new OutputStreamWriter(new FileOutputStream(memorial), StandardCharsets.UTF_8))) {
                 out.println("====================================================");
-                out.println("       HSB (HARDCORE SURVIVAL BARS) - MEMORIAL      ");
+                out.println("       HSB (HARSH SURVIVAL BARS) - MEMORIAL      ");
                 out.println("====================================================");
                 out.println("World:                " + worldName);
                 out.println("Recorded On:          " + new Date());
