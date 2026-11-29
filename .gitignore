@@ -1,0 +1,19 @@
+# Gradle & local build toolchain caches
+.gradle/
+.gradle-local/
+build/
+*.zip
+formal/.lake/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# OS / logs
+.DS_Store
+Thumbs.db
+*.log
+hs_err_pid*.log

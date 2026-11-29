@@ -1,0 +1,40 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.hardcoresurvival.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "LivingEntityMixin",
+    "PlayerEntityMixin",
+    "FoodItemMixin",
+    "MushroomStewItemMixin",
+    "CakeBlockMixin",
+    "BucketItemMixin",
+    "BowlItemMixin",
+    "ItemEntityMixin",
+    "MonsterEntityMixin",
+    "SpiderEntityMixin",
+    "WorldMixin"
+  ],
+  "client": [
+    "InGameHudMixin",
+    "DeathScreenMixin",
+    "MinecraftMixin",
+    "GameMenuScreenMixin",
+    "TitleScreenMixin",
+    "GameOptionsMixin",
+    "VideoOptionsScreenMixin",
+    "OptionsScreenMixin",
+    "GeneralStatsListWidgetMixin",
+    "GameRendererMixin"
+  ],
+  "server": [
+    "MinecraftServerMixin",
+    "ServerPlayerEntityMixin",
+    "ServerPlayNetworkHandlerMixin",
+    "ServerPlayerInteractionManagerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

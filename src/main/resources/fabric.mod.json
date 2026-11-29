@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "hardcoresurvival",
+  "version": "${version}",
+  "name": "HSB (Hardcore Survival Bars)",
+  "description": "Hardcore Beta 1.7.3 survival mod adding five survival bars (Health, Temperature, Nutrition, Hydration, Rest), locked Hard/Tiny settings, water purification, world save files, in-game Survival Guide, Death Memorial, custom statistics, and non-destructive Spectator Ghost View.",
+  "authors": [
+    "Custom Babric Mod"
+  ],
+  "license": "MIT",
+  "icon": "assets/hardcoresurvival/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "stationapi:event_bus": [
+      "com.hardcoresurvival.HardcoreSurvivalMod"
+    ],
+    "stationapi:event_bus_client": [
+      "com.hardcoresurvival.client.SleepKeybinds"
+    ]
+  },
+  "mixins": [
+    "hardcoresurvival.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.14.0",
+    "minecraft": "1.0.0-beta.7.3",
+    "stationapi": "*"
+  }
+}
