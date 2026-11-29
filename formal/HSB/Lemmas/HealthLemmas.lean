@@ -14,8 +14,8 @@ theorem takeDamage_health_le (s : GameState) (amt : Nat) :
   · dsimp only
     split <;> omega
 
-theorem eatFood_health_le (s : GameState) (gain : Nat) (isRaw : Bool) :
-    (eatFood s gain isRaw).health ≤ s.health := by
+theorem eatFood_health_le (s : GameState) (isRaw : Bool) :
+    (eatFood s isRaw).health ≤ s.health := by
   unfold eatFood
   split
   · exact Nat.le_refl _
@@ -73,7 +73,7 @@ theorem stepLiving_health_le (s : GameState) (a : LivingAction) :
   cases a with
   | heal _ => exact Nat.le_refl _
   | damage amt => exact takeDamage_health_le s amt
-  | eat gain isRaw => exact eatFood_health_le s gain isRaw
+  | eat isRaw => exact eatFood_health_le s isRaw
   | drinkClean => exact Nat.le_of_eq (drinkCleanWater_health_eq s)
   | drinkDirty => exact drinkDirtyWater_health_le s
   | sleep kind => exact attemptSleep_health_le s kind
@@ -108,7 +108,7 @@ theorem stepLiving_preserves_settings (s : GameState) (a : LivingAction)
   cases a with
   | heal _ => exact ⟨hd, hr⟩
   | damage amt => exact takeDamage_preserves_settings s amt hd hr
-  | eat gain isRaw =>
+  | eat isRaw =>
       unfold stepLiving eatFood
       split
       · exact ⟨hd, hr⟩

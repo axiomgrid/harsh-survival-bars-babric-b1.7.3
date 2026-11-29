@@ -25,8 +25,10 @@ public class HardcoreSurvivalMod {
     public static Item CLEAN_WATER_BUCKET;
     public static Item THERMOMETER;
 
-    // 3 Minecraft weeks = 21 days * 24,000 ticks/day = 504,000 ticks
+    // 3 Minecraft weeks = 21 days * 24,000 ticks/day = 504,000 ticks (~1 Nutrition point per Minecraft day)
+    // Every food item (and Cake slice) restores exactly 1.0 Nutrition point
     public static final float MAX_NUTRITION = 20.0f;
+    public static final float FOOD_NUTRITION_GAIN = 1.0f;
     public static final float NUTRITION_DECAY_PER_TICK = 20.0f / (21.0f * 24000.0f);
 
     // 3 Minecraft days = 3 days * 24,000 ticks/day = 72,000 ticks

@@ -27,8 +27,8 @@ public abstract class MushroomStewItemMixin {
                 cir.setReturnValue(stack);
                 return;
             }
-            // Mushroom stew restores 10 nutrition AND fully restores hydration without poisoning
-            stats.hsb$addNutrition(10.0f);
+            // Mushroom stew restores 1 Nutrition point AND fully restores hydration without poisoning
+            stats.hsb$addNutrition(HardcoreSurvivalMod.FOOD_NUTRITION_GAIN);
             stats.hsb$setHydration(HardcoreSurvivalMod.MAX_HYDRATION);
             stats.hsb$recordMealEaten();
             world.playSound(user, "random.splash", 0.45f, 1.3f);

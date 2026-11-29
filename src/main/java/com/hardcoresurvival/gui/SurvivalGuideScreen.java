@@ -65,10 +65,11 @@ public class SurvivalGuideScreen extends Screen {
                     "  \u00a77- Speed scales with Rest: \u00a7fWalk/Swim 50-100%\u00a77, \u00a7fMining 40-100%\u00a77."
             },
             new String[] {
-                    "\u00a76Food -> Nutrition (Raw Pork & Raw Fish deal \u00a7c-1 HP\u00a76):",
-                    "  \u00a77Cookie +1 | Raw Fish +2 | Raw Pork/Cake +3 | Apple +4",
-                    "  \u00a77Bread/Cooked Fish +5 | Cooked Pork +8 | Golden Apple +20",
-                    "  \u00a7aMushroom Stew: \u00a77+10 Nutrition + \u00a7bFull Hydration\u00a77 (safe!)",
+                    "\u00a76Food -> Nutrition (Every food restores \u00a7f+1 Nutrition\u00a76):",
+                    "  \u00a77- All foods & Cake slices restore \u00a7f+1 pt\u00a77 (~1 MC day of food).",
+                    "  \u00a77- Raw Porkchop & Raw Fish inflict \u00a7c-1 HP poison\u00a77.",
+                    "  \u00a7aMushroom Stew: \u00a77+1 Nutrition + \u00a7bFull Hydration\u00a77 (safe!)",
+                    "  \u00a77- Eating is blocked when Nutrition is already full (20/20).",
                     "",
                     "\u00a7bCollecting & Drinking Water:",
                     "  \u00a77- \u00a7eDirty Water \u00a77= Full Hydration, \u00a7c-1 HP\u00a77. Always requires \u00a7eSneak+RClick\u00a77.",

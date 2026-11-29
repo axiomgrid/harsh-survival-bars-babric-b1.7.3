@@ -20,8 +20,8 @@ public abstract class CakeBlockMixin {
                 ci.cancel();
                 return;
             }
-            // Each slice of cake in Beta 1.7.3 restored 3 health points -> now restores 3 nutrition points
-            stats.hsb$addNutrition(3.0f);
+            // Every food item / cake slice restores exactly 1 Nutrition point
+            stats.hsb$addNutrition(com.hardcoresurvival.HardcoreSurvivalMod.FOOD_NUTRITION_GAIN);
             stats.hsb$recordMealEaten();
             int nextMeta = world.getBlockMeta(x, y, z) + 1;
             if (nextMeta >= 6) {

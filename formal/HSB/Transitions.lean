@@ -43,11 +43,11 @@ def takeDamage (s : GameState) (amount : Nat) : GameState :=
     else
       { s with health := newHp, lowestHealth := newLow }
 
-/-- Eating food restores Nutrition (blocked when full); raw pork/fish deal 1 HP poison damage. -/
-def eatFood (s : GameState) (nutritionGain : Nat) (isRaw : Bool) : GameState :=
+/-- Eating any food item restores exactly 1.0 Nutrition point (blocked when full); raw pork/fish deal 1 HP poison damage. -/
+def eatFood (s : GameState) (isRaw : Bool) : GameState :=
   if s.status ≠ .alive ∨ s.nutrition ≥ maxBar then s
   else
-    let fed := { s with nutrition := min maxBar (s.nutrition + nutritionGain) }
+    let fed := { s with nutrition := min maxBar (s.nutrition + foodNutritionGain) }
     if isRaw then takeDamage fed 1 else fed
 
 /-- Drinking Clean Water: full hydration + cools overheating toward neutral 10.0, zero damage. -/
@@ -145,7 +145,7 @@ def coopAnyPlayerDied (cw : CoopWorldState) : CoopWorldState :=
 inductive LivingAction where
   | heal (amount : Nat)
   | damage (amount : Nat)
-  | eat (nutritionGain : Nat) (isRaw : Bool)
+  | eat (isRaw : Bool)
   | drinkClean
   | drinkDirty
   | sleep (kind : SleepKind)
@@ -159,7 +159,7 @@ def stepLiving (s : GameState) (a : LivingAction) : GameState :=
   match a with
   | .heal amt => attemptHeal s amt
   | .damage amt => takeDamage s amt
-  | .eat gain isRaw => eatFood s gain isRaw
+  | .eat isRaw => eatFood s isRaw
   | .drinkClean => drinkCleanWater s
   | .drinkDirty => drinkDirtyWater s
   | .sleep kind => attemptSleep s kind

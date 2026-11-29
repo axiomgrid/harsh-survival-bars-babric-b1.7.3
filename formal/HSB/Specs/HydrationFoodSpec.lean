@@ -9,22 +9,35 @@ Top-level human-readable guarantees for Food, Hydration, and accidental-drink pr
 namespace HSB.Specs.HydrationFood
 
 /-- Food cannot be wasted when Nutrition is already full (20.0). -/
-theorem food_blocked_when_nutrition_is_full (s : GameState) (gain : Nat) (isRaw : Bool)
+theorem food_blocked_when_nutrition_is_full (s : GameState) (isRaw : Bool)
     (hFull : s.nutrition ≥ maxBar) :
-    eatFood s gain isRaw = s := by
+    eatFood s isRaw = s := by
   unfold eatFood
   simp [hFull]
 
+/-- Every food item restores exactly 1.0 Nutrition point (`10` tenths), capped at `20.0`. -/
+theorem every_food_item_restores_exactly_one_nutrition_point (s : GameState) (isRaw : Bool)
+    (hAlive : s.status = .alive) (hHungry : s.nutrition < maxBar) :
+    (eatFood s isRaw).nutrition = min maxBar (s.nutrition + foodNutritionGain) := by
+  unfold eatFood
+  have hNotFull : ¬ (s.nutrition ≥ maxBar) := by omega
+  simp [hAlive, hNotFull]
+  cases isRaw
+  · rfl
+  · unfold takeDamage
+    simp [hAlive]
+    split <;> rfl
+
 /-- Eating safe cooked food never reduces Health. -/
-theorem safe_food_never_hurts_player (s : GameState) (gain : Nat) :
-    (eatFood s gain false).health = s.health := by
+theorem safe_food_never_hurts_player (s : GameState) :
+    (eatFood s false).health = s.health := by
   unfold eatFood
   split <;> rfl
 
 /-- Eating raw porkchop/fish while hungry deals exactly 1 HP of poison damage. -/
-theorem raw_food_deals_one_poison_damage (s : GameState) (gain : Nat)
+theorem raw_food_deals_one_poison_damage (s : GameState)
     (hAlive : s.status = .alive) (hHungry : s.nutrition < maxBar) :
-    (eatFood s gain true).health = s.health - 1 := by
+    (eatFood s true).health = s.health - 1 := by
   unfold eatFood takeDamage
   have hNotFull : ¬ (s.nutrition ≥ maxBar) := by omega
   simp [hAlive, hNotFull]

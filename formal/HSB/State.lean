@@ -11,6 +11,7 @@ namespace HSB
 -- Fixed-point constants mirroring HardcoreSurvivalMod.java
 def maxHealth : Nat := 20
 def maxBar : Nat := 200              -- 20.0 in tenths (Nutrition, Hydration, Temperature, Rest)
+def foodNutritionGain : Nat := 10    --  1.0 in tenths (every food item restores exactly 1 Nutrition point)
 def neutralTemp : Nat := 100         -- 10.0 in tenths
 def drinkCooling : Nat := 40         --  4.0 in tenths
 def tempComfortMin : Nat := 350      -- 0.350 ambient
