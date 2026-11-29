@@ -8,7 +8,7 @@
 
 A hardcore wilderness-survival mod for Minecraft Beta 1.7.3 with **five survival bars**, **locked Hard difficulty & Tiny render distance**, **smooth biome temperature mechanics & craftable Thermometer**, **realistic linear Dawn Rest & speed scaling**, **water purification**, **single Death-only Bed checkpoints with co-op world rollback**, **custom Statistics**, an **in-game Survival Guide**, a **Death Memorial**, **non-destructive Spectator Ghost View**, and a **4-layer Lean 4 formal model**.
 
-See [`index.html`](index.html) for the full tabbed documentation site with embedded sprites, interactive Dawn Rest simulator, and direct `.jar` download.
+Download on **[Modrinth](https://modrinth.com/mod/hardcore-survival-bars)** • See [`index.html`](index.html) ([live docs](https://axiomgrid.github.io/hardcore-survival-bars-babric-b1.7.3/)) for the full tabbed documentation site with embedded sprites and an interactive Dawn Rest simulator.
 
 ## Key Features
 1. **Five Survival Bars (All 20 pts / 10 Icons):**
