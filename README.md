@@ -2,7 +2,7 @@
   <img src="logo.png" alt="HSB (Harsh Survival Bars) Logo" width="180" />
 </p>
 
-# HSB (Harsh Survival Bars) — Babric + StationAPI for Minecraft Beta 1.7.3
+# HSB (Harsh Survival Bars) — Babric + StationAPI Mod for Minecraft Beta 1.7.3
 
 *Vibecoded by Lorenzo Granado*
 
