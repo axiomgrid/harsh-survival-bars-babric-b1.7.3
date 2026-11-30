@@ -76,6 +76,24 @@ inductive DeathCause where
   | outdoorSleep
   deriving DecidableEq, Repr
 
+/-- Passive fauna that drop Raw Meat (renamed from Raw Porkchop) upon death. -/
+inductive PassiveMeatMob where
+  | pig
+  | sheep
+  | cow
+  | chicken
+  | squid
+  deriving DecidableEq, Repr
+
+/-- Minimum guaranteed Raw Meat pieces dropped when each passive mob is killed. -/
+def rawMeatDropMin (m : PassiveMeatMob) : Nat :=
+  match m with
+  | .pig => 1
+  | .sheep => 1
+  | .cow => 1
+  | .chicken => 1
+  | .squid => 1
+
 structure Checkpoint where
   source : CheckpointSource
   health : Nat
@@ -107,6 +125,7 @@ structure GameState where
   difficulty : Nat
   renderDistance : Nat
   checkpoint : Option Checkpoint
+  f3DebugEnabled : Bool
   tempFieldDebug : Bool
   world : WorldEnv
   deriving DecidableEq, Repr
@@ -238,6 +257,8 @@ def validState (s : GameState) : Prop :=
   s.temperature ≤ maxBar ∧
   s.rest ≤ maxBar ∧
   s.difficulty = lockedDifficultyHard ∧
-  s.renderDistance = lockedRenderTiny
+  s.renderDistance = lockedRenderTiny ∧
+  s.f3DebugEnabled = false ∧
+  s.tempFieldDebug = false
 
 end HSB

@@ -38,7 +38,7 @@ public class SurvivalGuideScreen extends Screen {
                     "  \u00a76Nutrition: \u00a77Drains in 5 MC days; 0 at Dawn = \u00a7c-1 HP\u00a77.",
                     "  \u00a7dRest: \u00a77Linear Dawn update; 0 at Dawn (<8h) = \u00a7c-2 HP\u00a77.",
                     "",
-                    "\u00a7fLocked: \u00a7cHard \u00a77difficulty & \u00a7fTiny \u00a77render distance.",
+                    "\u00a7fLocked: \u00a7cHard\u00a77, \u00a7fTiny \u00a77fog, & \u00a7cF3 Debug \u00a77disabled.",
                     "\u00a77ALL 5 bars linearly scale walk/swim & mining speeds!"
             },
             new String[] {
@@ -70,7 +70,8 @@ public class SurvivalGuideScreen extends Screen {
                     "\u00a76Food -> Nutrition (5-Day Drain; \u00a7f+1\u00a76 per food):",
                     "  \u00a77- Every food & Cake slice gives \u00a7f+1 Nutrition\u00a77 (max 20).",
                     "  \u00a77- Low Nutrition slows speed; \u00a7c0 at Dawn = -1 HP\u00a77.",
-                    "  \u00a77- Raw Porkchop & Raw Fish deal \u00a7c-1 HP poison\u00a77.",
+                    "  \u00a77- Raw Meat & Raw Fish deal \u00a7c-1 HP poison\u00a77 (cook to eat safely).",
+                    "  \u00a77- Pigs, Sheep, Cows, Chickens & Squid all drop \u00a7fRaw Meat\u00a77.",
                     "  \u00a7aMushroom Stew: \u00a77+1 Nutrition + \u00a7bFull Water\u00a77 (safe!)",
                     "",
                     "\u00a7bCollecting & Drinking Water:",

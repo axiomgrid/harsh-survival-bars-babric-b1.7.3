@@ -25,6 +25,7 @@ def initWorld (w : WorldEnv) : GameState :=
       difficulty := lockedDifficultyHard
       renderDistance := lockedRenderTiny
       checkpoint := none
+      f3DebugEnabled := false
       tempFieldDebug := false
       world := w }
   { base with checkpoint := some (snapshotState base .initialSpawn) }
@@ -48,7 +49,7 @@ def takeDamageWithCause (s : GameState) (amount : Nat) (cause : DeathCause) : Ga
 def takeDamage (s : GameState) (amount : Nat) : GameState :=
   takeDamageWithCause s amount .general
 
-/-- Eating any food item restores exactly 1.0 Nutrition point (blocked when full); raw pork/fish deal 1 HP poison damage. -/
+/-- Eating any food item restores exactly 1.0 Nutrition point (blocked when full); Raw Meat & Raw Fish deal 1 HP poison damage. -/
 def eatFood (s : GameState) (isRaw : Bool) : GameState :=
   if s.status ≠ .alive ∨ s.nutrition ≥ maxBar then s
   else
@@ -145,13 +146,21 @@ def reloadCheckpoint (s : GameState) (screen : MenuScreen) : GameState :=
           temperature := cp.temperature
           rest := cp.rest }
 
-/-- Hardcore settings lock: Difficulty stays Hard (3) and Render Distance stays Tiny (3). -/
+/-- Hardcore settings lock: Difficulty stays Hard (3), Render Distance stays Tiny (3), and debug overlays stay OFF. -/
 def attemptChangeSettings (s : GameState) (_newDiff _newRender : Nat) : GameState :=
-  { s with difficulty := lockedDifficultyHard, renderDistance := lockedRenderTiny }
+  { s with
+    difficulty := lockedDifficultyHard
+    renderDistance := lockedRenderTiny
+    f3DebugEnabled := false
+    tempFieldDebug := false }
 
-/-- Toggle the 3D Temperature Field debug visualisation in the Pause Menu. -/
+/-- The 3D Temperature Field debug screen is permanently disabled. -/
 def toggleTempFieldDebug (s : GameState) : GameState :=
-  { s with tempFieldDebug := !s.tempFieldDebug }
+  { s with tempFieldDebug := false }
+
+/-- The vanilla F3 debug screen is permanently disabled. -/
+def toggleF3Debug (s : GameState) : GameState :=
+  { s with f3DebugEnabled := false }
 
 /-- Co-op shared night sleep: updates the single world checkpoint ONLY when everyone slept in a Bed and survived. -/
 def coopNightSleep (cw : CoopWorldState) (playerSleepKinds : List SleepKind) (allSurvived : Bool) : CoopWorldState :=
@@ -176,6 +185,7 @@ inductive LivingAction where
   | dawnAwake
   | changeSettings (newDiff newRender : Nat)
   | toggleTempDebug
+  | toggleF3Debug
   deriving DecidableEq, Repr
 
 /-- Execute any living gameplay action. -/
@@ -191,5 +201,6 @@ def stepLiving (s : GameState) (a : LivingAction) : GameState :=
   | .dawnAwake => dawnWithoutSleep s
   | .changeSettings d r => attemptChangeSettings s d r
   | .toggleTempDebug => toggleTempFieldDebug s
+  | .toggleF3Debug => toggleF3Debug s
 
 end HSB

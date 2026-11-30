@@ -110,6 +110,7 @@ theorem stepLiving_health_le (s : GameState) (a : LivingAction) :
   | dawnAwake => exact dawnWithoutSleep_health_le s
   | changeSettings d r => exact Nat.le_refl _
   | toggleTempDebug => exact Nat.le_refl _
+  | toggleF3Debug => exact Nat.le_refl _
 
 theorem takeDamageWithCause_preserves_settings (s : GameState) (amt : Nat) (c : DeathCause)
     (hd : s.difficulty = lockedDifficultyHard) (hr : s.renderDistance = lockedRenderTiny) :
@@ -198,6 +199,8 @@ theorem stepLiving_preserves_settings (s : GameState) (a : LivingAction)
   | changeSettings d r =>
       exact ⟨rfl, rfl⟩
   | toggleTempDebug =>
+      exact ⟨hd, hr⟩
+  | toggleF3Debug =>
       exact ⟨hd, hr⟩
 
 end HSB.Lemmas

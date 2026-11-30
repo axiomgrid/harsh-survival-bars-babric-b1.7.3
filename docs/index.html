@@ -1182,9 +1182,9 @@
             Bowl. Normal right-click places water.</p>
         </div>
         <div class="card">
-          <div class="card-title" style="margin-bottom:6px;">Menus &amp; Debug</div>
-          <p><kbd>ESC</kbd> Pause Menu holds <strong>Survival Guide</strong> (6 pages + live stats) and <strong>Debug:
-              3D Temp Field</strong> toggle.</p>
+          <div class="card-title" style="margin-bottom:6px;">Pause Menu &amp; No F3</div>
+          <p><kbd>ESC</kbd> Pause Menu holds the 6-page <strong>Survival Guide</strong> (with live stats). The vanilla
+            <kbd>F3</kbd> debug screen and temperature debug overlay are disabled.</p>
         </div>
       </div>
     </section>
@@ -1442,17 +1442,15 @@
           </div>
         </div>
 
-        <div class="card accent-clean">
+        <div class="card accent-red">
           <div class="card-head">
-            <span class="card-title">Debug: 3D Temp Field Visualiser</span>
-            <span class="badge b-safe">ESC Pause Menu</span>
+            <span class="card-title">No F3 or Temp Debug Overlays</span>
+            <span class="badge b-danger">Disabled</span>
           </div>
           <p>
-            Toggle <strong>Debug: 3D Temp Field</strong> from the pause menu to render translucent 3D air-block thermal
-            pockets
-            around you using a continuous gradient (Deep Blue &rarr; Ice Blue &rarr; Cyan &rarr; Green &rarr; Yellow
-            &rarr; Orange &rarr; Red)
-            with a top-right HUD legend. Foliage is treated as air-passable.
+            Both the vanilla <kbd>F3</kbd> debug screen (coordinates, entity IDs, lagometer) and the 3D temperature
+            debug visualizer are permanently disabled. Craft and hold a <strong>Thermometer</strong> to read exact
+            Celsius air and body temperatures in the wild.
           </p>
         </div>
       </div>
@@ -1711,9 +1709,9 @@
                   <td>Safe (zero healing)</td>
                 </tr>
                 <tr>
-                  <td>Cooked Fish / Cooked Porkchop</td>
+                  <td>Cooked Fish / Cooked Meat</td>
                   <td><code>+1</code></td>
-                  <td>Safe</td>
+                  <td>Safe (smelt Raw Meat / Raw Fish)</td>
                 </tr>
                 <tr>
                   <td>Cake (per slice, 6 slices)</td>
@@ -1721,9 +1719,9 @@
                   <td>Safe</td>
                 </tr>
                 <tr>
-                  <td>Raw Fish / Raw Porkchop</td>
+                  <td>Raw Fish / Raw Meat</td>
                   <td><code>+1</code></td>
-                  <td><span class="badge b-danger">&minus;1 HP Poison</span></td>
+                  <td><span class="badge b-danger">&minus;1 HP Poison</span> &bull; Dropped by Pigs, Sheep, Cows, Chickens &amp; Squid</td>
                 </tr>
                 <tr>
                   <td><strong>Mushroom Stew</strong></td>
@@ -1967,13 +1965,16 @@ lake build</pre>
           <ul>
             <li><code>HealthSpec.lean</code> &mdash; zero healing, monotonic HP, Ghost immunity, locked Hard/Tiny
               settings.</li>
-            <li><code>TemperatureSpec.lean</code> &mdash; Celsius mapping, HUD thresholds, water cooling bounds.</li>
-            <li><code>HydrationFoodSpec.lean</code> &mdash; full-bar guards, +1 Nutrition per food, raw food poison,
-              Sneak+RClick dirty water rule, instant death at 0 Water.</li>
-            <li><code>ThermometerSpec.lean</code> &mdash; Celsius HUD exclusivity, involutive 3D temp debug toggle.</li>
+            <li><code>TemperatureSpec.lean</code> &mdash; Celsius mapping, HUD thresholds, water cooling bounds,
+              two-tailed symmetry &amp; <code>&le; 2 / &ge; 18</code> critical threshold.</li>
+            <li><code>HydrationFoodSpec.lean</code> &mdash; full-bar guards, +1 Nutrition per food, Dawn
+              <code>&minus;1 HP</code> starvation, instant death at 0 Water, raw food poison, Sneak+RClick dirty water
+              rule.</li>
+            <li><code>ThermometerSpec.lean</code> &mdash; Celsius HUD exclusivity; F3 &amp; 3D temp debug overlays
+              permanently disabled.</li>
             <li><code>RestAndSleepSpec.lean</code> &mdash; night-only sleep, linear Dawn Rest, 0h all-nighter
               equivalence, zero-Rest (<code>&minus;2 HP</code>) &amp; zero-Nutrition (<code>&minus;1 HP</code>) Dawn
-              penalties with Death Screen causes, combined Rest &times; Nutrition speed scaling, fatal outdoor sleep.
+              penalties with Death Screen causes, unified 5-bar speed scaling &amp; parity, fatal outdoor sleep.
             </li>
             <li><code>CheckpointSpec.lean</code> &mdash; auto initial spawn, Bed-only overwrite, Death/Ghost reload
               (SP), all-in-bed shared save &amp; single-death rollback (MP).</li>
@@ -2068,7 +2069,7 @@ lake build</pre>
         </div>
       </div>
 
-      <h3>Registered Mixins (25 Total: 11 Common, 10 Client, 4 Server)</h3>
+      <h3>Registered Mixins (24 Total: 11 Common, 9 Client, 4 Server)</h3>
       <div class="table-wrap">
         <table>
           <thead>
@@ -2083,7 +2084,7 @@ lake build</pre>
               <td><code>LivingEntityMixin</code></td>
               <td><span class="badge b-safe">Common</span></td>
               <td>Blocks all player healing; scales player walk/swim speed (<code>44%&ndash;100%</code>) across all 5
-                survival bars (Health, Rest, Nutrition, Hydration &amp; two-tailed Temperature).</td>
+                survival bars; makes Pigs, Sheep, Cows, Chickens &amp; Squid drop Raw Meat.</td>
             </tr>
             <tr>
               <td><code>PlayerEntityMixin</code></td>
@@ -2102,7 +2103,7 @@ lake build</pre>
             <tr>
               <td><code>FoodItemMixin</code>, <code>MushroomStewItemMixin</code>, <code>CakeBlockMixin</code></td>
               <td><span class="badge b-safe">Common</span></td>
-              <td>Redirects food to Nutrition, applies raw Pork/Fish poison, gives Mushroom Stew dual Nutrition +
+              <td>Redirects food to Nutrition, applies Raw Meat/Fish poison, gives Mushroom Stew dual Nutrition +
                 Hydration.</td>
             </tr>
             <tr>
@@ -2118,32 +2119,32 @@ lake build</pre>
             <tr>
               <td><code>InGameHudMixin</code></td>
               <td><span class="badge b-info">Client</span></td>
-              <td>Renders 5 survival bars, center thermal indicator, Thermometer Celsius overlay, and 3D Temp Field
-                legend.</td>
+              <td>Disables vanilla <kbd>F3</kbd> debug HUD; renders 5 survival bars, center thermal indicator, and
+                Thermometer Celsius overlay.</td>
             </tr>
             <tr>
               <td><code>MinecraftMixin</code></td>
               <td><span class="badge b-info">Client</span></td>
-              <td>Locks Tiny/Hard, auto-saves SP Initial Spawn &amp; Bed checkpoints, handles water/ground-sleep
-                right-click C2S requests.</td>
+              <td>Locks Tiny/Hard, disables <kbd>F3</kbd> debug HUD, auto-saves SP Initial Spawn &amp; Bed checkpoints,
+                handles water/ground-sleep right-click C2S requests.</td>
             </tr>
             <tr>
               <td><code>DeathScreenMixin</code>, <code>GameMenuScreenMixin</code>, <code>TitleScreenMixin</code></td>
               <td><span class="badge b-info">Client</span></td>
-              <td>Death Memorial, Spectator Ghost &amp; Load Save buttons, Survival Guide, Ghost Respawn Save, and 3D
-                Temp Field toggle.</td>
+              <td>Death Memorial, Spectator Ghost &amp; Load Save buttons, 6-page Survival Guide, and Ghost Respawn Save.</td>
             </tr>
             <tr>
               <td><code>GameOptionsMixin</code>, <code>OptionsScreenMixin</code>, <code>VideoOptionsScreenMixin</code>
               </td>
               <td><span class="badge b-info">Client</span></td>
-              <td>Enforces locked Hard difficulty and Tiny render distance across options &amp; <kbd>F</kbd> fog key.
+              <td>Enforces locked Hard difficulty, Tiny render distance (<kbd>F</kbd> fog key), and disabled
+                <kbd>F3</kbd> debug flag.
               </td>
             </tr>
             <tr>
-              <td><code>GeneralStatsListWidgetMixin</code>, <code>GameRendererMixin</code></td>
+              <td><code>GeneralStatsListWidgetMixin</code></td>
               <td><span class="badge b-info">Client</span></td>
-              <td>Appends 8 survival stats to Statistics &rarr; General; renders 3D Temperature Field overlay.</td>
+              <td>Appends 8 HSB survival stats to Statistics &rarr; General.</td>
             </tr>
             <tr>
               <td><code>MinecraftServerMixin</code></td>

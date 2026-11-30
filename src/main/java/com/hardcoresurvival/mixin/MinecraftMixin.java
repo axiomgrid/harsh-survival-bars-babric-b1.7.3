@@ -58,6 +58,9 @@ public abstract class MinecraftMixin {
             if (this.options.difficulty != 3) {
                 this.options.difficulty = 3;
             }
+            if (this.options.debugHud) {
+                this.options.debugHud = false;
+            }
         }
         if (this.world == null) {
             this.hsb$checkedInitialSaveWorld = null;
@@ -99,6 +102,14 @@ public abstract class MinecraftMixin {
                     }
                 }
             }
+        }
+    }
+
+    // Also suppress F3 debug HUD at tick TAIL so pressing F3 never flashes the debug overlay or lagometer
+    @Inject(method = "tick", at = @At("TAIL"))
+    private void hsb$disableF3DebugAfterTick(CallbackInfo ci) {
+        if (this.options != null && this.options.debugHud) {
+            this.options.debugHud = false;
         }
     }
 

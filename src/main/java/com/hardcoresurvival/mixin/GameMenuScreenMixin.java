@@ -1,7 +1,6 @@
 package com.hardcoresurvival.mixin;
 
 import com.hardcoresurvival.SurvivalStatsAccess;
-import com.hardcoresurvival.client.TemperatureFieldRenderer;
 import com.hardcoresurvival.gui.SaveFilesScreen;
 import com.hardcoresurvival.gui.SurvivalGuideScreen;
 import net.minecraft.client.gui.screen.GameMenuScreen;
@@ -22,26 +21,16 @@ public abstract class GameMenuScreenMixin extends Screen {
     @Unique
     private static final int HSB_CHECKPOINT_BUTTON_ID = 7002;
 
-    @Unique
-    private static final int HSB_TEMP_DEBUG_BUTTON_ID = 7003;
-
-    @Unique
-    private static String hsb$tempDebugButtonLabel() {
-        return TemperatureFieldRenderer.isEnabled()
-                ? "Debug: 3D Temp Field: \u00a7aON"
-                : "Debug: 3D Temp Field: \u00a77OFF";
-    }
-
     @SuppressWarnings("unchecked")
     @Inject(method = "init", at = @At("TAIL"))
-    private void hsb$addSurvivalGuideAndDebugButtons(CallbackInfo ci) {
-        // Place "Survival Guide" (and "Respawn Checkpoint" ONLY when in Spectator Ghost Mode / permadead)
-        // plus "Debug: 3D Temp Field" above "Save and quit to title" (id 1).
+    private void hsb$addSurvivalGuideButton(CallbackInfo ci) {
+        // Place "Survival Guide" (and "Respawn Save" ONLY when in Spectator Ghost Mode / permadead)
+        // directly above "Save and quit to title" (id 1).
         int rowY = this.height / 4 + 104;
         for (Object obj : this.buttons) {
             if (obj instanceof ButtonWidget btn && btn.id == 1) {
                 rowY = btn.y;
-                btn.y += 48;
+                btn.y += 24;
                 break;
             }
         }
@@ -57,7 +46,6 @@ public abstract class GameMenuScreenMixin extends Screen {
         } else {
             this.buttons.add(new ButtonWidget(HSB_GUIDE_BUTTON_ID, this.width / 2 - 100, rowY, 200, 20, "Survival Guide"));
         }
-        this.buttons.add(new ButtonWidget(HSB_TEMP_DEBUG_BUTTON_ID, this.width / 2 - 100, rowY + 24, 200, 20, hsb$tempDebugButtonLabel()));
     }
 
     @Inject(method = "buttonClicked", at = @At("HEAD"), cancellable = true)
@@ -67,10 +55,6 @@ public abstract class GameMenuScreenMixin extends Screen {
             ci.cancel();
         } else if (button.id == HSB_CHECKPOINT_BUTTON_ID) {
             this.minecraft.setScreen(new SaveFilesScreen(this));
-            ci.cancel();
-        } else if (button.id == HSB_TEMP_DEBUG_BUTTON_ID) {
-            TemperatureFieldRenderer.toggle();
-            button.text = hsb$tempDebugButtonLabel();
             ci.cancel();
         }
     }

@@ -32,7 +32,7 @@ public abstract class FoodItemMixin {
             stats.hsb$addNutrition(HardcoreSurvivalMod.FOOD_NUTRITION_GAIN);
             stats.hsb$recordMealEaten();
 
-            // Raw food causes 1 point of poisoning damage
+            // Raw Meat (Item.RAW_PORKCHOP) and Raw Fish cause 1 point of poisoning damage
             Item self = (Item) (Object) this;
             if (self == Item.RAW_PORKCHOP || self == Item.RAW_FISH) {
                 stats.hsb$damageFromPoison(1, "Succumbed to raw food poisoning");

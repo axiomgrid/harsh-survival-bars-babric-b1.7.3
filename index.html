@@ -94,30 +94,81 @@
       flex-shrink: 0;
     }
 
-    .sp-heart-empty { background-position:   0px -36px; }
-    .sp-heart       { background-position: -18px -36px; }
-    .sp-heart-half  { background-position: -36px -36px; }
+    .sp-heart-empty {
+      background-position: 0px -36px;
+    }
 
-    .sp-temp-empty  { background-position:   0px -54px; }
-    .sp-temp-ok     { background-position: -18px -54px; }
-    .sp-temp-cold   { background-position: -54px -54px; }
-    .sp-temp-hot    { background-position: -90px -54px; }
+    .sp-heart {
+      background-position: -18px -36px;
+    }
 
-    .sp-nut-empty   { background-position:   0px   0px; }
-    .sp-nut         { background-position: -18px   0px; }
-    .sp-nut-half    { background-position: -36px   0px; }
+    .sp-heart-half {
+      background-position: -36px -36px;
+    }
 
-    .sp-hyd-empty   { background-position:   0px -18px; }
-    .sp-hyd         { background-position: -18px -18px; }
-    .sp-hyd-half-l  { background-position: -54px -18px; }
+    .sp-temp-empty {
+      background-position: 0px -54px;
+    }
 
-    .sp-rest-empty  { background-position:   0px -72px; }
-    .sp-rest        { background-position: -18px -72px; }
-    .sp-rest-half   { background-position: -36px -72px; }
+    .sp-temp-ok {
+      background-position: -18px -54px;
+    }
 
-    .sp-ind-ok      { background-position:   0px -90px; }
-    .sp-ind-fire    { background-position: -18px -90px; }
-    .sp-ind-snow    { background-position: -36px -90px; }
+    .sp-temp-cold {
+      background-position: -54px -54px;
+    }
+
+    .sp-temp-hot {
+      background-position: -90px -54px;
+    }
+
+    .sp-nut-empty {
+      background-position: 0px 0px;
+    }
+
+    .sp-nut {
+      background-position: -18px 0px;
+    }
+
+    .sp-nut-half {
+      background-position: -36px 0px;
+    }
+
+    .sp-hyd-empty {
+      background-position: 0px -18px;
+    }
+
+    .sp-hyd {
+      background-position: -18px -18px;
+    }
+
+    .sp-hyd-half-l {
+      background-position: -54px -18px;
+    }
+
+    .sp-rest-empty {
+      background-position: 0px -72px;
+    }
+
+    .sp-rest {
+      background-position: -18px -72px;
+    }
+
+    .sp-rest-half {
+      background-position: -36px -72px;
+    }
+
+    .sp-ind-ok {
+      background-position: 0px -90px;
+    }
+
+    .sp-ind-fire {
+      background-position: -18px -90px;
+    }
+
+    .sp-ind-snow {
+      background-position: -36px -90px;
+    }
 
     /* Hero Header */
     .hero {
@@ -636,9 +687,11 @@
         grid-template-columns: 1fr;
         gap: 8px;
       }
+
       .hud-col-mid {
         padding: 2px 0;
       }
+
       .bar-strip {
         flex-wrap: wrap;
         justify-content: center;
@@ -692,10 +745,23 @@
       white-space: nowrap;
     }
 
-    .scale-ticks .tick-0   { left: 0%; }
-    .scale-ticks .tick-35  { left: 35%; transform: translateX(-50%); }
-    .scale-ticks .tick-70  { left: 70%; transform: translateX(-50%); }
-    .scale-ticks .tick-100 { right: 0%; }
+    .scale-ticks .tick-0 {
+      left: 0%;
+    }
+
+    .scale-ticks .tick-35 {
+      left: 35%;
+      transform: translateX(-50%);
+    }
+
+    .scale-ticks .tick-70 {
+      left: 70%;
+      transform: translateX(-50%);
+    }
+
+    .scale-ticks .tick-100 {
+      right: 0%;
+    }
 
     /* Interactive Rest Calculator */
     .calc-box {
@@ -1060,19 +1126,31 @@
           <div class="hud-col-left">
             <div class="bar-strip" title="Neutral body temperature (10/20 = 37.0 C)">
               <span class="hud-icons">
-                <span class="hud-sprite sp-temp-ok"></span><span class="hud-sprite sp-temp-ok"></span><span class="hud-sprite sp-temp-ok"></span><span class="hud-sprite sp-temp-ok"></span><span class="hud-sprite sp-temp-ok"></span><span class="hud-sprite sp-temp-empty"></span><span class="hud-sprite sp-temp-empty"></span><span class="hud-sprite sp-temp-empty"></span><span class="hud-sprite sp-temp-empty"></span><span class="hud-sprite sp-temp-empty"></span>
+                <span class="hud-sprite sp-temp-ok"></span><span class="hud-sprite sp-temp-ok"></span><span
+                  class="hud-sprite sp-temp-ok"></span><span class="hud-sprite sp-temp-ok"></span><span
+                  class="hud-sprite sp-temp-ok"></span><span class="hud-sprite sp-temp-empty"></span><span
+                  class="hud-sprite sp-temp-empty"></span><span class="hud-sprite sp-temp-empty"></span><span
+                  class="hud-sprite sp-temp-empty"></span><span class="hud-sprite sp-temp-empty"></span>
               </span>
               <span class="bar-label">Temperature (h &minus; 52)</span>
             </div>
             <div class="bar-strip" title="Water / Hydration (left-to-right fill, below Temperature)">
               <span class="hud-icons">
-                <span class="hud-sprite sp-hyd"></span><span class="hud-sprite sp-hyd"></span><span class="hud-sprite sp-hyd"></span><span class="hud-sprite sp-hyd"></span><span class="hud-sprite sp-hyd"></span><span class="hud-sprite sp-hyd"></span><span class="hud-sprite sp-hyd"></span><span class="hud-sprite sp-hyd-half-l"></span><span class="hud-sprite sp-hyd-empty"></span><span class="hud-sprite sp-hyd-empty"></span>
+                <span class="hud-sprite sp-hyd"></span><span class="hud-sprite sp-hyd"></span><span
+                  class="hud-sprite sp-hyd"></span><span class="hud-sprite sp-hyd"></span><span
+                  class="hud-sprite sp-hyd"></span><span class="hud-sprite sp-hyd"></span><span
+                  class="hud-sprite sp-hyd"></span><span class="hud-sprite sp-hyd-half-l"></span><span
+                  class="hud-sprite sp-hyd-empty"></span><span class="hud-sprite sp-hyd-empty"></span>
               </span>
               <span class="bar-label">Water (h &minus; 42)</span>
             </div>
             <div class="bar-strip" title="Hardcore Health (zero healing)">
               <span class="hud-icons">
-                <span class="hud-sprite sp-heart"></span><span class="hud-sprite sp-heart"></span><span class="hud-sprite sp-heart"></span><span class="hud-sprite sp-heart"></span><span class="hud-sprite sp-heart"></span><span class="hud-sprite sp-heart"></span><span class="hud-sprite sp-heart"></span><span class="hud-sprite sp-heart"></span><span class="hud-sprite sp-heart"></span><span class="hud-sprite sp-heart"></span>
+                <span class="hud-sprite sp-heart"></span><span class="hud-sprite sp-heart"></span><span
+                  class="hud-sprite sp-heart"></span><span class="hud-sprite sp-heart"></span><span
+                  class="hud-sprite sp-heart"></span><span class="hud-sprite sp-heart"></span><span
+                  class="hud-sprite sp-heart"></span><span class="hud-sprite sp-heart"></span><span
+                  class="hud-sprite sp-heart"></span><span class="hud-sprite sp-heart"></span>
               </span>
               <span class="bar-label">Health (h &minus; 32)</span>
             </div>
@@ -1086,13 +1164,21 @@
             <div class="bar-strip" title="Rest (right-to-left fill, Dawn linear update)">
               <span class="bar-label">Rest (h &minus; 42)</span>
               <span class="hud-icons">
-                <span class="hud-sprite sp-rest-empty"></span><span class="hud-sprite sp-rest-empty"></span><span class="hud-sprite sp-rest-half"></span><span class="hud-sprite sp-rest"></span><span class="hud-sprite sp-rest"></span><span class="hud-sprite sp-rest"></span><span class="hud-sprite sp-rest"></span><span class="hud-sprite sp-rest"></span><span class="hud-sprite sp-rest"></span><span class="hud-sprite sp-rest"></span>
+                <span class="hud-sprite sp-rest-empty"></span><span class="hud-sprite sp-rest-empty"></span><span
+                  class="hud-sprite sp-rest-half"></span><span class="hud-sprite sp-rest"></span><span
+                  class="hud-sprite sp-rest"></span><span class="hud-sprite sp-rest"></span><span
+                  class="hud-sprite sp-rest"></span><span class="hud-sprite sp-rest"></span><span
+                  class="hud-sprite sp-rest"></span><span class="hud-sprite sp-rest"></span>
               </span>
             </div>
             <div class="bar-strip" title="Nutrition (right-to-left fill, 5 MC days)">
               <span class="bar-label">Nutrition (h &minus; 32)</span>
               <span class="hud-icons">
-                <span class="hud-sprite sp-nut-empty"></span><span class="hud-sprite sp-nut-half"></span><span class="hud-sprite sp-nut"></span><span class="hud-sprite sp-nut"></span><span class="hud-sprite sp-nut"></span><span class="hud-sprite sp-nut"></span><span class="hud-sprite sp-nut"></span><span class="hud-sprite sp-nut"></span><span class="hud-sprite sp-nut"></span><span class="hud-sprite sp-nut"></span>
+                <span class="hud-sprite sp-nut-empty"></span><span class="hud-sprite sp-nut-half"></span><span
+                  class="hud-sprite sp-nut"></span><span class="hud-sprite sp-nut"></span><span
+                  class="hud-sprite sp-nut"></span><span class="hud-sprite sp-nut"></span><span
+                  class="hud-sprite sp-nut"></span><span class="hud-sprite sp-nut"></span><span
+                  class="hud-sprite sp-nut"></span><span class="hud-sprite sp-nut"></span>
               </span>
             </div>
           </div>
@@ -1103,7 +1189,8 @@
           underwater (above Air Bubbles).
           Right side holds the 2 Dawn-penalty endurance bars: <strong>Nutrition &amp; Rest</strong> shift up
           <code>10px</code> when wearing Armor.
-          <strong>All 5 survival bars</strong> (Health, Water, two-tailed Temperature, Nutrition &amp; Rest) scale walk &amp; mining speeds.
+          <strong>All 5 survival bars</strong> (Health, Water, two-tailed Temperature, Nutrition &amp; Rest) scale walk
+          &amp; mining speeds.
           Center icon shows <span class="hud-sprite sp-ind-ok"></span> Safe, <span
             class="hud-sprite sp-ind-fire"></span> Overheating, or <span class="hud-sprite sp-ind-snow"></span> Too
           Cold.
@@ -1126,7 +1213,9 @@
               <td><span class="hud-sprite sp-heart"></span> <strong>Health</strong></td>
               <td><code>0&ndash;20</code> (starts <code>20</code>)</td>
               <td>Never regenerates or heals; clamped strictly to lowest reached HP.</td>
-              <td>Shakes &le; 4. Scales walk (<code>85&ndash;100%</code>) &amp; mining (<code>80&ndash;100%</code>). <code>0</code> &rarr; <strong>Permadeath</strong> (Death Screen / Co-op World Rollback).</td>
+              <td>Shakes &le; 4. Scales walk (<code>85&ndash;100%</code>) &amp; mining (<code>80&ndash;100%</code>).
+                <code>0</code> &rarr; <strong>Permadeath</strong> (Death Screen / Co-op World Rollback).
+              </td>
             </tr>
             <tr>
               <td><span class="hud-sprite sp-hyd"></span> <strong>Water (Hydration)</strong></td>
@@ -1182,9 +1271,10 @@
             Bowl. Normal right-click places water.</p>
         </div>
         <div class="card">
-          <div class="card-title" style="margin-bottom:6px;">Menus &amp; Debug</div>
-          <p><kbd>ESC</kbd> Pause Menu holds <strong>Survival Guide</strong> (6 pages + live stats) and <strong>Debug:
-              3D Temp Field</strong> toggle.</p>
+          <div class="card-title" style="margin-bottom:6px;">Pause Menu &amp; No F3</div>
+          <p><kbd>ESC</kbd> Pause Menu holds the 6-page <strong>Survival Guide</strong> (with live stats). The vanilla
+            <kbd>F3</kbd> debug screen and temperature debug overlay are disabled.
+          </p>
         </div>
       </div>
     </section>
@@ -1392,7 +1482,8 @@
               20 at maximum extreme without protection).</li>
             <li><strong>Two-Tailed Speed &amp; Critical Thresholds:</strong> Half-span is <code>10</code>
               (<code>20 / 2</code>); wellbeing <code>1 &minus; |T &minus; 10| / 10</code> applies the exact same speed
-              penalty as Health/Rest/Nutrition/Hydration (<code>85&ndash;100%</code> walk, <code>80&ndash;100%</code> mining),
+              penalty as Health/Rest/Nutrition/Hydration (<code>85&ndash;100%</code> walk, <code>80&ndash;100%</code>
+              mining),
               and critical HUD shake/warnings trigger at <code>&le; 2</code> (33.0 C) or <code>&ge; 18</code> (41.0 C).
             </li>
             <li>Reaching <code>0/20</code> (<strong>32.0 C</strong>, Hypothermia) or <code>20/20</code> (<strong>42.0
@@ -1442,17 +1533,15 @@
           </div>
         </div>
 
-        <div class="card accent-clean">
+        <div class="card accent-red">
           <div class="card-head">
-            <span class="card-title">Debug: 3D Temp Field Visualiser</span>
-            <span class="badge b-safe">ESC Pause Menu</span>
+            <span class="card-title">No F3 or Temp Debug Overlays</span>
+            <span class="badge b-danger">Disabled</span>
           </div>
           <p>
-            Toggle <strong>Debug: 3D Temp Field</strong> from the pause menu to render translucent 3D air-block thermal
-            pockets
-            around you using a continuous gradient (Deep Blue &rarr; Ice Blue &rarr; Cyan &rarr; Green &rarr; Yellow
-            &rarr; Orange &rarr; Red)
-            with a top-right HUD legend. Foliage is treated as air-passable.
+            Both the vanilla <kbd>F3</kbd> debug screen (coordinates, entity IDs, lagometer) and the 3D temperature
+            debug visualizer are permanently disabled. Craft and hold a <strong>Thermometer</strong> to read exact
+            Celsius air and body temperatures in the wild.
           </p>
         </div>
       </div>
@@ -1626,7 +1715,8 @@
           </div>
           <ul>
             <li><strong>Walk, Strafe, Air &amp; Swim:</strong> Every bar scales <code>85% &ndash; 100%</code>
-              (<code>85% + 15% &times; w</code>); multiplied across Health, Rest, Nutrition, Water &amp; two-tailed Temp for
+              (<code>85% + 15% &times; w</code>); multiplied across Health, Rest, Nutrition, Water &amp; two-tailed Temp
+              for
               <code>44% &ndash; 100%</code>.
             </li>
             <li><strong>Block Mining Speed:</strong> Every bar scales <code>80% &ndash; 100%</code>
@@ -1711,9 +1801,9 @@
                   <td>Safe (zero healing)</td>
                 </tr>
                 <tr>
-                  <td>Cooked Fish / Cooked Porkchop</td>
+                  <td>Cooked Fish / Cooked Meat</td>
                   <td><code>+1</code></td>
-                  <td>Safe</td>
+                  <td>Safe (smelt Raw Meat / Raw Fish)</td>
                 </tr>
                 <tr>
                   <td>Cake (per slice, 6 slices)</td>
@@ -1721,9 +1811,10 @@
                   <td>Safe</td>
                 </tr>
                 <tr>
-                  <td>Raw Fish / Raw Porkchop</td>
+                  <td>Raw Fish / Raw Meat</td>
                   <td><code>+1</code></td>
-                  <td><span class="badge b-danger">&minus;1 HP Poison</span></td>
+                  <td><span class="badge b-danger">&minus;1 HP Poison</span> &bull; Dropped by Pigs, Sheep, Cows,
+                    Chickens &amp; Squid</td>
                 </tr>
                 <tr>
                   <td><strong>Mushroom Stew</strong></td>
@@ -1967,13 +2058,17 @@ lake build</pre>
           <ul>
             <li><code>HealthSpec.lean</code> &mdash; zero healing, monotonic HP, Ghost immunity, locked Hard/Tiny
               settings.</li>
-            <li><code>TemperatureSpec.lean</code> &mdash; Celsius mapping, HUD thresholds, water cooling bounds.</li>
-            <li><code>HydrationFoodSpec.lean</code> &mdash; full-bar guards, +1 Nutrition per food, raw food poison,
-              Sneak+RClick dirty water rule, instant death at 0 Water.</li>
-            <li><code>ThermometerSpec.lean</code> &mdash; Celsius HUD exclusivity, involutive 3D temp debug toggle.</li>
+            <li><code>TemperatureSpec.lean</code> &mdash; Celsius mapping, HUD thresholds, water cooling bounds,
+              two-tailed symmetry &amp; <code>&le; 2 / &ge; 18</code> critical threshold.</li>
+            <li><code>HydrationFoodSpec.lean</code> &mdash; full-bar guards, +1 Nutrition per food, Dawn
+              <code>&minus;1 HP</code> starvation, instant death at 0 Water, raw food poison, Sneak+RClick dirty water
+              rule.
+            </li>
+            <li><code>ThermometerSpec.lean</code> &mdash; Celsius HUD exclusivity; F3 &amp; 3D temp debug overlays
+              permanently disabled.</li>
             <li><code>RestAndSleepSpec.lean</code> &mdash; night-only sleep, linear Dawn Rest, 0h all-nighter
               equivalence, zero-Rest (<code>&minus;2 HP</code>) &amp; zero-Nutrition (<code>&minus;1 HP</code>) Dawn
-              penalties with Death Screen causes, combined Rest &times; Nutrition speed scaling, fatal outdoor sleep.
+              penalties with Death Screen causes, unified 5-bar speed scaling &amp; parity, fatal outdoor sleep.
             </li>
             <li><code>CheckpointSpec.lean</code> &mdash; auto initial spawn, Bed-only overwrite, Death/Ghost reload
               (SP), all-in-bed shared save &amp; single-death rollback (MP).</li>
@@ -2068,7 +2163,7 @@ lake build</pre>
         </div>
       </div>
 
-      <h3>Registered Mixins (25 Total: 11 Common, 10 Client, 4 Server)</h3>
+      <h3>Registered Mixins (24 Total: 11 Common, 9 Client, 4 Server)</h3>
       <div class="table-wrap">
         <table>
           <thead>
@@ -2083,7 +2178,7 @@ lake build</pre>
               <td><code>LivingEntityMixin</code></td>
               <td><span class="badge b-safe">Common</span></td>
               <td>Blocks all player healing; scales player walk/swim speed (<code>44%&ndash;100%</code>) across all 5
-                survival bars (Health, Rest, Nutrition, Hydration &amp; two-tailed Temperature).</td>
+                survival bars; makes Pigs, Sheep, Cows, Chickens &amp; Squid drop Raw Meat.</td>
             </tr>
             <tr>
               <td><code>PlayerEntityMixin</code></td>
@@ -2102,7 +2197,7 @@ lake build</pre>
             <tr>
               <td><code>FoodItemMixin</code>, <code>MushroomStewItemMixin</code>, <code>CakeBlockMixin</code></td>
               <td><span class="badge b-safe">Common</span></td>
-              <td>Redirects food to Nutrition, applies raw Pork/Fish poison, gives Mushroom Stew dual Nutrition +
+              <td>Redirects food to Nutrition, applies Raw Meat/Fish poison, gives Mushroom Stew dual Nutrition +
                 Hydration.</td>
             </tr>
             <tr>
@@ -2118,32 +2213,33 @@ lake build</pre>
             <tr>
               <td><code>InGameHudMixin</code></td>
               <td><span class="badge b-info">Client</span></td>
-              <td>Renders 5 survival bars, center thermal indicator, Thermometer Celsius overlay, and 3D Temp Field
-                legend.</td>
+              <td>Disables vanilla <kbd>F3</kbd> debug HUD; renders 5 survival bars, center thermal indicator, and
+                Thermometer Celsius overlay.</td>
             </tr>
             <tr>
               <td><code>MinecraftMixin</code></td>
               <td><span class="badge b-info">Client</span></td>
-              <td>Locks Tiny/Hard, auto-saves SP Initial Spawn &amp; Bed checkpoints, handles water/ground-sleep
-                right-click C2S requests.</td>
+              <td>Locks Tiny/Hard, disables <kbd>F3</kbd> debug HUD, auto-saves SP Initial Spawn &amp; Bed checkpoints,
+                handles water/ground-sleep right-click C2S requests.</td>
             </tr>
             <tr>
               <td><code>DeathScreenMixin</code>, <code>GameMenuScreenMixin</code>, <code>TitleScreenMixin</code></td>
               <td><span class="badge b-info">Client</span></td>
-              <td>Death Memorial, Spectator Ghost &amp; Load Save buttons, Survival Guide, Ghost Respawn Save, and 3D
-                Temp Field toggle.</td>
+              <td>Death Memorial, Spectator Ghost &amp; Load Save buttons, 6-page Survival Guide, and Ghost Respawn
+                Save.</td>
             </tr>
             <tr>
               <td><code>GameOptionsMixin</code>, <code>OptionsScreenMixin</code>, <code>VideoOptionsScreenMixin</code>
               </td>
               <td><span class="badge b-info">Client</span></td>
-              <td>Enforces locked Hard difficulty and Tiny render distance across options &amp; <kbd>F</kbd> fog key.
+              <td>Enforces locked Hard difficulty, Tiny render distance (<kbd>F</kbd> fog key), and disabled
+                <kbd>F3</kbd> debug flag.
               </td>
             </tr>
             <tr>
-              <td><code>GeneralStatsListWidgetMixin</code>, <code>GameRendererMixin</code></td>
+              <td><code>GeneralStatsListWidgetMixin</code></td>
               <td><span class="badge b-info">Client</span></td>
-              <td>Appends 8 survival stats to Statistics &rarr; General; renders 3D Temperature Field overlay.</td>
+              <td>Appends 8 HSB survival stats to Statistics &rarr; General.</td>
             </tr>
             <tr>
               <td><code>MinecraftServerMixin</code></td>

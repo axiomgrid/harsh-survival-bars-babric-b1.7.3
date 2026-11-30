@@ -149,6 +149,10 @@ public class HardcoreSurvivalMod {
         THERMOMETER = new ThermometerItem(NAMESPACE.id("thermometer"))
                 .setTranslationKey(NAMESPACE, "thermometer")
                 .setMaxCount(1);
+
+        // Rename vanilla Raw/Cooked Porkchops to Raw Meat / Cooked Meat
+        Item.RAW_PORKCHOP.setTranslationKey(NAMESPACE, "raw_meat");
+        Item.COOKED_PORKCHOP.setTranslationKey(NAMESPACE, "cooked_meat");
     }
 
     @EventListener

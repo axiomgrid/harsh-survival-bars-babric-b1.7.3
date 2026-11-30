@@ -34,7 +34,7 @@ theorem safe_food_never_hurts_player (s : GameState) :
   unfold eatFood
   split <;> rfl
 
-/-- Eating raw porkchop/fish while hungry deals exactly 1 HP of poison damage. -/
+/-- Eating Raw Meat or Raw Fish while hungry deals exactly 1 HP of poison damage. -/
 theorem raw_food_deals_one_poison_damage (s : GameState)
     (hAlive : s.status = .alive) (hHungry : s.nutrition < maxBar) :
     (eatFood s true).health = s.health - 1 := by
@@ -42,6 +42,11 @@ theorem raw_food_deals_one_poison_damage (s : GameState)
   have hNotFull : ¬ (s.nutrition ≥ maxBar) := by omega
   simp [hAlive, hNotFull]
   split <;> omega
+
+/-- Pigs, Sheep, Cows, Chickens, and Squid all drop at least 1 Raw Meat on death. -/
+theorem all_passive_mobs_drop_raw_meat (m : PassiveMeatMob) :
+    rawMeatDropMin m ≥ 1 := by
+  cases m <;> decide
 
 /-- Nutrition at 0 at Dawn inflicts `1` HP damage, and records `starvation` death cause if fatal. -/
 theorem zero_nutrition_at_dawn_causes_one_hp_loss_and_starvation_cause (s : GameState)

@@ -1,9 +1,9 @@
 import HSB.Transitions
 
 /-!
-# Feature Spec 4: Thermometer Exclusivity & 3D Temperature Field Debug Toggle
+# Feature Spec 4: Thermometer Exclusivity & Disabled Debug Overlays
 
-Top-level human-readable guarantees for the Thermometer item and 3D debug overlay.
+Top-level human-readable guarantees for the Thermometer item and permanently disabled F3 / 3D Temperature debug screens.
 -/
 
 namespace HSB.Specs.Thermometer
@@ -22,13 +22,14 @@ theorem celsius_hud_visible_when_alive_and_holding_thermometer (s : GameState)
   unfold canSeeCelsiusHud
   simp [hAlive, hHolding]
 
-/-- Toggling the 3D Temperature Field debug mode twice returns to the original state. -/
-theorem temp_field_debug_toggle_is_involutive (s : GameState) :
-    toggleTempFieldDebug (toggleTempFieldDebug s) = s := by
-  unfold toggleTempFieldDebug
-  cases s with
-  | mk status deathCause health lowestHealth nutrition hydration temperature rest
-       heldItem sneaking difficulty renderDistance checkpoint tempFieldDebug world =>
-    cases tempFieldDebug <;> rfl
+/-- The 3D Temperature Field debug screen is permanently disabled. -/
+theorem temp_field_debug_is_permanently_disabled (s : GameState) :
+    (toggleTempFieldDebug s).tempFieldDebug = false :=
+  rfl
+
+/-- The vanilla F3 debug screen is permanently disabled. -/
+theorem f3_debug_screen_is_permanently_disabled (s : GameState) :
+    (toggleF3Debug s).f3DebugEnabled = false :=
+  rfl
 
 end HSB.Specs.Thermometer

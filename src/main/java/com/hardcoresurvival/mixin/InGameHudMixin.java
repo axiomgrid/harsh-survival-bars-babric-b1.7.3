@@ -2,8 +2,6 @@ package com.hardcoresurvival.mixin;
 
 import com.hardcoresurvival.HardcoreSurvivalMod;
 import com.hardcoresurvival.SurvivalStatsAccess;
-import com.hardcoresurvival.TemperatureField;
-import com.hardcoresurvival.client.TemperatureFieldRenderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.hud.InGameHud;
@@ -31,6 +29,14 @@ public abstract class InGameHudMixin extends DrawContext {
 
     @Unique
     private final Random hsb$random = new Random();
+
+    // Permanently disable the vanilla F3 debug screen before InGameHud renders
+    @Inject(method = "render", at = @At("HEAD"))
+    private void hsb$disableF3DebugHud(float tickDelta, boolean screenOpen, int mouseX, int mouseY, CallbackInfo ci) {
+        if (this.minecraft != null && this.minecraft.options != null && this.minecraft.options.debugHud) {
+            this.minecraft.options.debugHud = false;
+        }
+    }
 
     @Inject(method = "render", at = @At("TAIL"))
     private void hsb$renderSurvivalBars(float tickDelta, boolean screenOpen, int mouseX, int mouseY, CallbackInfo ci) {
@@ -203,11 +209,6 @@ public abstract class InGameHudMixin extends DrawContext {
             hsb$renderThermometerOverlay(width, stats);
         }
 
-        // 5. DEBUG 3D TEMPERATURE FIELD GRADIENT LEGEND (only visible when Debug: 3D Temp Field is ON)
-        if (TemperatureFieldRenderer.isEnabled()) {
-            hsb$renderTempFieldDebugLegend(width);
-        }
-
         // Restore vanilla icons texture binding
         GL11.glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
         int vanillaIcons = this.minecraft.textureManager.getTextureId("/gui/icons.png");
@@ -305,40 +306,5 @@ public abstract class InGameHudMixin extends DrawContext {
         this.minecraft.textRenderer.drawWithShadow(lblZero, zeroTickX - this.minecraft.textRenderer.getWidth(lblZero) / 2, labelY, 0xFFFFFF);
         this.minecraft.textRenderer.drawWithShadow(lblTwenty, twentyTickX - this.minecraft.textRenderer.getWidth(lblTwenty) / 2, labelY, 0xFFFFFF);
         this.minecraft.textRenderer.drawWithShadow(lblMax, barX + barW - this.minecraft.textRenderer.getWidth(lblMax) + 2, labelY, 0xFFFFFF);
-    }
-
-    @Unique
-    private void hsb$renderTempFieldDebugLegend(int width) {
-        int panelW = 104;
-        int panelH = 34;
-        int right = width - 6;
-        int left = right - panelW;
-        int top = 6;
-        int bottom = top + panelH;
-
-        this.fill(left - 1, top - 1, right + 1, bottom + 1, 0xFF475569);
-        this.fill(left, top, right, bottom, 0xCC0D131C);
-
-        String title = "\u00a7f3D Temp Field";
-        int tw = this.minecraft.textRenderer.getWidth(title);
-        this.minecraft.textRenderer.drawWithShadow(title, left + (panelW - tw) / 2, top + 3, 0xFFFFFF);
-
-        int barX = left + 7;
-        int barW = panelW - 14;
-        int barY = top + 14;
-        int barH = 6;
-        this.fill(barX - 1, barY - 1, barX + barW + 1, barY + barH + 1, 0xFF334155);
-        for (int i = 0; i < barW; i++) {
-            double frac = (double) i / (double) Math.max(1, barW - 1);
-            int argb = TemperatureField.temperatureToArgb(frac, 0xFF);
-            this.fill(barX + i, barY, barX + i + 1, barY + barH, argb);
-        }
-
-        int lblY = top + 23;
-        this.minecraft.textRenderer.drawWithShadow("\u00a7bCold", barX, lblY, 0xFFFFFF);
-        String safe = "\u00a7aSafe";
-        this.minecraft.textRenderer.drawWithShadow(safe, barX + (barW - this.minecraft.textRenderer.getWidth(safe)) / 2, lblY, 0xFFFFFF);
-        String hot = "\u00a7cHot";
-        this.minecraft.textRenderer.drawWithShadow(hot, barX + barW - this.minecraft.textRenderer.getWidth(hot), lblY, 0xFFFFFF);
     }
 }

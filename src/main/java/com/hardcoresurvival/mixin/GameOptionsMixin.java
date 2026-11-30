@@ -29,33 +29,41 @@ public abstract class GameOptionsMixin {
     @Shadow
     public int difficulty;
 
+    @Shadow
+    public boolean debugHud;
+
     @Inject(method = "<init>(Lnet/minecraft/client/Minecraft;Ljava/io/File;)V", at = @At("TAIL"))
     private void hsb$lockOnInit(Minecraft minecraft, File file, CallbackInfo ci) {
         this.viewDistance = HSB_TINY_RENDER_DISTANCE;
         this.difficulty = HSB_HARD_DIFFICULTY;
+        this.debugHud = false;
     }
 
     @Inject(method = "<init>()V", at = @At("TAIL"))
     private void hsb$lockOnDefaultInit(CallbackInfo ci) {
         this.viewDistance = HSB_TINY_RENDER_DISTANCE;
         this.difficulty = HSB_HARD_DIFFICULTY;
+        this.debugHud = false;
     }
 
     @Inject(method = "load", at = @At("TAIL"))
     private void hsb$lockOnLoad(CallbackInfo ci) {
         this.viewDistance = HSB_TINY_RENDER_DISTANCE;
         this.difficulty = HSB_HARD_DIFFICULTY;
+        this.debugHud = false;
     }
 
     @Inject(method = "setInt", at = @At("TAIL"))
     private void hsb$lockOnSetInt(Option option, int value, CallbackInfo ci) {
         this.viewDistance = HSB_TINY_RENDER_DISTANCE;
         this.difficulty = HSB_HARD_DIFFICULTY;
+        this.debugHud = false;
     }
 
     @Inject(method = "save", at = @At("HEAD"))
     private void hsb$lockOnSave(CallbackInfo ci) {
         this.viewDistance = HSB_TINY_RENDER_DISTANCE;
         this.difficulty = HSB_HARD_DIFFICULTY;
+        this.debugHud = false;
     }
 }
