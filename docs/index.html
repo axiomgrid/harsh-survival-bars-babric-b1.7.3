@@ -81,58 +81,43 @@
       image-rendering: crisp-edges;
     }
 
-    /* Pixel-cropped icons directly from survival_icons.png (64x64 sheet, 9x9 icons scaled 2x -> 18x18) */
+    /* Pixel-cropped icons directly from survival_icons.png (256x256 sheet, 9x9 icons scaled 2x -> 18x18) */
     .hud-sprite {
       display: inline-block;
       width: 18px;
       height: 18px;
-      background-image: url("data:image/png;base64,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");
-      background-size: 128px 128px;
+      background-image: url("data:image/png;base64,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");
+      background-size: 512px 512px;
       image-rendering: pixelated;
       image-rendering: crisp-edges;
       vertical-align: -3px;
       flex-shrink: 0;
     }
 
-    .sp-heart {
-      background-position: -18px -36px;
-    }
+    .sp-heart-empty { background-position:   0px -36px; }
+    .sp-heart       { background-position: -18px -36px; }
+    .sp-heart-half  { background-position: -36px -36px; }
 
-    .sp-temp-ok {
-      background-position: -18px -54px;
-    }
+    .sp-temp-empty  { background-position:   0px -54px; }
+    .sp-temp-ok     { background-position: -18px -54px; }
+    .sp-temp-cold   { background-position: -54px -54px; }
+    .sp-temp-hot    { background-position: -90px -54px; }
 
-    .sp-temp-cold {
-      background-position: -54px -54px;
-    }
+    .sp-nut-empty   { background-position:   0px   0px; }
+    .sp-nut         { background-position: -18px   0px; }
+    .sp-nut-half    { background-position: -36px   0px; }
 
-    .sp-temp-hot {
-      background-position: -90px -54px;
-    }
+    .sp-hyd-empty   { background-position:   0px -18px; }
+    .sp-hyd         { background-position: -18px -18px; }
+    .sp-hyd-half-l  { background-position: -54px -18px; }
 
-    .sp-nut {
-      background-position: -18px 0px;
-    }
+    .sp-rest-empty  { background-position:   0px -72px; }
+    .sp-rest        { background-position: -18px -72px; }
+    .sp-rest-half   { background-position: -36px -72px; }
 
-    .sp-hyd {
-      background-position: -18px -18px;
-    }
-
-    .sp-rest {
-      background-position: -18px -72px;
-    }
-
-    .sp-ind-ok {
-      background-position: 0px -90px;
-    }
-
-    .sp-ind-fire {
-      background-position: -18px -90px;
-    }
-
-    .sp-ind-snow {
-      background-position: -36px -90px;
-    }
+    .sp-ind-ok      { background-position:   0px -90px; }
+    .sp-ind-fire    { background-position: -18px -90px; }
+    .sp-ind-snow    { background-position: -36px -90px; }
 
     /* Hero Header */
     .hero {
@@ -555,28 +540,29 @@
       background: linear-gradient(180deg, #0c121e, #090e17);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 20px 18px;
       margin: 16px 0 22px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
+      overflow-x: auto;
     }
 
     .hud-row {
       width: 100%;
-      max-width: 560px;
+      max-width: 680px;
       display: grid;
-      grid-template-columns: 1fr 34px 1fr;
-      align-items: center;
-      gap: 10px;
+      grid-template-columns: 1fr 28px 1fr;
+      align-items: end;
+      gap: 8px;
     }
 
     .hud-col-left {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      align-items: flex-start;
+      align-items: stretch;
     }
 
     .hud-col-mid {
@@ -584,42 +570,57 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      height: 100%;
-      padding-bottom: 2px;
+      padding-bottom: 5px;
     }
 
     .hud-col-right {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      align-items: flex-end;
+      align-items: stretch;
     }
 
     .bar-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--muted);
+      min-height: 28px;
+    }
+
+    .hud-icons {
       display: inline-flex;
       align-items: center;
-      gap: 2px;
-      padding: 4px 8px;
-      border-radius: 7px;
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px solid var(--border);
-      font-size: 0.76rem;
-      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .hud-icons .hud-sprite {
+      vertical-align: 0;
+      margin-right: -2px;
+    }
+
+    .hud-icons .hud-sprite:last-child {
+      margin-right: 0;
     }
 
     .bar-label {
-      margin-left: 6px;
-      margin-right: 4px;
       font-weight: 600;
       color: #cbd5e1;
+      white-space: nowrap;
     }
 
     .hotbar-mock {
       width: 100%;
-      max-width: 560px;
-      height: 28px;
+      max-width: 680px;
+      height: 30px;
       border-radius: 6px;
-      background: repeating-linear-gradient(90deg, rgba(148, 163, 184, 0.12) 0 1px, transparent 1px calc(100% / 9));
+      background: repeating-linear-gradient(90deg, rgba(148, 163, 184, 0.14) 0 1px, transparent 1px calc(100% / 9));
       border: 1px solid var(--border-strong);
       display: flex;
       align-items: center;
@@ -628,6 +629,20 @@
       font-size: 0.75rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+    }
+
+    @media (max-width: 680px) {
+      .hud-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .hud-col-mid {
+        padding: 2px 0;
+      }
+      .bar-strip {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
     }
 
     /* Celsius Scale Visual */
@@ -664,12 +679,23 @@
     }
 
     .scale-ticks {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
+      position: relative;
+      height: 18px;
+      font-size: 0.77rem;
       color: var(--muted);
       font-family: ui-monospace, monospace;
     }
+
+    .scale-ticks span {
+      position: absolute;
+      top: 0;
+      white-space: nowrap;
+    }
+
+    .scale-ticks .tick-0   { left: 0%; }
+    .scale-ticks .tick-35  { left: 35%; transform: translateX(-50%); }
+    .scale-ticks .tick-70  { left: 70%; transform: translateX(-50%); }
+    .scale-ticks .tick-100 { right: 0%; }
 
     /* Interactive Rest Calculator */
     .calc-box {
@@ -1032,42 +1058,42 @@
       <div class="hud-mock">
         <div class="hud-row">
           <div class="hud-col-left">
-            <div class="bar-strip">
-              <span class="hud-sprite sp-temp-ok"></span>
-              <span class="hud-sprite sp-temp-ok"></span>
-              <span class="hud-sprite sp-temp-ok"></span>
+            <div class="bar-strip" title="Neutral body temperature (10/20 = 37.0 C)">
+              <span class="hud-icons">
+                <span class="hud-sprite sp-temp-ok"></span><span class="hud-sprite sp-temp-ok"></span><span class="hud-sprite sp-temp-ok"></span><span class="hud-sprite sp-temp-ok"></span><span class="hud-sprite sp-temp-ok"></span><span class="hud-sprite sp-temp-empty"></span><span class="hud-sprite sp-temp-empty"></span><span class="hud-sprite sp-temp-empty"></span><span class="hud-sprite sp-temp-empty"></span><span class="hud-sprite sp-temp-empty"></span>
+              </span>
               <span class="bar-label">Temperature (h &minus; 52)</span>
             </div>
-            <div class="bar-strip">
-              <span class="hud-sprite sp-hyd"></span>
-              <span class="hud-sprite sp-hyd"></span>
-              <span class="hud-sprite sp-hyd"></span>
-              <span class="bar-label">Water / Hydration (h &minus; 42)</span>
+            <div class="bar-strip" title="Water / Hydration (left-to-right fill, below Temperature)">
+              <span class="hud-icons">
+                <span class="hud-sprite sp-hyd"></span><span class="hud-sprite sp-hyd"></span><span class="hud-sprite sp-hyd"></span><span class="hud-sprite sp-hyd"></span><span class="hud-sprite sp-hyd"></span><span class="hud-sprite sp-hyd"></span><span class="hud-sprite sp-hyd"></span><span class="hud-sprite sp-hyd-half-l"></span><span class="hud-sprite sp-hyd-empty"></span><span class="hud-sprite sp-hyd-empty"></span>
+              </span>
+              <span class="bar-label">Water (h &minus; 42)</span>
             </div>
-            <div class="bar-strip">
-              <span class="hud-sprite sp-heart"></span>
-              <span class="hud-sprite sp-heart"></span>
-              <span class="hud-sprite sp-heart"></span>
-              <span class="bar-label">Hardcore Health (h &minus; 32)</span>
+            <div class="bar-strip" title="Hardcore Health (zero healing)">
+              <span class="hud-icons">
+                <span class="hud-sprite sp-heart"></span><span class="hud-sprite sp-heart"></span><span class="hud-sprite sp-heart"></span><span class="hud-sprite sp-heart"></span><span class="hud-sprite sp-heart"></span><span class="hud-sprite sp-heart"></span><span class="hud-sprite sp-heart"></span><span class="hud-sprite sp-heart"></span><span class="hud-sprite sp-heart"></span><span class="hud-sprite sp-heart"></span>
+              </span>
+              <span class="bar-label">Health (h &minus; 32)</span>
             </div>
           </div>
 
-          <div class="hud-col-mid" title="Center Thermal Indicator">
+          <div class="hud-col-mid" title="Center Thermal Indicator (h - 32)">
             <span class="hud-sprite sp-ind-ok" title="Comfortable"></span>
           </div>
 
           <div class="hud-col-right">
-            <div class="bar-strip">
+            <div class="bar-strip" title="Rest (right-to-left fill, Dawn linear update)">
               <span class="bar-label">Rest (h &minus; 42)</span>
-              <span class="hud-sprite sp-rest"></span>
-              <span class="hud-sprite sp-rest"></span>
-              <span class="hud-sprite sp-rest"></span>
+              <span class="hud-icons">
+                <span class="hud-sprite sp-rest-empty"></span><span class="hud-sprite sp-rest-empty"></span><span class="hud-sprite sp-rest-half"></span><span class="hud-sprite sp-rest"></span><span class="hud-sprite sp-rest"></span><span class="hud-sprite sp-rest"></span><span class="hud-sprite sp-rest"></span><span class="hud-sprite sp-rest"></span><span class="hud-sprite sp-rest"></span><span class="hud-sprite sp-rest"></span>
+              </span>
             </div>
-            <div class="bar-strip">
+            <div class="bar-strip" title="Nutrition (right-to-left fill, 5 MC days)">
               <span class="bar-label">Nutrition (h &minus; 32)</span>
-              <span class="hud-sprite sp-nut"></span>
-              <span class="hud-sprite sp-nut"></span>
-              <span class="hud-sprite sp-nut"></span>
+              <span class="hud-icons">
+                <span class="hud-sprite sp-nut-empty"></span><span class="hud-sprite sp-nut-half"></span><span class="hud-sprite sp-nut"></span><span class="hud-sprite sp-nut"></span><span class="hud-sprite sp-nut"></span><span class="hud-sprite sp-nut"></span><span class="hud-sprite sp-nut"></span><span class="hud-sprite sp-nut"></span><span class="hud-sprite sp-nut"></span><span class="hud-sprite sp-nut"></span>
+              </span>
             </div>
           </div>
         </div>
@@ -1346,10 +1372,10 @@
           <div class="zone-hot" title="Hot Zone: 29.0 C to 50.0 C"></div>
         </div>
         <div class="scale-ticks">
-          <span>-20 C (0.00)</span>
-          <span>4.5 C (0.35)</span>
-          <span>29.0 C (0.70)</span>
-          <span>50 C (1.00)</span>
+          <span class="tick-0">-20 C (0.00)</span>
+          <span class="tick-35">4.5 C (0.35)</span>
+          <span class="tick-70">29.0 C (0.70)</span>
+          <span class="tick-100">50 C (1.00)</span>
         </div>
       </div>
 
