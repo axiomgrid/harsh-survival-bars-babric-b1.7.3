@@ -67,7 +67,7 @@ public class SaveFilesScreen extends Screen {
             this.pendingTagText = this.tagField.getText();
         }
         int centerX = this.width / 2;
-        int panelW = Math.min(340, this.width - 20);
+        int panelW = Math.min(368, this.width - 16);
         int left = centerX - panelW / 2;
         int fieldW = panelW - 104;
 
@@ -93,7 +93,7 @@ public class SaveFilesScreen extends Screen {
     private void rebuildButtons() {
         this.buttons.clear();
         int centerX = this.width / 2;
-        int panelW = Math.min(340, this.width - 20);
+        int panelW = Math.min(368, this.width - 16);
         int right = centerX + panelW / 2;
 
         boolean hasSlot = hasActiveSlot();
@@ -174,20 +174,42 @@ public class SaveFilesScreen extends Screen {
         super.keyPressed(character, keyCode);
     }
 
+    private String fitText(String text, int maxWidth) {
+        if (this.textRenderer.getWidth(text) <= maxWidth) {
+            return text;
+        }
+        String ellipsis = "...";
+        int limit = maxWidth - this.textRenderer.getWidth(ellipsis);
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < text.length(); i++) {
+            char ch = text.charAt(i);
+            if (ch == '\u00a7' && i + 1 < text.length()) {
+                sb.append(ch).append(text.charAt(++i));
+                continue;
+            }
+            if (this.textRenderer.getWidth(sb.toString() + ch) > limit) {
+                break;
+            }
+            sb.append(ch);
+        }
+        return sb.append(ellipsis).toString();
+    }
+
     @Override
     public void render(int mouseX, int mouseY, float delta) {
         this.renderBackground();
 
         int centerX = this.width / 2;
-        int panelW = Math.min(340, this.width - 20);
+        int panelW = Math.min(368, this.width - 16);
         int left = centerX - panelW / 2;
         int right = centerX + panelW / 2;
         int top = 34;
         int bottom = Math.max(198, this.height - 38);
+        int innerW = panelW - 28;
 
         this.drawCenteredTextWithShadow(
                 this.textRenderer,
-                "\u00a7eCheckpoint Save \u00a77(Death Reload Only)",
+                fitText("\u00a7eCheckpoint Save \u00a77(Death Reload Only)", this.width - 12),
                 centerX,
                 14,
                 0xFFFFFF
@@ -200,21 +222,21 @@ public class SaveFilesScreen extends Screen {
         if (this.isMultiplayer) {
             this.drawCenteredTextWithShadow(
                     this.textRenderer,
-                    "\u00a7eMultiplayer uses a single shared server world checkpoint.",
+                    fitText("\u00a7eMultiplayer uses a single shared server world checkpoint.", innerW),
                     centerX,
                     top + 28,
                     0xFFFF55
             );
             this.drawCenteredTextWithShadow(
                     this.textRenderer,
-                    "\u00a77Updated when everyone sleeps in a bed on the same night.",
+                    fitText("\u00a77Updated when everyone sleeps in a bed on the same night.", innerW),
                     centerX,
                     top + 44,
                     0xAAAAAA
             );
             this.drawCenteredTextWithShadow(
                     this.textRenderer,
-                    "\u00a77Any player dying automatically rolls the entire world back.",
+                    fitText("\u00a77Any player dying automatically rolls the entire world back.", innerW),
                     centerX,
                     top + 60,
                     0xAAAAAA
@@ -222,43 +244,43 @@ public class SaveFilesScreen extends Screen {
         } else if (this.slot == null) {
             this.drawCenteredTextWithShadow(
                     this.textRenderer,
-                    "\u00a77No checkpoint save found yet.",
+                    fitText("\u00a77No checkpoint save found yet.", innerW),
                     centerX,
                     top + 30,
                     0xAAAAAA
             );
             this.drawCenteredTextWithShadow(
                     this.textRenderer,
-                    "\u00a77Checkpoints auto-save at initial spawn and on every Bed sleep.",
+                    fitText("\u00a77Checkpoints auto-save at initial spawn and on every Bed sleep.", innerW),
                     centerX,
                     top + 46,
                     0xAAAAAA
             );
         } else {
-            this.fill(left + 10, top + 10, right - 10, top + 82, 0x991C2430);
+            this.fill(left + 10, top + 8, right - 10, top + 84, 0x991C2430);
 
-            int y = top + 17;
+            int y = top + 14;
             String header = (this.slot.tag == null || this.slot.tag.isEmpty())
                     ? "\u00a7f" + this.slot.label
                     : "\u00a7b[" + this.slot.tag + "] \u00a7f" + this.slot.label;
-            this.drawCenteredTextWithShadow(this.textRenderer, header, centerX, y, 0xFFFFFF);
+            this.drawCenteredTextWithShadow(this.textRenderer, fitText(header, innerW), centerX, y, 0xFFFFFF);
             y += 14;
 
-            String meta = "\u00a77Saved: " + this.slot.createdAt + "   Pos: (" + this.slot.x + ", " + this.slot.y + ", " + this.slot.z + ")";
-            this.drawCenteredTextWithShadow(this.textRenderer, meta, centerX, y, 0xCCCCCC);
+            String meta = "\u00a77Saved: " + this.slot.createdAt + "  Pos: (" + this.slot.x + ", " + this.slot.y + ", " + this.slot.z + ")";
+            this.drawCenteredTextWithShadow(this.textRenderer, fitText(meta, innerW), centerX, y, 0xCCCCCC);
             y += 16;
 
-            String bars = "\u00a7cHP: " + this.slot.hp + "/20"
-                    + "   \u00a7eTemp: " + this.slot.temp + "/20"
-                    + "   \u00a76Nut: " + this.slot.nut + "/20"
-                    + "   \u00a7bHyd: " + this.slot.hyd + "/20"
-                    + "   \u00a7dRest: " + this.slot.rest + "/20";
-            this.drawCenteredTextWithShadow(this.textRenderer, bars, centerX, y, 0xFFFFFF);
+            String bars = "\u00a7cHP:" + this.slot.hp + "/20"
+                    + "  \u00a7eTemp:" + this.slot.temp + "/20"
+                    + "  \u00a76Nut:" + this.slot.nut + "/20"
+                    + "  \u00a7bHyd:" + this.slot.hyd + "/20"
+                    + "  \u00a7dRest:" + this.slot.rest + "/20";
+            this.drawCenteredTextWithShadow(this.textRenderer, fitText(bars, innerW), centerX, y, 0xFFFFFF);
             y += 16;
 
             this.drawCenteredTextWithShadow(
                     this.textRenderer,
-                    "\u00a77Auto-created on first spawn; overwritten only by Bed sleep.",
+                    fitText("\u00a77Auto-created on first spawn; overwritten only by Bed sleep.", innerW),
                     centerX,
                     y,
                     0x94A3B8
@@ -267,13 +289,13 @@ public class SaveFilesScreen extends Screen {
             if (this.tagField != null) {
                 this.tagField.render();
                 if (!this.tagField.focused && this.tagField.getText().isEmpty()) {
-                    this.drawTextWithShadow(this.textRenderer, "Optional description tag...", left + 17, 137, 0x777777);
+                    this.drawTextWithShadow(this.textRenderer, fitText("Optional description tag...", panelW - 114), left + 17, 137, 0x777777);
                 }
             }
         }
 
         if (this.statusMessage != null && !this.statusMessage.isEmpty()) {
-            this.drawCenteredTextWithShadow(this.textRenderer, this.statusMessage, centerX, bottom - 13, 0xFFFFFF);
+            this.drawCenteredTextWithShadow(this.textRenderer, fitText(this.statusMessage, innerW), centerX, bottom - 13, 0xFFFFFF);
         }
 
         super.render(mouseX, mouseY, delta);

@@ -13,6 +13,7 @@ namespace HSB
 def initWorld (w : WorldEnv) : GameState :=
   let base : GameState :=
     { status := .alive
+      deathCause := .none
       health := maxHealth
       lowestHealth := maxHealth
       nutrition := maxBar
@@ -32,16 +33,20 @@ def initWorld (w : WorldEnv) : GameState :=
 def attemptHeal (s : GameState) (_amount : Nat) : GameState :=
   s
 
-/-- Direct damage (reduces Health & lowestHealth; triggers permadeath at 0; ignored if dead/ghost). -/
-def takeDamage (s : GameState) (amount : Nat) : GameState :=
+/-- Direct damage with explicit death cause (reduces Health & lowestHealth; triggers permadeath at 0). -/
+def takeDamageWithCause (s : GameState) (amount : Nat) (cause : DeathCause) : GameState :=
   if s.status ≠ .alive then s
   else
     let newHp := s.health - amount
     let newLow := min s.lowestHealth newHp
     if newHp = 0 then
-      { s with health := 0, lowestHealth := 0, status := .permadead }
+      { s with health := 0, lowestHealth := 0, status := .permadead, deathCause := cause }
     else
       { s with health := newHp, lowestHealth := newLow }
+
+/-- General direct damage. -/
+def takeDamage (s : GameState) (amount : Nat) : GameState :=
+  takeDamageWithCause s amount .general
 
 /-- Eating any food item restores exactly 1.0 Nutrition point (blocked when full); raw pork/fish deal 1 HP poison damage. -/
 def eatFood (s : GameState) (isRaw : Bool) : GameState :=
@@ -68,15 +73,32 @@ def drinkDirtyWater (s : GameState) : GameState :=
         temperature := coolFromDrinking s.temperature }
     takeDamage hydrated 1
 
+/-- Hydration hitting 0 immediately causes fatal dehydration death (unlike Nutrition/Rest). -/
+def checkHydrationZero (s : GameState) : GameState :=
+  if s.status = .alive ∧ s.hydration = 0 then
+    { s with health := 0, lowestHealth := 0, status := .permadead, deathCause := .dehydration }
+  else
+    s
+
+/-- Apply Dawn zero-Nutrition penalty: if Nutrition is 0 at Dawn, lose 1 HP (starvation death cause if fatal). -/
+def applyDawnNutrition (s : GameState) : GameState :=
+  if s.status = .alive ∧ s.nutrition = 0 then
+    takeDamageWithCause s dawnZeroNutritionDamage .starvation
+  else
+    s
+
 /-- Apply linear Dawn Rest update for `ticksSlept` (0 if awake all night, up to 12,000 if slept at dusk).
-    If Rest reaches 0 after sleeping below the 8h threshold (or staying awake), deals `dawnZeroRestDamage` (2 HP). -/
+    - If Rest reaches 0 after sleeping < 8h (or staying awake), inflicts 2 HP (`sleepDeprivation`).
+    - Then, if still alive and Nutrition is 0 at Dawn, inflicts 1 HP (`starvation`). -/
 def applyDawnRest (s : GameState) (ticksSlept : Nat) : GameState :=
   let newRest := applyRestAtDawn s.rest ticksSlept
   let rested := { s with rest := newRest }
-  if newRest = 0 ∧ ticksSlept < fullNightTicks then
-    takeDamage rested dawnZeroRestDamage
-  else
-    rested
+  let afterSleep :=
+    if newRest = 0 ∧ ticksSlept < fullNightTicks then
+      takeDamageWithCause rested dawnZeroRestDamage .sleepDeprivation
+    else
+      rested
+  applyDawnNutrition afterSleep
 
 /-- Sleeping at any time during night (`tod >= 12,000`) on Ground or Bed, waking at Dawn (`24,000`). -/
 def attemptSleep (s : GameState) (kind : SleepKind) : GameState :=
@@ -87,7 +109,7 @@ def attemptSleep (s : GameState) (kind : SleepKind) : GameState :=
     let fatalOutdoorAttack := s.world.outdoors && sleepOverlapsNight s.world.timeOfDay planned
     if fatalOutdoorAttack = true then
       -- Attacked and killed in sleep outdoors; previous checkpoint is preserved untouched!
-      { s with health := 0, lowestHealth := 0, status := .permadead }
+      { s with health := 0, lowestHealth := 0, status := .permadead, deathCause := .outdoorSleep }
     else
       let woken := applyDawnRest s planned
       if woken.status ≠ .alive then woken
@@ -97,7 +119,7 @@ def attemptSleep (s : GameState) (kind : SleepKind) : GameState :=
       else
         woken
 
-/-- Dawn arrives while the player stayed awake: updates Rest exactly as if 0 hours were slept. -/
+/-- Dawn arrives while the player stayed awake: updates Rest as if 0 hours were slept, then checks Dawn Nutrition. -/
 def dawnWithoutSleep (s : GameState) : GameState :=
   if s.status ≠ .alive then s
   else applyDawnRest s 0
@@ -115,6 +137,7 @@ def reloadCheckpoint (s : GameState) (screen : MenuScreen) : GameState :=
     | some cp =>
         { s with
           status := .alive
+          deathCause := .none
           health := cp.health
           lowestHealth := cp.health
           nutrition := cp.nutrition
@@ -148,6 +171,7 @@ inductive LivingAction where
   | eat (isRaw : Bool)
   | drinkClean
   | drinkDirty
+  | hydrationTick
   | sleep (kind : SleepKind)
   | dawnAwake
   | changeSettings (newDiff newRender : Nat)
@@ -162,6 +186,7 @@ def stepLiving (s : GameState) (a : LivingAction) : GameState :=
   | .eat isRaw => eatFood s isRaw
   | .drinkClean => drinkCleanWater s
   | .drinkDirty => drinkDirtyWater s
+  | .hydrationTick => checkHydrationZero s
   | .sleep kind => attemptSleep s kind
   | .dawnAwake => dawnWithoutSleep s
   | .changeSettings d r => attemptChangeSettings s d r

@@ -5,14 +5,14 @@ import net.minecraft.world.World;
 public final class HardcoreStats {
 
     public static final String[] LABELS = new String[] {
-            "Hardcore: Days survived",
-            "Hardcore: Meals eaten",
-            "Hardcore: Clean water drunk",
-            "Hardcore: Dirty water drunk",
-            "Hardcore: Rainwater collected",
-            "Hardcore: Exhaustion collapses",
-            "Hardcore: Nightmares endured",
-            "Hardcore: Poison damage taken"
+            "HSB: Days survived",
+            "HSB: Meals eaten",
+            "HSB: Clean water drunk",
+            "HSB: Dirty water drunk",
+            "HSB: Rainwater collected",
+            "HSB: Dawn harm penalties",
+            "HSB: Outdoor sleep attacks",
+            "HSB: Poison damage taken"
     };
 
     private HardcoreStats() {}

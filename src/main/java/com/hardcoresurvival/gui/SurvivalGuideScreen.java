@@ -4,6 +4,9 @@ import com.hardcoresurvival.SurvivalStatsAccess;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class SurvivalGuideScreen extends Screen {
 
     private static final int BTN_PREV = 1;
@@ -19,80 +22,85 @@ public class SurvivalGuideScreen extends Screen {
     private static final String[] PAGE_TITLES = new String[] {
             "1. Five Survival Bars & Rules",
             "2. Temperature & Precautions",
-            "3. Rest, Sleep Debt & Outdoor Danger",
+            "3. Rest, Night Sleep & Speeds",
             "4. Food, Hydration & Rain/Snow",
-            "5. Purification, Ghost View & Stats"
+            "5. Water Purification & Checkpoints",
+            "6. Co-op, Memorial & Ghost View"
     };
 
     private static final String[][] PAGE_LINES = new String[][] {
             new String[] {
-                    "\u00a7cHealth (10 Hardcore Hearts): \u00a77Never heals or regenerates.",
-                    "\u00a76Nutrition (10 Drumsticks): \u00a77Drains in 3 Minecraft weeks (7h).",
-                    "\u00a7bHydration (10 Droplets): \u00a77Drains in 3 Minecraft days (1h).",
-                    "\u00a7eTemperature (10 Thermometers): \u00a77Starts at 10/20; 0 or 20 kills!",
-                    "\u00a7dRest (10 Moons): \u00a77Drains in 18 Minecraft hours (15m).",
+                    "\u00a7fLeft HUD (Instant-Lethal Bars):",
+                    "  \u00a7cHealth: \u00a77Never heals or regenerates (0 = death).",
+                    "  \u00a7bWater (below Temp): \u00a77Drains in 3 MC days (0 = death).",
+                    "  \u00a7eTemperature (top): \u00a77Starts at 10/20; 0 or 20 = death.",
+                    "\u00a7fRight HUD (Dawn-Penalty Bars):",
+                    "  \u00a76Nutrition: \u00a77Drains in 5 MC days; 0 at Dawn = \u00a7c-1 HP\u00a77.",
+                    "  \u00a7dRest: \u00a77Linear Dawn update; 0 at Dawn (<8h) = \u00a7c-2 HP\u00a77.",
                     "",
-                    "\u00a7fLocked Hardcore Settings:",
-                    "  \u00a77- Difficulty locked to \u00a7cHard\u00a77.",
-                    "  \u00a77- Render Distance locked to \u00a7fTiny\u00a77.",
-                    "  \u00a77- Sleeping advances Nutrition, Hydration & Temperature.",
-                    "",
-                    "\u00a7ePermadeath: \u00a77Health/Nutrition/Hydration at 0, or Temp at 0/20."
+                    "\u00a7fLocked: \u00a7cHard \u00a77difficulty & \u00a7fTiny \u00a77render distance.",
+                    "\u00a77ALL 5 bars linearly scale walk/swim & mining speeds!"
             },
             new String[] {
-                    "\u00a7eDriven by Beta 1.7.3's Perlin Noise Temperature Map:",
-                    "  \u00a77- Starts at half (\u00a7f10/20\u00a77). Extreme cold/heat kills in ~3 in-game hrs.",
-                    "  \u00a77- Center HUD: \u00a77Circle\u00a77=safe, \u00a7cFire\u00a77=overheating, \u00a7bSnowflake\u00a77=cold.",
+                    "\u00a7eDriven by Beta 1.7.3's Perlin Temperature Map:",
+                    "  \u00a77- Starts at \u00a7f10/20\u00a77; extremes kill in ~3 MC hours.",
+                    "  \u00a77- Two-tailed: drifting from 10 slows speed; shakes \u00a7b<=2\u00a77/\u00a7c>=18\u00a77.",
+                    "  \u00a77- Center HUD: \u00a77Circle\u00a77=safe, \u00a7cFire\u00a77=hot, \u00a7bSnowflake\u00a77=cold.",
                     "",
-                    "\u00a7bWarming: \u00a77Torches, Lit Furnaces, Fire, Lava, shelter, avoid rain/water.",
-                    "\u00a7cCooling: \u00a7bDrink water \u00a77(-4 temp toward 10), swim, shade, or night.",
-                    "\u00a76Leather Armor: \u00a77Each piece slows extreme temp drift by 15% (up to 60%).",
+                    "\u00a7bWarming: \u00a77Torches, Furnaces, Fire, Lava, shelter, stay dry.",
+                    "\u00a7cCooling: \u00a7bDrink water \u00a77(-4 toward 10), swim, shade, night.",
+                    "\u00a76Leather Armor: \u00a77-15% extreme drift per piece (up to 60%).",
                     "",
-                    "\u00a7fThermometer (Craft: 2 Glass vertically over 1 Redstone):",
-                    "  \u00a77- Hold to see exact Celsius scale (Air -20..50C, Body 32..42C).",
-                    "  \u00a77- Right-click to log a live Celsius reading in chat."
+                    "\u00a7fThermometer (2 Glass over 1 Redstone):",
+                    "  \u00a77- Hold for Celsius HUD (Air -20..50C, Body 32..42C)."
             },
             new String[] {
                     "\u00a7dLinear Rest Bar, Night Sleep & Speed Scaling:",
-                    "  \u00a77- Sleep ANY time at night (after dusk) on \u00a7fGround \u00a77(\u00a7eZ\u00a77) or \u00a7fBed\u00a77.",
-                    "  \u00a77- Always wakes at \u00a7fDawn\u00a77; \u00a7fBed \u00a77also updates your checkpoint.",
+                    "  \u00a77- Sleep ANY time after dusk on \u00a7fGround \u00a77(\u00a7eZ\u00a77) or \u00a7fBed\u00a77.",
+                    "  \u00a77- Always wakes at \u00a7fDawn\u00a77; \u00a7fBed \u00a77updates your checkpoint.",
                     "  \u00a77- \u00a7cOutdoors overlapping night\u00a77: killed in your sleep!",
                     "",
-                    "\u00a7eRealistic Dawn Rest Formula (1 Rest pt / hr vs 8h baseline):",
-                    "  \u00a77- \u00a7a12h (Dusk->Dawn)\u00a77: +4 | \u00a7f8h (10pm->Dawn)\u00a77: 0 | \u00a7e4h\u00a77: -4 | \u00a7c0h\u00a77: -8",
-                    "  \u00a77- Staying awake past Dawn counts as \u00a7c0 hours slept (-8 Rest)\u00a77.",
-                    "  \u00a77- Reaching \u00a7c0 Rest at Dawn\u00a77 costs \u00a7c-1 permanent Heart (-2 HP)\u00a77!",
-                    "  \u00a77- Speed scales with Rest: \u00a7fWalk/Swim 50-100%\u00a77, \u00a7fMining 40-100%\u00a77."
+                    "\u00a7eDawn Rest Formula (1 pt/hr vs 8h baseline):",
+                    "  \u00a77- \u00a7a12h (Dusk)\u00a77: +4 | \u00a7f8h (10pm)\u00a77: 0 | \u00a7e4h\u00a77: -4 | \u00a7c0h\u00a77: -8",
+                    "  \u00a77- Staying awake past Dawn counts as \u00a7c0h slept (-8 Rest)\u00a77.",
+                    "  \u00a77- At Dawn: \u00a7c0 Rest = -2 HP\u00a77; \u00a7c0 Nutrition = -1 HP\u00a77.",
+                    "  \u00a77- All 5 bars scale speed: \u00a7fWalk 44-100%\u00a77, \u00a7fMine 33-100%\u00a77."
             },
             new String[] {
-                    "\u00a76Food -> Nutrition (Every food restores \u00a7f+1 Nutrition\u00a76):",
-                    "  \u00a77- All foods & Cake slices restore \u00a7f+1 pt\u00a77 (~1 MC day of food).",
-                    "  \u00a77- Raw Porkchop & Raw Fish inflict \u00a7c-1 HP poison\u00a77.",
-                    "  \u00a7aMushroom Stew: \u00a77+1 Nutrition + \u00a7bFull Hydration\u00a77 (safe!)",
-                    "  \u00a77- Eating is blocked when Nutrition is already full (20/20).",
+                    "\u00a76Food -> Nutrition (5-Day Drain; \u00a7f+1\u00a76 per food):",
+                    "  \u00a77- Every food & Cake slice gives \u00a7f+1 Nutrition\u00a77 (max 20).",
+                    "  \u00a77- Low Nutrition slows speed; \u00a7c0 at Dawn = -1 HP\u00a77.",
+                    "  \u00a77- Raw Porkchop & Raw Fish deal \u00a7c-1 HP poison\u00a77.",
+                    "  \u00a7aMushroom Stew: \u00a77+1 Nutrition + \u00a7bFull Water\u00a77 (safe!)",
                     "",
                     "\u00a7bCollecting & Drinking Water:",
-                    "  \u00a77- \u00a7eDirty Water \u00a77= Full Hydration, \u00a7c-1 HP\u00a77. Always requires \u00a7eSneak+RClick\u00a77.",
-                    "  \u00a77- \u00a7fWater Bucket \u00a77normal right-click places water like vanilla.",
-                    "  \u00a77- \u00a7fEmpty Bowl \u00a77on water source -> \u00a7bWater Bowl (Dirty)\u00a77.",
-                    "  \u00a77- \u00a7bRain\u00a77: Right-click outdoors in rain with empty Bowl/Bucket.",
-                    "  \u00a77- \u00a7fSnow\u00a77: Craft Snowball/Snow Block + Bowl/Bucket -> Dirty Water."
+                    "  \u00a77- \u00a7eDirty Water\u00a77: Full Water, \u00a7c-1 HP\u00a77 (\u00a7eSneak+RClick\u00a77 only).",
+                    "  \u00a77- Normal right-click with Water Bucket places water.",
+                    "  \u00a77- Fill Bowls/Buckets from sources, \u00a7bRain\u00a77, or \u00a7fSnow\u00a77."
             },
             new String[] {
-                    "\u00a7aWater Purification (Zero Poisoning on Normal Right-Click):",
-                    "  \u00a77- Shapeless craft Water Bucket or Water Bowl + any ONE of:",
+                    "\u00a7aWater Purification (Safe Normal Right-Click):",
+                    "  \u00a77- Shapeless craft Water Bucket or Bowl + any ONE of:",
                     "  \u00a7e    Sand, Gravel, Any Wool, Charcoal, or Sugar",
-                    "  \u00a77- Furnace boiling: smelt metal \u00a7fWater Bucket \u00a77-> \u00a7bClean Bucket\u00a77.",
-                    "  \u00a77  (Wooden Water Bowls cannot be smelted in a furnace.)",
+                    "  \u00a77- Furnace: smelt metal \u00a7fWater Bucket \u00a77-> \u00a7bClean Bucket\u00a77.",
+                    "  \u00a77  (Wooden Water Bowls cannot be smelted.)",
                     "",
-                    "\u00a7eDeath Memorial, Checkpoint Save, Statistics & Ghost View:",
-                    "  \u00a77- First spawn auto-saves; \u00a7fBed sleep \u00a77updates your single checkpoint.",
-                    "  \u00a77- Singleplayer: reload upon death (\u00a7fLoad Save...\u00a77 or Ghost ESC \u00a7fRespawn Save\u00a77).",
-                    "  \u00a77- Multiplayer: \u00a7f1 shared world checkpoint\u00a77 (everyone sleeps in beds same night);",
-                    "  \u00a77  any single player dying triggers an automatic \u00a7eworld rollback\u00a77.",
-                    "  \u00a77- Death Screen shows a run Memorial & writes \u00a7fhardcore_memorial.txt\u00a77.",
+                    "\u00a7eSingle World Checkpoint (Death Reload Only):",
+                    "  \u00a77- Auto-saved on first spawn; only \u00a7fBed sleep \u00a77updates it.",
+                    "  \u00a77- Ground sleep or dying outdoors never overwrites it.",
+                    "  \u00a77- Singleplayer: reload via \u00a7fLoad Save... \u00a77or Ghost ESC."
+            },
+            new String[] {
+                    "\u00a7dCo-op Multiplayer Shared Checkpoint:",
+                    "  \u00a77- Server maintains \u00a7f1 shared checkpoint \u00a77for all players.",
+                    "  \u00a77- Updates only when \u00a7eeveryone \u00a77sleeps in beds same night.",
+                    "  \u00a77- If \u00a7cany player dies\u00a77, the whole world rolls back in 3s.",
+                    "",
+                    "\u00a7eDeath Memorial, Stats & Spectator Ghost View:",
+                    "  \u00a77- Death Screen displays exact cause & run Memorial.",
+                    "  \u00a77- Saves \u00a7fhardcore_memorial.txt \u00a77in your world folder.",
                     "  \u00a77- Custom survival stats appear in \u00a7fStatistics -> General\u00a77.",
-                    "  \u00a77- Ghost View: \u00a7fSpace\u00a77 Up | \u00a7fShift\u00a77 Down | \u00a7fESC\u00a77 Quit."
+                    "  \u00a77- Ghost View: \u00a7fSpace\u00a77 Up | \u00a7fShift\u00a77 Down | \u00a7fESC\u00a77 Respawn/Quit."
             }
     };
 
@@ -104,7 +112,7 @@ public class SurvivalGuideScreen extends Screen {
     @Override
     public void init() {
         this.buttons.clear();
-        int btnY = this.height - 28;
+        int btnY = this.height - 26;
         int centerX = this.width / 2;
 
         this.prevButton = new ButtonWidget(BTN_PREV, centerX - 154, btnY, 90, 20, "< Previous");
@@ -152,29 +160,100 @@ public class SurvivalGuideScreen extends Screen {
         super.keyPressed(character, keyCode);
     }
 
+    private String lastColorCode(String text) {
+        String code = "";
+        for (int i = 0; i < text.length() - 1; i++) {
+            if (text.charAt(i) == '\u00a7') {
+                code = text.substring(i, i + 2);
+                i++;
+            }
+        }
+        return code;
+    }
+
+    private List<String> wrapLine(String line, int maxWidth) {
+        List<String> out = new ArrayList<>();
+        if (line.isEmpty() || this.textRenderer.getWidth(line) <= maxWidth) {
+            out.add(line);
+            return out;
+        }
+        String indent = line.startsWith("  ") ? "    " : "";
+        String[] words = line.split(" ");
+        StringBuilder current = new StringBuilder();
+        String activeColor = "";
+        for (int i = 0; i < words.length; i++) {
+            String w = words[i];
+            if (current.length() == 0) {
+                current.append(w);
+                activeColor = lastColorCode(w);
+            } else {
+                String candidate = current + " " + w;
+                if (this.textRenderer.getWidth(candidate) <= maxWidth) {
+                    current.append(' ').append(w);
+                    String c = lastColorCode(w);
+                    if (!c.isEmpty()) {
+                        activeColor = c;
+                    }
+                } else {
+                    out.add(current.toString());
+                    current.setLength(0);
+                    current.append(indent).append(activeColor).append(w);
+                    String c = lastColorCode(w);
+                    if (!c.isEmpty()) {
+                        activeColor = c;
+                    }
+                }
+            }
+        }
+        if (current.length() > 0) {
+            out.add(current.toString());
+        }
+        return out;
+    }
+
+    private String fitLine(String text, int maxWidth) {
+        if (this.textRenderer.getWidth(text) <= maxWidth) {
+            return text;
+        }
+        String ellipsis = "...";
+        int limit = maxWidth - this.textRenderer.getWidth(ellipsis);
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < text.length(); i++) {
+            char ch = text.charAt(i);
+            if (ch == '\u00a7' && i + 1 < text.length()) {
+                sb.append(ch).append(text.charAt(++i));
+                continue;
+            }
+            if (this.textRenderer.getWidth(sb.toString() + ch) > limit) {
+                break;
+            }
+            sb.append(ch);
+        }
+        return sb.append(ellipsis).toString();
+    }
+
     @Override
     public void render(int mouseX, int mouseY, float delta) {
         this.renderBackground();
 
         int centerX = this.width / 2;
-        int panelW = Math.min(350, this.width - 20);
+        int panelW = Math.min(370, this.width - 16);
         int left = centerX - panelW / 2;
         int right = centerX + panelW / 2;
-        int top = 26;
-        int bottom = this.height - 36;
+        int top = 24;
+        int bottom = this.height - 32;
+        int innerW = panelW - 18;
 
         this.fill(left - 1, top - 1, right + 1, bottom + 1, 0xFF4A5568);
         this.fill(left, top, right, bottom, 0xCC0F141B);
 
-        this.drawCenteredTextWithShadow(
-                this.textRenderer,
+        String topHeading = fitLine(
                 "\u00a7eHSB (Harsh Survival Bars) \u00a77- Guide (" + (this.currentPage + 1) + "/" + PAGE_TITLES.length + ")",
-                centerX,
-                10,
-                0xFFFFFF
+                this.width - 12
         );
+        this.drawCenteredTextWithShadow(this.textRenderer, topHeading, centerX, 9, 0xFFFFFF);
 
-        int y = top + 8;
+        int y = top + 7;
 
         if (this.minecraft != null && this.minecraft.player instanceof SurvivalStatsAccess stats) {
             int hp = this.minecraft.player.health;
@@ -187,25 +266,29 @@ public class SurvivalGuideScreen extends Screen {
             String status = stats.hsb$isGhostMode()
                     ? "\u00a7eStatus: Spectator Ghost View (Permadead)"
                     : "\u00a7cHP:" + hp + " \u00a7eTemp:" + temp + " \u00a76Nut:" + nut + " \u00a7bHyd:" + hyd + " \u00a7dRest:" + rst + speedPart;
-            this.drawCenteredTextWithShadow(this.textRenderer, status, centerX, y, 0xFFFFFF);
-            y += 13;
+            this.drawCenteredTextWithShadow(this.textRenderer, fitLine(status, innerW), centerX, y, 0xFFFFFF);
+            y += 12;
             this.fill(left + 10, y, right - 10, y + 1, 0x6694A3B8);
-            y += 6;
+            y += 5;
         }
 
-        this.drawCenteredTextWithShadow(this.textRenderer, "\u00a7f" + PAGE_TITLES[this.currentPage], centerX, y, 0xFFFFFF);
-        y += 14;
+        this.drawCenteredTextWithShadow(this.textRenderer, fitLine("\u00a7f" + PAGE_TITLES[this.currentPage], innerW), centerX, y, 0xFFFFFF);
+        y += 13;
 
         String[] lines = PAGE_LINES[this.currentPage];
-        int textX = left + 10;
+        int textX = left + 9;
         for (String line : lines) {
-            if (y + 9 > bottom - 4) {
-                break;
+            if (line.isEmpty()) {
+                y += 5;
+                continue;
             }
-            if (!line.isEmpty()) {
-                this.drawTextWithShadow(this.textRenderer, line, textX, y, 0xFFFFFF);
+            for (String wrapped : wrapLine(line, innerW)) {
+                if (y + 9 > bottom - 3) {
+                    break;
+                }
+                this.drawTextWithShadow(this.textRenderer, wrapped, textX, y, 0xFFFFFF);
+                y += 10;
             }
-            y += line.isEmpty() ? 5 : 10;
         }
 
         super.render(mouseX, mouseY, delta);

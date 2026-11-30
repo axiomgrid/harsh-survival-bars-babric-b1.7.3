@@ -48,7 +48,16 @@ public abstract class InGameHudMixin extends DrawContext {
         if (stats.hsb$isGhostMode()) {
             String banner = "\u00a7e[SPECTATOR GHOST VIEW] \u00a7fPress ESC to Respawn at Checkpoint or Quit";
             int textW = this.minecraft.textRenderer.getWidth(banner);
-            this.minecraft.textRenderer.drawWithShadow(banner, (width - textW) / 2, 10, 0xFFFFFF);
+            if (textW <= width - 12) {
+                this.minecraft.textRenderer.drawWithShadow(banner, (width - textW) / 2, 10, 0xFFFFFF);
+            } else {
+                String line1 = "\u00a7e[SPECTATOR GHOST VIEW]";
+                String line2 = "\u00a7fPress ESC to Respawn Save or Quit";
+                int w1 = this.minecraft.textRenderer.getWidth(line1);
+                int w2 = this.minecraft.textRenderer.getWidth(line2);
+                this.minecraft.textRenderer.drawWithShadow(line1, (width - w1) / 2, 6, 0xFFFFFF);
+                this.minecraft.textRenderer.drawWithShadow(line2, (width - w2) / 2, 17, 0xFFFFFF);
+            }
             return;
         }
 
@@ -77,11 +86,31 @@ public abstract class InGameHudMixin extends DrawContext {
             }
         }
 
-        // 2. LEFT SIDE ABOVE HEALTH: Temperature Bar (10 thermometer icons, 20 points, starts at 10)
-        // Shift up by 10px when underwater so vanilla Air Bubbles (height - 41) never overlap.
-        // Display only shows 0 at exact hypothermia death (<= 0) and 20 at exact heatstroke death (>= 20).
+        // 2. LEFT SIDE ABOVE HEALTH (shifted up 10px underwater above Air Bubbles):
+        //    - Water / Hydration (height - 42 - airOffset), below Temperature
+        //    - Temperature (height - 52 - airOffset), above Water
         int airOffset = this.minecraft.player.isSubmergedInWater() ? 10 : 0;
-        int tempBaseY = height - 42 - airOffset;
+        int hydrationBaseY = height - 42 - airOffset;
+        int tempBaseY = height - 52 - airOffset;
+
+        int hydration = (int) Math.ceil(stats.hsb$getHydration());
+        this.hsb$random.setSeed(this.ticks * 312871L + 37L);
+        for (int i = 0; i < 10; i++) {
+            int iconX = leftEdge + i * 8;
+            int iconY = hydrationBaseY + (hydration <= 4 ? this.hsb$random.nextInt(3) - 1 : 0);
+            this.drawTexture(iconX, iconY, 0, 9, 9, 9);
+
+            int threshold = i * 2 + 1;
+            if (hydration > threshold) {
+                this.drawTexture(iconX, iconY, 9, 9, 9, 9);
+            } else if (hydration == threshold) {
+                // Left-filled half droplet (u=27, v=9) for left-side left-to-right fill
+                this.drawTexture(iconX, iconY, 27, 9, 9, 9);
+            }
+        }
+
+        // Temperature Bar (10 thermometer icons, 20 points, starts at 10)
+        // Display only shows 0 at exact hypothermia death (<= 0) and 20 at exact heatstroke death (>= 20).
         float rawTemp = stats.hsb$getTemperature();
         int temp;
         if (rawTemp <= 0.0f) {
@@ -91,7 +120,8 @@ public abstract class InGameHudMixin extends DrawContext {
         } else {
             temp = Math.max(1, Math.min(19, Math.round(rawTemp)));
         }
-        boolean tempExtreme = (temp <= 4 || temp >= 16);
+        // Two-tailed critical shake threshold is half of the one-tailed <= 4 threshold (<= 2 cold or >= 18 hot)
+        boolean tempExtreme = (temp <= 2 || temp >= 18);
         int fullTempU = (temp <= 6) ? 27 : (temp >= 14 ? 45 : 9);
         int halfTempU = (temp <= 6) ? 36 : (temp >= 14 ? 54 : 18);
 
@@ -126,16 +156,14 @@ public abstract class InGameHudMixin extends DrawContext {
         int indicatorY = height - 32 + (tempExtreme ? this.hsb$random.nextInt(3) - 1 : 0);
         this.drawTexture(indicatorX, indicatorY, indicatorU, 45, 9, 9);
 
-        // 3. RIGHT SIDE: Nutrition, Hydration, and Rest (shifted up 10px when wearing armor)
+        // 3. RIGHT SIDE: Nutrition and Rest (the two speed-scaling / Dawn-penalty bars; shifted up 10px with armor)
         int nutrition = (int) Math.ceil(stats.hsb$getNutrition());
-        int hydration = (int) Math.ceil(stats.hsb$getHydration());
         int rest = (int) Math.ceil(stats.hsb$getRest());
 
         int armorOffset = this.minecraft.player.inventory.getTotalArmorDurability() > 0 ? 10 : 0;
         int rightEdge = width / 2 + 91;
         int nutritionBaseY = height - 32 - armorOffset;
-        int hydrationBaseY = height - 42 - armorOffset;
-        int restBaseY = height - 52 - armorOffset;
+        int restBaseY = height - 42 - armorOffset;
 
         this.hsb$random.setSeed(this.ticks * 312871L + 101L);
 
@@ -153,21 +181,7 @@ public abstract class InGameHudMixin extends DrawContext {
             }
         }
 
-        // Hydration Bar (10 water droplets, loses left half first)
-        for (int i = 0; i < 10; i++) {
-            int iconX = rightEdge - i * 8 - 9;
-            int iconY = hydrationBaseY + (hydration <= 4 ? this.hsb$random.nextInt(3) - 1 : 0);
-            this.drawTexture(iconX, iconY, 0, 9, 9, 9);
-
-            int threshold = i * 2 + 1;
-            if (hydration > threshold) {
-                this.drawTexture(iconX, iconY, 9, 9, 9, 9);
-            } else if (hydration == threshold) {
-                this.drawTexture(iconX, iconY, 18, 9, 9, 9);
-            }
-        }
-
-        // Rest Bar (10 sleep/moon icons above Hydration, loses left half first; shakes when <= 4)
+        // Rest Bar (10 sleep/moon icons above Nutrition, loses left half first; shakes when <= 4)
         for (int i = 0; i < 10; i++) {
             int iconX = rightEdge - i * 8 - 9;
             int iconY = restBaseY + (rest <= 4 ? this.hsb$random.nextInt(3) - 1 : 0);
@@ -207,13 +221,6 @@ public abstract class InGameHudMixin extends DrawContext {
         double airC = HardcoreSurvivalMod.ambientToCelsius(clampedAmbient);
         double bodyC = HardcoreSurvivalMod.bodyToCelsius(stats.hsb$getTemperature());
 
-        int panelW = 178;
-        int panelH = 39;
-        int left = (width - panelW) / 2;
-        int top = 6;
-        int right = left + panelW;
-        int bottom = top + panelH;
-
         int borderColor;
         String airColor;
         if (clampedAmbient < HardcoreSurvivalMod.TEMP_COMFORT_MIN) {
@@ -236,10 +243,6 @@ public abstract class InGameHudMixin extends DrawContext {
             bodyColor = "\u00a7e";
         }
 
-        // Glass-styled instrument backing
-        this.fill(left - 1, top - 1, right + 1, bottom + 1, borderColor);
-        this.fill(left, top, right, bottom, 0xCC0D131C);
-
         // Row 1: Precise 0.1 C readout for Air & Body temperature
         String readout = String.format(
                 Locale.US,
@@ -247,11 +250,22 @@ public abstract class InGameHudMixin extends DrawContext {
                 airColor, airC, bodyColor, bodyC
         );
         int readoutW = this.minecraft.textRenderer.getWidth(readout);
+        int panelW = Math.max(178, readoutW + 16);
+        int panelH = 39;
+        int left = (width - panelW) / 2;
+        int top = 6;
+        int right = left + panelW;
+        int bottom = top + panelH;
+
+        // Glass-styled instrument backing
+        this.fill(left - 1, top - 1, right + 1, bottom + 1, borderColor);
+        this.fill(left, top, right, bottom, 0xCC0D131C);
+
         this.minecraft.textRenderer.drawWithShadow(readout, left + (panelW - readoutW) / 2, top + 4, 0xFFFFFF);
 
         // Row 2: Precision graduated Celsius scale bar (-20 C .. 50 C)
-        int barX = left + 14;
         int barW = 150;
+        int barX = left + (panelW - barW) / 2;
         int barY = top + 17;
         int barH = 6;
 

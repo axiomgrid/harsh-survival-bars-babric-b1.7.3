@@ -9,10 +9,10 @@ A layered, dependency-free (zero Mathlib) Lean 4 formal model of HSB's gameplay 
 3. **Layer 3 — `HSB/Lemmas/`**: Internal arithmetic and case-splitting proof helpers.
 4. **Layer 4 — `HSB/Specs/`**: Human-readable top-level theorems grouped by feature. Review only `HSB/Specs/*.lean` to audit every mod guarantee without proof clutter:
    - `HealthSpec.lean` — zero healing, monotonic health, Ghost immunity, locked Hard/Tiny settings
-   - `TemperatureSpec.lean` — Celsius mapping, HUD indicator thresholds, water cooling bounds
-   - `HydrationFoodSpec.lean` — full-bar guards, raw food poisoning, Sneak+RClick dirty water protection
+   - `TemperatureSpec.lean` — Celsius mapping, HUD indicator thresholds, water cooling bounds, two-tailed symmetry & `<= 2.0` / `>= 18.0` critical threshold
+   - `HydrationFoodSpec.lean` — full-bar guards, `+1` Nutrition per food, Dawn `-1 HP` starvation with Death Screen cause, instant `0` Hydration death, raw food poisoning, Sneak+RClick dirty water protection
    - `ThermometerSpec.lean` — Celsius HUD exclusivity, 3D temp field debug toggle
-   - `RestAndSleepSpec.lean` — night-only sleep (Dusk→Dawn), linear real-life Dawn Rest formula (8h baseline, 0h all-nighter), zero-Rest Dawn HP loss, linear walk/mining speed scaling, equal Ground/Bed rest, fatal outdoor night sleep
+   - `RestAndSleepSpec.lean` — night-only sleep (Dusk→Dawn), linear real-life Dawn Rest formula (8h baseline, 0h all-nighter), Dawn `-2 HP` sleep deprivation with Death Screen cause, unified 5-bar walk/mining speed scaling & parity, equal Ground/Bed rest, fatal outdoor night sleep
    - `CheckpointSpec.lean` — auto initial spawn save, Bed-only overwrite, Death/Ghost-only reload (SP), shared all-in-bed checkpoint & single-death world rollback (co-op MP)
 
 ## Running the Proof Check

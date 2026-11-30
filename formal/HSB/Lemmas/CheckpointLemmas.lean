@@ -6,20 +6,32 @@ import HSB.Transitions
 
 namespace HSB.Lemmas
 
-theorem takeDamage_preserves_checkpoint (s : GameState) (amt : Nat) :
-    (takeDamage s amt).checkpoint = s.checkpoint := by
-  unfold takeDamage
+theorem takeDamageWithCause_preserves_checkpoint (s : GameState) (amt : Nat) (c : DeathCause) :
+    (takeDamageWithCause s amt c).checkpoint = s.checkpoint := by
+  unfold takeDamageWithCause
   split
   · rfl
   · dsimp only
     split <;> rfl
 
+theorem takeDamage_preserves_checkpoint (s : GameState) (amt : Nat) :
+    (takeDamage s amt).checkpoint = s.checkpoint :=
+  takeDamageWithCause_preserves_checkpoint s amt .general
+
+theorem applyDawnNutrition_preserves_checkpoint (s : GameState) :
+    (applyDawnNutrition s).checkpoint = s.checkpoint := by
+  unfold applyDawnNutrition
+  split
+  · exact takeDamageWithCause_preserves_checkpoint s dawnZeroNutritionDamage .starvation
+  · rfl
+
 theorem applyDawnRest_preserves_checkpoint (s : GameState) (ticks : Nat) :
     (applyDawnRest s ticks).checkpoint = s.checkpoint := by
   unfold applyDawnRest
   dsimp only
+  rw [applyDawnNutrition_preserves_checkpoint]
   split
-  · exact takeDamage_preserves_checkpoint { s with rest := applyRestAtDawn s.rest ticks } dawnZeroRestDamage
+  · exact takeDamageWithCause_preserves_checkpoint { s with rest := applyRestAtDawn s.rest ticks } dawnZeroRestDamage .sleepDeprivation
   · rfl
 
 theorem ground_sleep_preserves_checkpoint_aux (s : GameState) :

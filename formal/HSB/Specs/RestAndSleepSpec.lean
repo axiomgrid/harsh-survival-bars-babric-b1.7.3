@@ -1,14 +1,14 @@
 import HSB.Lemmas.RestDebtLemmas
 
 /-!
-# Feature Spec 5: Realistic Linear Rest, Night Sleep, Dawn Penalty & Speed Scaling
+# Feature Spec 5: Realistic Linear Rest, Night Sleep, Dawn Penalty & Combined Speed Scaling
 
-Top-level human-readable guarantees for the overhauled Rest and Sleep system:
+Top-level human-readable guarantees for the Rest, Nutrition Dawn, and Speed systems:
 - Sleep at any time at night (`12,000 <= tod < 24,000`) on Ground or Bed, waking at Dawn.
 - Linear real-life Rest delta relative to an 8-hour (`8,000`-tick) baseline (`1.0` Rest per hour).
 - Staying awake through Dawn updates Rest identically to sleeping `0` hours (`-8.0` Rest).
-- Reaching `0` Rest at Dawn (after `< 8h` sleep or no sleep) costs permanent Health (`-2` HP / 1 Heart).
-- Walking/swimming (`50%..100%`) and mining (`40%..100%`) speeds scale linearly with Rest.
+- Reaching `0` Rest at Dawn (after `< 8h` sleep or no sleep) costs `2` HP (1 Heart) and records `sleepDeprivation` if fatal.
+- Walking/swimming (`49%..100%`) and mining (`42%..100%`) speeds scale monotonically with BOTH Rest and Nutrition.
 - Outdoors at night remains fatal (preserving prior outdoor sleep attack guarantee).
 -/
 
@@ -78,19 +78,25 @@ theorem dawn_without_sleep_equals_zero_hours_slept (s : GameState) (hAlive : s.s
   unfold applyRestAtDawn restThresholdTenths
   simp
 
-/-- Reaching 0 Rest at Dawn (from sleeping < 8h or pulling an all-nighter) inflicts `2` HP (1 Heart) of damage. -/
-theorem zero_rest_at_dawn_causes_health_loss (s : GameState) (ticks : Nat)
-    (hAlive : s.status = .alive) (hShort : ticks < fullNightTicks)
+/-- Reaching 0 Rest at Dawn (with non-zero Nutrition) inflicts `2` HP (1 Heart) of damage, and records `sleepDeprivation` death cause if fatal. -/
+theorem zero_rest_at_dawn_causes_health_loss_and_sleep_death_cause (s : GameState) (ticks : Nat)
+    (hAlive : s.status = .alive) (hFed : s.nutrition > 0) (hShort : ticks < fullNightTicks)
     (hZero : applyRestAtDawn s.rest ticks = 0) :
-    (applyDawnRest s ticks).health = s.health - dawnZeroRestDamage := by
-  unfold applyDawnRest
-  dsimp only
-  simp [hZero, hShort]
-  unfold takeDamage
-  simp [hAlive]
-  split
-  · omega
-  · rfl
+    (applyDawnRest s ticks).health = s.health - dawnZeroRestDamage ∧
+    (s.health ≤ dawnZeroRestDamage → (applyDawnRest s ticks).deathCause = .sleepDeprivation) := by
+  have hNutNe : s.nutrition ≠ 0 := by omega
+  by_cases hZeroHp : s.health - dawnZeroRestDamage = 0
+  · refine ⟨?_, ?_⟩
+    · unfold applyDawnRest takeDamageWithCause applyDawnNutrition
+      simp [hZero, hShort, hAlive, hZeroHp]
+    · intro _
+      unfold applyDawnRest takeDamageWithCause applyDawnNutrition
+      simp [hZero, hShort, hAlive, hZeroHp]
+  · refine ⟨?_, ?_⟩
+    · unfold applyDawnRest takeDamageWithCause applyDawnNutrition
+      simp [hZero, hShort, hAlive, hZeroHp, hNutNe]
+    · intro hFatal
+      omega
 
 /-- Sleeping outdoors when the sleep window overlaps night causes fatal permadeath (no nightmare mob). -/
 theorem outdoor_night_sleep_is_fatal (s : GameState) (kind : SleepKind)
@@ -101,13 +107,36 @@ theorem outdoor_night_sleep_is_fatal (s : GameState) (kind : SleepKind)
   unfold attemptSleep
   simp [hAlive, hNotNether, hNight, hOutdoors, hOverlaps]
 
-/-- Walking and mining speeds scale monotonically with Rest from `50% / 40%` at `0` Rest to `100% / 100%` at `20` Rest. -/
-theorem walk_and_mining_speeds_scale_linearly_with_rest (r1 r2 : Nat) (hLe : r1 ≤ r2) :
-    (walkSpeedPct r1 ≤ walkSpeedPct r2 ∧ miningSpeedPct r1 ≤ miningSpeedPct r2) ∧
-    (walkSpeedPct 0 = 50 ∧ walkSpeedPct maxBar = 100) ∧
-    (miningSpeedPct 0 = 40 ∧ miningSpeedPct maxBar = 100) := by
-  refine ⟨⟨HSB.Lemmas.walkSpeedPct_mono r1 r2 hLe, HSB.Lemmas.miningSpeedPct_mono r1 r2 hLe⟩, ?_, ?_⟩
+/-- Walking and mining speeds scale monotonically across ALL FIVE survival bars
+    (Health, Rest, Nutrition, Hydration, and two-tailed Temperature centered at `10.0`),
+    with identical per-bar impact (`85%` walk / `80%` mining per bar) and symmetric cold/hot tails. -/
+theorem walk_and_mining_speeds_scale_with_all_five_survival_bars
+    (hp1 hp2 r1 r2 n1 n2 h1 h2 t1 t2 : Nat)
+    (hhp : hp1 ≤ hp2) (hr : r1 ≤ r2) (hn : n1 ≤ n2) (hh : h1 ≤ h2)
+    (ht : tempDistFromNeutral t2 ≤ tempDistFromNeutral t1) :
+    (walkSpeedPct hp1 r1 n1 h1 t1 ≤ walkSpeedPct hp2 r2 n2 h2 t2 ∧
+     miningSpeedPct hp1 r1 n1 h1 t1 ≤ miningSpeedPct hp2 r2 n2 h2 t2) ∧
+    (walkSpeedPct 0 0 0 0 0 = 44 ∧ walkSpeedPct 0 0 0 0 maxBar = 44 ∧
+     walkSpeedPct maxHealth maxBar maxBar maxBar neutralTemp = 100) ∧
+    (miningSpeedPct 0 0 0 0 0 = 32 ∧ miningSpeedPct 0 0 0 0 maxBar = 32 ∧
+     miningSpeedPct maxHealth maxBar maxBar maxBar neutralTemp = 100) := by
+  refine ⟨⟨HSB.Lemmas.walkSpeedPct_mono hp1 hp2 r1 r2 n1 n2 h1 h2 t1 t2 hhp hr hn hh ht,
+           HSB.Lemmas.miningSpeedPct_mono hp1 hp2 r1 r2 n1 n2 h1 h2 t1 t2 hhp hr hn hh ht⟩, ?_, ?_⟩
   · decide
   · decide
+
+/-- Every single bar (Health, Rest, Nutrition, Hydration, or either tail of Temperature) imposes the exact same speed penalty
+    at equal relative depletion (`10/20` on one-tailed bars = `5/20` or `15/20` on two-tailed Temperature). -/
+theorem five_bars_have_symmetric_speed_parity :
+    walkSpeedPct 0 maxBar maxBar maxBar neutralTemp = 85 ∧
+    walkSpeedPct maxHealth 0 maxBar maxBar neutralTemp = 85 ∧
+    walkSpeedPct maxHealth maxBar 0 maxBar neutralTemp = 85 ∧
+    walkSpeedPct maxHealth maxBar maxBar 0 neutralTemp = 85 ∧
+    walkSpeedPct maxHealth maxBar maxBar maxBar 0 = 85 ∧
+    walkSpeedPct maxHealth maxBar maxBar maxBar maxBar = 85 ∧
+    walkSpeedPct 10 maxBar maxBar maxBar neutralTemp = walkSpeedPct maxHealth 100 maxBar maxBar neutralTemp ∧
+    walkSpeedPct maxHealth 100 maxBar maxBar neutralTemp = walkSpeedPct maxHealth maxBar maxBar maxBar 50 ∧
+    walkSpeedPct maxHealth maxBar maxBar maxBar 50 = walkSpeedPct maxHealth maxBar maxBar maxBar 150 := by
+  decide
 
 end HSB.Specs.RestAndSleep

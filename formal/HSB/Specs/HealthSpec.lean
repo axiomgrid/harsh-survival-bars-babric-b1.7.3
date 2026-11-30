@@ -22,7 +22,7 @@ theorem health_never_increases_on_any_living_action (s : GameState) (a : LivingA
 theorem lethal_damage_causes_permadeath (s : GameState) (amount : Nat)
     (hAlive : s.status = .alive) (hLethal : amount ≥ s.health) :
     (takeDamage s amount).status = .permadead ∧ (takeDamage s amount).health = 0 := by
-  unfold takeDamage
+  unfold takeDamage takeDamageWithCause
   have hSub : s.health - amount = 0 := by omega
   simp [hAlive, hSub]
 
@@ -30,7 +30,7 @@ theorem lethal_damage_causes_permadeath (s : GameState) (amount : Nat)
 theorem ghost_mode_is_immune_to_damage (s : GameState) (amount : Nat)
     (hGhost : s.status = .ghost) :
     takeDamage s amount = s := by
-  unfold takeDamage
+  unfold takeDamage takeDamageWithCause
   simp [hGhost]
 
 /-- Difficulty (Hard = 3) and Render Distance (Tiny = 3) stay locked across every living action. -/

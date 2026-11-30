@@ -27,7 +27,7 @@ theorem temp_field_debug_toggle_is_involutive (s : GameState) :
     toggleTempFieldDebug (toggleTempFieldDebug s) = s := by
   unfold toggleTempFieldDebug
   cases s with
-  | mk status health lowestHealth nutrition hydration temperature rest
+  | mk status deathCause health lowestHealth nutrition hydration temperature rest
        heldItem sneaking difficulty renderDistance checkpoint tempFieldDebug world =>
     cases tempFieldDebug <;> rfl
 

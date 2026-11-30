@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -30,9 +31,12 @@
       --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-    html, body {
+    html,
+    body {
       margin: 0;
       padding: 0;
       background:
@@ -45,7 +49,8 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    code, pre {
+    code,
+    pre {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
@@ -88,16 +93,46 @@
       vertical-align: -3px;
       flex-shrink: 0;
     }
-    .sp-heart      { background-position: -18px -36px; }
-    .sp-temp-ok    { background-position: -18px -54px; }
-    .sp-temp-cold  { background-position: -54px -54px; }
-    .sp-temp-hot   { background-position: -90px -54px; }
-    .sp-nut        { background-position: -18px   0px; }
-    .sp-hyd        { background-position: -18px -18px; }
-    .sp-rest       { background-position: -18px -72px; }
-    .sp-ind-ok     { background-position:   0px -90px; }
-    .sp-ind-fire   { background-position: -18px -90px; }
-    .sp-ind-snow   { background-position: -36px -90px; }
+
+    .sp-heart {
+      background-position: -18px -36px;
+    }
+
+    .sp-temp-ok {
+      background-position: -18px -54px;
+    }
+
+    .sp-temp-cold {
+      background-position: -54px -54px;
+    }
+
+    .sp-temp-hot {
+      background-position: -90px -54px;
+    }
+
+    .sp-nut {
+      background-position: -18px 0px;
+    }
+
+    .sp-hyd {
+      background-position: -18px -18px;
+    }
+
+    .sp-rest {
+      background-position: -18px -72px;
+    }
+
+    .sp-ind-ok {
+      background-position: 0px -90px;
+    }
+
+    .sp-ind-fire {
+      background-position: -18px -90px;
+    }
+
+    .sp-ind-snow {
+      background-position: -36px -90px;
+    }
 
     /* Hero Header */
     .hero {
@@ -154,11 +189,36 @@
       color: #cbd5e1;
       letter-spacing: 0.01em;
     }
-    .pill.red    { border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; background: rgba(239, 68, 68, 0.1); }
-    .pill.blue   { border-color: rgba(56, 189, 248, 0.4); color: #7dd3fc; background: rgba(56, 189, 248, 0.1); }
-    .pill.purple { border-color: rgba(168, 85, 247, 0.4); color: #d8b4fe; background: rgba(168, 85, 247, 0.1); }
-    .pill.green  { border-color: rgba(34, 197, 94, 0.4); color: #86efac; background: rgba(34, 197, 94, 0.1); }
-    .pill.amber  { border-color: rgba(245, 158, 11, 0.4); color: #fcd34d; background: rgba(245, 158, 11, 0.1); }
+
+    .pill.red {
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    .pill.blue {
+      border-color: rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .pill.purple {
+      border-color: rgba(168, 85, 247, 0.4);
+      color: #d8b4fe;
+      background: rgba(168, 85, 247, 0.1);
+    }
+
+    .pill.green {
+      border-color: rgba(34, 197, 94, 0.4);
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.1);
+    }
+
+    .pill.amber {
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.1);
+    }
 
     /* Sticky Tab Navigation */
     .tab-shell {
@@ -236,8 +296,15 @@
     }
 
     @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(6px); }
-      to   { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* Headings & Sections */
@@ -292,13 +359,33 @@
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
     }
 
-    .card.accent-red    { border-top: 3px solid var(--health); }
-    .card.accent-temp   { border-top: 3px solid var(--temp); }
-    .card.accent-cold   { border-top: 3px solid var(--cold); }
-    .card.accent-nut    { border-top: 3px solid var(--nut); }
-    .card.accent-hyd    { border-top: 3px solid var(--hyd); }
-    .card.accent-rest   { border-top: 3px solid var(--rest); }
-    .card.accent-clean  { border-top: 3px solid var(--clean); }
+    .card.accent-red {
+      border-top: 3px solid var(--health);
+    }
+
+    .card.accent-temp {
+      border-top: 3px solid var(--temp);
+    }
+
+    .card.accent-cold {
+      border-top: 3px solid var(--cold);
+    }
+
+    .card.accent-nut {
+      border-top: 3px solid var(--nut);
+    }
+
+    .card.accent-hyd {
+      border-top: 3px solid var(--hyd);
+    }
+
+    .card.accent-rest {
+      border-top: 3px solid var(--rest);
+    }
+
+    .card.accent-clean {
+      border-top: 3px solid var(--clean);
+    }
 
     .card-head {
       display: flex;
@@ -322,7 +409,10 @@
       color: #cbd5e1;
       font-size: 0.91rem;
     }
-    .card p:last-child { margin-bottom: 0; }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
 
     .card ul {
       margin: 6px 0 0;
@@ -330,8 +420,14 @@
       color: #cbd5e1;
       font-size: 0.9rem;
     }
-    .card li { margin-bottom: 5px; }
-    .card li:last-child { margin-bottom: 0; }
+
+    .card li {
+      margin-bottom: 5px;
+    }
+
+    .card li:last-child {
+      margin-bottom: 0;
+    }
 
     /* Callouts */
     .callout {
@@ -344,16 +440,33 @@
       font-size: 0.92rem;
       color: #dbe6f3;
     }
+
     .callout strong.title {
       display: block;
       margin-bottom: 4px;
       color: #f8fafc;
       font-size: 0.96rem;
     }
-    .callout.danger { border-left-color: var(--health); background: rgba(239, 68, 68, 0.08); }
-    .callout.warn   { border-left-color: var(--nut);    background: rgba(245, 158, 11, 0.08); }
-    .callout.rest   { border-left-color: var(--rest);   background: rgba(168, 85, 247, 0.09); }
-    .callout.clean  { border-left-color: var(--clean);  background: rgba(34, 197, 94, 0.08); }
+
+    .callout.danger {
+      border-left-color: var(--health);
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .callout.warn {
+      border-left-color: var(--nut);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .callout.rest {
+      border-left-color: var(--rest);
+      background: rgba(168, 85, 247, 0.09);
+    }
+
+    .callout.clean {
+      border-left-color: var(--clean);
+      background: rgba(34, 197, 94, 0.08);
+    }
 
     /* Badges */
     .badge {
@@ -365,11 +478,36 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
-    .b-safe   { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
-    .b-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
-    .b-warn   { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
-    .b-info   { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
-    .b-purple { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.35); }
+
+    .b-safe {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .b-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .b-warn {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .b-info {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .b-purple {
+      background: rgba(168, 85, 247, 0.16);
+      color: #d8b4fe;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+    }
 
     /* Tables */
     .table-wrap {
@@ -386,7 +524,8 @@
       font-size: 0.89rem;
     }
 
-    th, td {
+    th,
+    td {
       padding: 10px 14px;
       text-align: left;
       border-bottom: 1px solid var(--border);
@@ -403,8 +542,13 @@
       white-space: nowrap;
     }
 
-    tr:last-child td { border-bottom: none; }
-    tr:hover td { background: rgba(148, 163, 184, 0.04); }
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(148, 163, 184, 0.04);
+    }
 
     /* HUD Visual Mockup */
     .hud-mock {
@@ -418,6 +562,7 @@
       align-items: center;
       gap: 10px;
     }
+
     .hud-row {
       width: 100%;
       max-width: 560px;
@@ -426,9 +571,30 @@
       align-items: center;
       gap: 10px;
     }
-    .hud-col-left  { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-    .hud-col-mid   { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; padding-bottom: 2px; }
-    .hud-col-right { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+
+    .hud-col-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-start;
+    }
+
+    .hud-col-mid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      padding-bottom: 2px;
+    }
+
+    .hud-col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-end;
+    }
+
     .bar-strip {
       display: inline-flex;
       align-items: center;
@@ -440,18 +606,20 @@
       font-size: 0.76rem;
       color: var(--muted);
     }
+
     .bar-label {
       margin-left: 6px;
       margin-right: 4px;
       font-weight: 600;
       color: #cbd5e1;
     }
+
     .hotbar-mock {
       width: 100%;
       max-width: 560px;
       height: 28px;
       border-radius: 6px;
-      background: repeating-linear-gradient(90deg, rgba(148,163,184,0.12) 0 1px, transparent 1px calc(100% / 9));
+      background: repeating-linear-gradient(90deg, rgba(148, 163, 184, 0.12) 0 1px, transparent 1px calc(100% / 9));
       border: 1px solid var(--border-strong);
       display: flex;
       align-items: center;
@@ -470,17 +638,31 @@
       padding: 16px 20px;
       margin: 14px 0 20px;
     }
+
     .celsius-bar {
       height: 18px;
       border-radius: 9px;
       overflow: hidden;
       display: flex;
-      border: 1px solid rgba(255,255,255,0.16);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       margin: 10px 0 8px;
     }
-    .zone-cold { width: 35%; background: linear-gradient(90deg, #1d4ed8, #38bdf8); }
-    .zone-safe { width: 35%; background: linear-gradient(90deg, #16a34a, #22c55e); }
-    .zone-hot  { width: 30%; background: linear-gradient(90deg, #f97316, #dc2626); }
+
+    .zone-cold {
+      width: 35%;
+      background: linear-gradient(90deg, #1d4ed8, #38bdf8);
+    }
+
+    .zone-safe {
+      width: 35%;
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+    }
+
+    .zone-hot {
+      width: 30%;
+      background: linear-gradient(90deg, #f97316, #dc2626);
+    }
+
     .scale-ticks {
       display: flex;
       justify-content: space-between;
@@ -497,12 +679,14 @@
       padding: 18px 20px;
       margin: 16px 0 22px;
     }
+
     .calc-controls {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
       margin-top: 12px;
     }
+
     .calc-field label {
       display: flex;
       justify-content: space-between;
@@ -511,11 +695,13 @@
       margin-bottom: 6px;
       font-weight: 600;
     }
+
     .calc-field input[type="range"] {
       width: 100%;
       accent-color: #a855f7;
       cursor: pointer;
     }
+
     .calc-toggle {
       display: inline-flex;
       align-items: center;
@@ -525,24 +711,28 @@
       margin-top: 6px;
       cursor: pointer;
     }
+
     .calc-results {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 10px;
       margin-top: 16px;
     }
+
     .stat-tile {
       background: rgba(11, 15, 23, 0.78);
       border: 1px solid var(--border);
       border-radius: 9px;
       padding: 10px 12px;
     }
+
     .stat-tile .k {
       font-size: 0.74rem;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
+
     .stat-tile .v {
       font-size: 1.18rem;
       font-weight: 800;
@@ -560,6 +750,7 @@
       gap: 14px;
       align-items: flex-start;
     }
+
     .item-icon-box {
       width: 52px;
       height: 52px;
@@ -571,15 +762,18 @@
       justify-content: center;
       flex-shrink: 0;
     }
+
     .item-icon-box img {
       width: 36px;
       height: 36px;
     }
+
     .item-card h4 {
       margin: 0 0 3px;
       font-size: 0.96rem;
       color: #f8fafc;
     }
+
     .item-id {
       display: inline-block;
       font-size: 0.74rem;
@@ -588,7 +782,10 @@
     }
 
     /* Copy Button on Code Blocks */
-    .copy-wrap { position: relative; }
+    .copy-wrap {
+      position: relative;
+    }
+
     .copy-btn {
       position: absolute;
       top: 8px;
@@ -602,7 +799,11 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .copy-btn:hover { background: #334155; color: #fff; }
+
+    .copy-btn:hover {
+      background: #334155;
+      color: #fff;
+    }
 
     /* Keycap */
     kbd {
@@ -638,6 +839,7 @@
       gap: 10px;
       flex-wrap: wrap;
     }
+
     .dl-btn {
       appearance: none;
       border: 1px solid rgba(34, 197, 94, 0.55);
@@ -656,8 +858,15 @@
       transition: transform 0.12s ease, filter 0.15s ease;
       text-decoration: none;
     }
-    .dl-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .dl-btn:active { transform: translateY(0); }
+
+    .dl-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .dl-btn:active {
+      transform: translateY(0);
+    }
 
     .dl-banner {
       background: linear-gradient(135deg, rgba(34, 197, 94, 0.13), rgba(14, 165, 233, 0.10));
@@ -671,18 +880,21 @@
       gap: 18px;
       flex-wrap: wrap;
     }
+
     .dl-meta {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-top: 8px;
     }
+
     .step-list {
       list-style: none;
       padding: 0;
       margin: 10px 0 0;
       counter-reset: hsbstep;
     }
+
     .step-list li {
       counter-increment: hsbstep;
       position: relative;
@@ -691,7 +903,11 @@
       color: #cbd5e1;
       font-size: 0.91rem;
     }
-    .step-list li:last-child { margin-bottom: 0; }
+
+    .step-list li:last-child {
+      margin-bottom: 0;
+    }
+
     .step-list li::before {
       content: counter(hsbstep);
       position: absolute;
@@ -709,22 +925,31 @@
       align-items: center;
       justify-content: center;
     }
+
     a.ext-link {
       color: #7dd3fc;
       text-decoration: none;
       border-bottom: 1px dotted rgba(125, 211, 252, 0.5);
     }
-    a.ext-link:hover { color: #bae6fd; border-bottom-style: solid; }
+
+    a.ext-link:hover {
+      color: #bae6fd;
+      border-bottom-style: solid;
+    }
   </style>
 </head>
+
 <body>
 
   <!-- HERO HEADER -->
   <header class="hero">
-    <img class="hero-logo" src="data:image/png;base64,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" alt="HSB Logo" />
+    <img class="hero-logo"
+      src="data:image/png;base64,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"
+      alt="HSB Logo" />
     <div class="hero-text">
       <h1>HSB — Harsh Survival Bars</h1>
-      <p class="hero-sub">Babric + StationAPI Mod for Minecraft Beta 1.7.3 &bull; Mod ID: <code>hardcoresurvival</code> &bull; v1.0.0 &bull; <strong>Vibecoded by Lorenzo Granado</strong></p>
+      <p class="hero-sub">Babric + StationAPI Mod for Minecraft Beta 1.7.3 &bull; Mod ID: <code>hardcoresurvival</code>
+        &bull; v1.0.0 &bull; <strong>Vibecoded by Lorenzo Granado</strong></p>
       <div class="pill-row">
         <span class="pill red">No Healing • Locked Hard</span>
         <span class="pill blue">Tiny Render Locked</span>
@@ -734,7 +959,8 @@
       </div>
     </div>
     <div class="hero-actions">
-      <a class="dl-btn" href="https://modrinth.com/mod/harsh-survival-bars" target="_blank" rel="noopener" title="Download HSB on Modrinth">
+      <a class="dl-btn" href="https://modrinth.com/mod/harsh-survival-bars" target="_blank" rel="noopener"
+        title="Download HSB on Modrinth">
         &#8681; Download on Modrinth
       </a>
     </div>
@@ -786,7 +1012,8 @@
           </div>
           <p>
             Permanently enforced in <code>options.txt</code>, every client &amp; server tick, and the Options menu
-            (Difficulty button is disabled). Combined with zero healing, every heart lost stays lost until you reload a checkpoint.
+            (Difficulty button is disabled). Combined with zero healing, every heart lost stays lost until you reload a
+            checkpoint.
           </p>
         </div>
         <div class="card accent-cold">
@@ -809,7 +1036,13 @@
               <span class="hud-sprite sp-temp-ok"></span>
               <span class="hud-sprite sp-temp-ok"></span>
               <span class="hud-sprite sp-temp-ok"></span>
-              <span class="bar-label">Temperature (h &minus; 42)</span>
+              <span class="bar-label">Temperature (h &minus; 52)</span>
+            </div>
+            <div class="bar-strip">
+              <span class="hud-sprite sp-hyd"></span>
+              <span class="hud-sprite sp-hyd"></span>
+              <span class="hud-sprite sp-hyd"></span>
+              <span class="bar-label">Water / Hydration (h &minus; 42)</span>
             </div>
             <div class="bar-strip">
               <span class="hud-sprite sp-heart"></span>
@@ -825,16 +1058,10 @@
 
           <div class="hud-col-right">
             <div class="bar-strip">
-              <span class="bar-label">Rest (h &minus; 52)</span>
+              <span class="bar-label">Rest (h &minus; 42)</span>
               <span class="hud-sprite sp-rest"></span>
               <span class="hud-sprite sp-rest"></span>
               <span class="hud-sprite sp-rest"></span>
-            </div>
-            <div class="bar-strip">
-              <span class="bar-label">Hydration (h &minus; 42)</span>
-              <span class="hud-sprite sp-hyd"></span>
-              <span class="hud-sprite sp-hyd"></span>
-              <span class="hud-sprite sp-hyd"></span>
             </div>
             <div class="bar-strip">
               <span class="bar-label">Nutrition (h &minus; 32)</span>
@@ -846,8 +1073,14 @@
         </div>
         <div class="hotbar-mock">Hotbar (Slots 1 &ndash; 9)</div>
         <div style="font-size:0.8rem; color:var(--muted); text-align:center;">
-          Temperature shifts up <code>10px</code> underwater (above Air Bubbles). Right-side bars shift up <code>10px</code> when wearing Armor.
-          Center icon shows <span class="hud-sprite sp-ind-ok"></span> Safe, <span class="hud-sprite sp-ind-fire"></span> Overheating, or <span class="hud-sprite sp-ind-snow"></span> Too Cold.
+          Left side holds the 3 instant-lethal bars: <strong>Water &amp; Temperature</strong> shift up <code>10px</code>
+          underwater (above Air Bubbles).
+          Right side holds the 2 Dawn-penalty endurance bars: <strong>Nutrition &amp; Rest</strong> shift up
+          <code>10px</code> when wearing Armor.
+          <strong>All 5 survival bars</strong> (Health, Water, two-tailed Temperature, Nutrition &amp; Rest) scale walk &amp; mining speeds.
+          Center icon shows <span class="hud-sprite sp-ind-ok"></span> Safe, <span
+            class="hud-sprite sp-ind-fire"></span> Overheating, or <span class="hud-sprite sp-ind-snow"></span> Too
+          Cold.
         </div>
       </div>
 
@@ -867,31 +1100,44 @@
               <td><span class="hud-sprite sp-heart"></span> <strong>Health</strong></td>
               <td><code>0&ndash;20</code> (starts <code>20</code>)</td>
               <td>Never regenerates or heals; clamped strictly to lowest reached HP.</td>
-              <td><code>0</code> &rarr; <strong>Permadeath</strong> (Death Screen / Co-op World Rollback).</td>
+              <td>Shakes &le; 4. Scales walk (<code>85&ndash;100%</code>) &amp; mining (<code>80&ndash;100%</code>). <code>0</code> &rarr; <strong>Permadeath</strong> (Death Screen / Co-op World Rollback).</td>
+            </tr>
+            <tr>
+              <td><span class="hud-sprite sp-hyd"></span> <strong>Water (Hydration)</strong></td>
+              <td><code>0&ndash;20</code> (starts <code>20</code>)</td>
+              <td>Drains over <strong>3 MC days</strong> (<code>72,000</code> ticks / 1 real hr). Left HUD below
+                Temperature.</td>
+              <td>Shakes &le; 4. Scales walk (<code>85&ndash;100%</code>) &amp; mining (<code>80&ndash;100%</code>). At
+                <code>0</code> &rarr; <strong>Immediate Dehydration death</strong>.
+              </td>
             </tr>
             <tr>
               <td><span class="hud-sprite sp-temp-ok"></span> <strong>Temperature</strong></td>
               <td><code>0&ndash;20</code> (starts <code>10</code>)</td>
-              <td>Drifts outside comfort band <code>[0.35, 0.70]</code> (~3 MC hrs at max extreme).</td>
-              <td><code>0</code> = Hypothermia death; <code>20</code> = Heatstroke death.</td>
+              <td>Drifts outside comfort band <code>[0.35, 0.70]</code> (~3 MC hrs at max extreme). Two-tailed around
+                <code>10</code> (half-span <code>10</code>).
+              </td>
+              <td>Shakes &le; 2 or &ge; 18 (half of <code>&le; 4</code>). Scales walk &amp; mining symmetrically
+                cold/hot. <code>0</code> = Hypothermia; <code>20</code> = Heatstroke.</td>
             </tr>
             <tr>
               <td><span class="hud-sprite sp-nut"></span> <strong>Nutrition</strong></td>
               <td><code>0&ndash;20</code> (starts <code>20</code>)</td>
-              <td>Drains over <strong>3 MC weeks</strong> (<code>504,000</code> ticks / 7 real hrs).</td>
-              <td>Shakes &le; 4. At <code>0</code> &rarr; Starvation death.</td>
-            </tr>
-            <tr>
-              <td><span class="hud-sprite sp-hyd"></span> <strong>Hydration</strong></td>
-              <td><code>0&ndash;20</code> (starts <code>20</code>)</td>
-              <td>Drains over <strong>3 MC days</strong> (<code>72,000</code> ticks / 1 real hr).</td>
-              <td>Shakes &le; 4. At <code>0</code> &rarr; Dehydration death.</td>
+              <td>Drains linearly over <strong>5 MC days</strong> (<code>120,000</code> ticks / <code>4.0</code>
+                pts/day). Right HUD.</td>
+              <td>Shakes &le; 4. Scales walk &amp; mining speed. <code>0</code> at Dawn &rarr; <code>&minus;1 HP</code>
+                (Half Heart, starvation).</td>
             </tr>
             <tr>
               <td><span class="hud-sprite sp-rest"></span> <strong>Rest</strong></td>
               <td><code>0&ndash;20</code> (starts <code>20</code>)</td>
-              <td>Linear update at Dawn relative to 8h sleep (<code>+1/hr</code> above, <code>&minus;1/hr</code> below; <code>&minus;8</code> for 0h).</td>
-              <td>Scales walk/swim (<code>50&ndash;100%</code>) &amp; mining (<code>40&ndash;100%</code>). <code>0</code> at Dawn &rarr; <code>&minus;2 HP</code> (1 Heart).</td>
+              <td>Linear update at Dawn relative to 8h sleep (<code>+1/hr</code> above, <code>&minus;1/hr</code> below;
+                <code>&minus;8</code> for 0h). Right HUD.
+              </td>
+              <td>Shakes &le; 4. Combined across all 5 bars: walk <code>44&ndash;100%</code> &amp; mining
+                <code>33&ndash;100%</code>. <code>0</code> at Dawn (&lt; 8h) &rarr; <code>&minus;2 HP</code> (sleep
+                deprivation).
+              </td>
             </tr>
           </tbody>
         </table>
@@ -901,15 +1147,18 @@
       <div class="grid-3">
         <div class="card">
           <div class="card-title" style="margin-bottom:6px;">Ground Sleep</div>
-          <p>Press <kbd>Z</kbd> or <kbd>Sneak</kbd> + <kbd>Right-Click</kbd> on solid ground with an empty hand at night (after dusk).</p>
+          <p>Press <kbd>Z</kbd> or <kbd>Sneak</kbd> + <kbd>Right-Click</kbd> on solid ground with an empty hand at night
+            (after dusk).</p>
         </div>
         <div class="card">
           <div class="card-title" style="margin-bottom:6px;">Drink Dirty Water</div>
-          <p><kbd>Sneak</kbd> + <kbd>Right-Click</kbd> on a water source (empty hand), Water Bucket, or Dirty Water Bowl. Normal right-click places water.</p>
+          <p><kbd>Sneak</kbd> + <kbd>Right-Click</kbd> on a water source (empty hand), Water Bucket, or Dirty Water
+            Bowl. Normal right-click places water.</p>
         </div>
         <div class="card">
           <div class="card-title" style="margin-bottom:6px;">Menus &amp; Debug</div>
-          <p><kbd>ESC</kbd> Pause Menu holds <strong>Survival Guide</strong> (5 pages + live stats) and <strong>Debug: 3D Temp Field</strong> toggle.</p>
+          <p><kbd>ESC</kbd> Pause Menu holds <strong>Survival Guide</strong> (6 pages + live stats) and <strong>Debug:
+              3D Temp Field</strong> toggle.</p>
         </div>
       </div>
     </section>
@@ -939,7 +1188,8 @@
             <span class="pill purple">StationAPI 2.0.0-alpha.3+</span>
           </div>
         </div>
-        <a class="dl-btn" href="https://modrinth.com/mod/harsh-survival-bars" target="_blank" rel="noopener" style="padding:12px 22px; font-size:0.96rem;">
+        <a class="dl-btn" href="https://modrinth.com/mod/harsh-survival-bars" target="_blank" rel="noopener"
+          style="padding:12px 22px; font-size:0.96rem;">
           &#8681; Download on Modrinth
         </a>
       </div>
@@ -951,11 +1201,21 @@
             <span class="badge b-safe">Prism Launcher / MultiMC</span>
           </div>
           <ol class="step-list">
-            <li>Install <strong>Java 17</strong> (Adoptium / Temurin 17) and <a class="ext-link" href="https://prismlauncher.org/" target="_blank" rel="noopener">Prism Launcher</a> (or MultiMC).</li>
-            <li>Download the official <strong>Babric Beta 1.7.3</strong> instance zip from <a class="ext-link" href="https://babric.github.io/" target="_blank" rel="noopener">babric.github.io</a> and import it via <em>Add Instance &rarr; Import</em>.</li>
-            <li>Download <strong>StationAPI</strong> (<code>2.0.0-alpha.3</code> or newer for Beta 1.7.3) from <a class="ext-link" href="https://modrinth.com/mod/stationapi" target="_blank" rel="noopener">Modrinth</a> and place it into the instance's <code>mods/</code> folder.</li>
-            <li>Download HSB from <a class="ext-link" href="https://modrinth.com/mod/harsh-survival-bars" target="_blank" rel="noopener">Modrinth</a> (or click <strong>Download on Modrinth</strong> above) and drop <code>harsh-survival-bars-b1.7.3-1.0.0.jar</code> into the same <code>mods/</code> folder alongside StationAPI.</li>
-            <li>Open <em>Edit Instance &rarr; Settings &rarr; Java</em>, select your <strong>Java 17</strong> executable, and click <strong>Launch</strong>!</li>
+            <li>Install <strong>Java 17</strong> (Adoptium / Temurin 17) and <a class="ext-link"
+                href="https://prismlauncher.org/" target="_blank" rel="noopener">Prism Launcher</a> (or MultiMC).</li>
+            <li>Download the official <strong>Babric Beta 1.7.3</strong> instance zip from <a class="ext-link"
+                href="https://babric.github.io/" target="_blank" rel="noopener">babric.github.io</a> and import it via
+              <em>Add Instance &rarr; Import</em>.
+            </li>
+            <li>Download <strong>StationAPI</strong> (<code>2.0.0-alpha.3</code> or newer for Beta 1.7.3) from <a
+                class="ext-link" href="https://modrinth.com/mod/stationapi" target="_blank" rel="noopener">Modrinth</a>
+              and place it into the instance's <code>mods/</code> folder.</li>
+            <li>Download HSB from <a class="ext-link" href="https://modrinth.com/mod/harsh-survival-bars"
+                target="_blank" rel="noopener">Modrinth</a> (or click <strong>Download on Modrinth</strong> above) and
+              drop <code>harsh-survival-bars-b1.7.3-1.0.0.jar</code> into the same <code>mods/</code> folder alongside
+              StationAPI.</li>
+            <li>Open <em>Edit Instance &rarr; Settings &rarr; Java</em>, select your <strong>Java 17</strong>
+              executable, and click <strong>Launch</strong>!</li>
           </ol>
         </div>
 
@@ -965,11 +1225,20 @@
             <span class="badge b-purple">Dedicated Babric Server</span>
           </div>
           <ol class="step-list">
-            <li>Create a <strong>Babric Beta 1.7.3</strong> dedicated server (via the Babric server installer) running on <strong>Java 17</strong>.</li>
-            <li>Drop <strong>StationAPI</strong> and <code>harsh-survival-bars-b1.7.3-1.0.0.jar</code> into the server's <code>mods/</code> folder (exact same universal <code>.jar</code> as the client).</li>
-            <li>Make sure <strong>every connecting player</strong> also has Babric + StationAPI + <code>harsh-survival-bars-b1.7.3-1.0.0.jar</code> installed in their client <code>mods/</code> folder.</li>
-            <li>Start the server: HSB locks Hard difficulty and auto-creates the initial shared world checkpoint at <code>&lt;world&gt;/hsb_saves/sleep_save/</code>.</li>
-            <li><strong>Co-op Rules:</strong> Everyone online must sleep in a <strong>Bed on the same night</strong> to update the shared checkpoint. If <em>any</em> player dies, the server broadcasts a 3-second warning and hot-rolls the entire world back automatically!</li>
+            <li>Create a <strong>Babric Beta 1.7.3</strong> dedicated server (via the Babric server installer) running
+              on <strong>Java 17</strong>.</li>
+            <li>Drop <strong>StationAPI</strong> and <code>harsh-survival-bars-b1.7.3-1.0.0.jar</code> into the server's
+              <code>mods/</code> folder (exact same universal <code>.jar</code> as the client).
+            </li>
+            <li>Make sure <strong>every connecting player</strong> also has Babric + StationAPI +
+              <code>harsh-survival-bars-b1.7.3-1.0.0.jar</code> installed in their client <code>mods/</code> folder.
+            </li>
+            <li>Start the server: HSB locks Hard difficulty and auto-creates the initial shared world checkpoint at
+              <code>&lt;world&gt;/hsb_saves/sleep_save/</code>.
+            </li>
+            <li><strong>Co-op Rules:</strong> Everyone online must sleep in a <strong>Bed on the same night</strong> to
+              update the shared checkpoint. If <em>any</em> player dies, the server broadcasts a 3-second warning and
+              hot-rolls the entire world back automatically!</li>
           </ol>
         </div>
       </div>
@@ -994,7 +1263,8 @@
           </div>
           <p>
             Sleep any time after dusk on the ground (<kbd>Z</kbd> or empty-hand <kbd>Sneak</kbd>+<kbd>RClick</kbd>)
-            or in a Bed. Aim for <code>16,000</code> (10 PM) or earlier so Rest doesn't drop and slow your walking &amp; mining speeds.
+            or in a Bed. Aim for <code>16,000</code> (10 PM) or earlier so Rest doesn't drop and slow your walking &amp;
+            mining speeds.
             Craft a <strong>Bed</strong> ASAP &mdash; only Bed sleep updates your Death checkpoint!
           </p>
         </div>
@@ -1007,7 +1277,8 @@
           <p>
             Health never regenerates! Collect water with a Bowl or Bucket (water source, rain, or snow) and purify it
             shapelessly with <strong>Sand, Gravel, Wool, Charcoal, or Sugar</strong> (or smelt a Water Bucket).
-            Watch the center HUD icon &amp; craft a <strong>Thermometer</strong> (2 Glass over 1 Redstone) for exact Celsius readouts.
+            Watch the center HUD icon &amp; craft a <strong>Thermometer</strong> (2 Glass over 1 Redstone) for exact
+            Celsius readouts.
           </p>
         </div>
       </div>
@@ -1015,23 +1286,33 @@
       <h3>Quick Troubleshooting</h3>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Symptom</th><th>Cause &amp; Fix</th></tr></thead>
+          <thead>
+            <tr>
+              <th>Symptom</th>
+              <th>Cause &amp; Fix</th>
+            </tr>
+          </thead>
           <tbody>
             <tr>
               <td>Game crashes on startup with <code>UnsupportedClassVersionError</code></td>
-              <td>Instance is using Java 8 instead of <strong>Java 17</strong>. Switch the instance's Java path to JDK/JRE 17.</td>
+              <td>Instance is using Java 8 instead of <strong>Java 17</strong>. Switch the instance's Java path to
+                JDK/JRE 17.</td>
             </tr>
             <tr>
               <td>Mod fails dependency check for <code>stationapi</code></td>
-              <td>Make sure <strong>StationAPI 2.0.0-alpha.3+</strong> is placed inside the same <code>mods/</code> folder as <code>harsh-survival-bars-b1.7.3-1.0.0.jar</code>.</td>
+              <td>Make sure <strong>StationAPI 2.0.0-alpha.3+</strong> is placed inside the same <code>mods/</code>
+                folder as <code>harsh-survival-bars-b1.7.3-1.0.0.jar</code>.</td>
             </tr>
             <tr>
               <td>Right-clicking a Water Bucket places water instead of drinking</td>
-              <td>Intentional! Dirty water always requires <kbd>Sneak</kbd> + <kbd>Right-Click</kbd>. Purify it into a <strong>Clean Water Bucket</strong> to drink on normal right-click with zero poison.</td>
+              <td>Intentional! Dirty water always requires <kbd>Sneak</kbd> + <kbd>Right-Click</kbd>. Purify it into a
+                <strong>Clean Water Bucket</strong> to drink on normal right-click with zero poison.
+              </td>
             </tr>
             <tr>
               <td>Shared checkpoint didn't save in Multiplayer</td>
-              <td>Every online player across <strong>all dimensions</strong> (including anyone in the Nether) must sleep in a <strong>Bed</strong> (not on the ground) on the same night and survive.</td>
+              <td>Every online player across <strong>all dimensions</strong> (including anyone in the Nether) must sleep
+                in a <strong>Bed</strong> (not on the ground) on the same night and survive.</td>
             </tr>
           </tbody>
         </table>
@@ -1045,12 +1326,14 @@
       <h2 class="section-title">Climate, Temperature &amp; Thermometer</h2>
       <p class="section-lead">
         Ambient temperature is sampled continuously from Beta 1.7.3's smooth biome temperature and rainfall maps
-        (<code>BiomeSource.getBiomesInArea</code>), combined with time of day, altitude, shelter, rain, water, and nearby heat blocks.
+        (<code>BiomeSource.getBiomesInArea</code>), combined with time of day, altitude, shelter, rain, water, and
+        nearby heat blocks.
       </p>
 
       <div class="scale-card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <strong>Ambient Temperature Comfort Scale (<code>0.00 &ndash; 1.00</code> &harr; <code>&minus;20.0 C &ndash; 50.0 C</code>)</strong>
+          <strong>Ambient Temperature Comfort Scale (<code>0.00 &ndash; 1.00</code> &harr;
+            <code>&minus;20.0 C &ndash; 50.0 C</code>)</strong>
           <span style="font-size:0.82rem; color:var(--muted);">
             <span class="hud-sprite sp-ind-snow"></span> Cold &lt; 0.35 (4.5 C) &nbsp;|&nbsp;
             <span class="hud-sprite sp-ind-ok"></span> Safe 0.35&ndash;0.70 &nbsp;|&nbsp;
@@ -1079,8 +1362,15 @@
           <ul>
             <li>Starts at neutral <code>10/20</code> (<strong>37.0 C</strong>).</li>
             <li>Inside comfort band <code>[0.35, 0.70]</code>: smoothly normalizes back toward <code>10/20</code>.</li>
-            <li>Outside comfort band: drifts proportionally (~<strong>3 MC hours / 3,000 ticks</strong> from 10 to 0 or 20 at maximum extreme without protection).</li>
-            <li>Reaching <code>0/20</code> (<strong>32.0 C</strong>, Hypothermia) or <code>20/20</code> (<strong>42.0 C</strong>, Heatstroke) is immediately fatal.</li>
+            <li>Outside comfort band: drifts proportionally (~<strong>3 MC hours / 3,000 ticks</strong> from 10 to 0 or
+              20 at maximum extreme without protection).</li>
+            <li><strong>Two-Tailed Speed &amp; Critical Thresholds:</strong> Half-span is <code>10</code>
+              (<code>20 / 2</code>); wellbeing <code>1 &minus; |T &minus; 10| / 10</code> applies the exact same speed
+              penalty as Health/Rest/Nutrition/Hydration (<code>85&ndash;100%</code> walk, <code>80&ndash;100%</code> mining),
+              and critical HUD shake/warnings trigger at <code>&le; 2</code> (33.0 C) or <code>&ge; 18</code> (41.0 C).
+            </li>
+            <li>Reaching <code>0/20</code> (<strong>32.0 C</strong>, Hypothermia) or <code>20/20</code> (<strong>42.0
+                C</strong>, Heatstroke) is immediately fatal.</li>
           </ul>
         </div>
 
@@ -1090,10 +1380,16 @@
             <span class="badge b-info">Active Counterplay</span>
           </div>
           <ul>
-            <li><strong>Leather Armor:</strong> Each worn piece slows hazardous cold/heat drift by <strong>15%</strong> (up to <strong>60%</strong> for full Leather).</li>
-            <li><strong>Drinking Water:</strong> Drinking Clean or Dirty Water cools overheating by <strong>&minus;4.0</strong> toward neutral <code>10</code> (allowed even at full Hydration when overheating).</li>
-            <li><strong>Warmth Blocks:</strong> Lava (<code>+0.45</code>), Fire (<code>+0.35</code>), Lit Furnace (<code>+0.28</code>), Torches &amp; Jack o'Lanterns (<code>+0.18</code>).</li>
-            <li><strong>Environment:</strong> Nights cool open air, rain &amp; swimming chill you, high altitude is colder, caves/shade buffer extremes, and the Nether is max heat (<code>1.0</code>).</li>
+            <li><strong>Leather Armor:</strong> Each worn piece slows hazardous cold/heat drift by <strong>15%</strong>
+              (up to <strong>60%</strong> for full Leather).</li>
+            <li><strong>Drinking Water:</strong> Drinking Clean or Dirty Water cools overheating by
+              <strong>&minus;4.0</strong> toward neutral <code>10</code> (allowed even at full Hydration when
+              overheating).
+            </li>
+            <li><strong>Warmth Blocks:</strong> Lava (<code>+0.45</code>), Fire (<code>+0.35</code>), Lit Furnace
+              (<code>+0.28</code>), Torches &amp; Jack o'Lanterns (<code>+0.18</code>).</li>
+            <li><strong>Environment:</strong> Nights cool open air, rain &amp; swimming chill you, high altitude is
+              colder, caves/shade buffer extremes, and the Nether is max heat (<code>1.0</code>).</li>
           </ul>
         </div>
       </div>
@@ -1101,7 +1397,9 @@
       <div class="grid-2">
         <div class="item-card">
           <div class="item-icon-box">
-            <img class="pixel" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAr0lEQVR4nGNkwAHkNK3/I/MfXT/KiEstVs0ffv7/uuvZ30swjG4gDDARY2Bvfo4uLjmiDCieOOUyRQbgcwFWAAuD99ra/99ra/8f5mGAYQA2v8JcgCscUDR/+Pn/6/+lS//DAhCGV4iI/F8hIvIf3RAMF/CvWcb1oa0Nr0V4DSBFM1YDsIGdL18yMDAwMJSJqmPIsSBzHl0/yqivaf2/6/VNnIah50qsWRRXaGPL0gAEGmEHnXnQXQAAAABJRU5ErkJggg==" alt="Thermometer" />
+            <img class="pixel"
+              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAr0lEQVR4nGNkwAHkNK3/I/MfXT/KiEstVs0ffv7/uuvZ30swjG4gDDARY2Bvfo4uLjmiDCieOOUyRQbgcwFWAAuD99ra/99ra/8f5mGAYQA2v8JcgCscUDR/+Pn/6/+lS//DAhCGV4iI/F8hIvIf3RAMF/CvWcb1oa0Nr0V4DSBFM1YDsIGdL18yMDAwMJSJqmPIsSBzHl0/yqivaf2/6/VNnIah50qsWRRXaGPL0gAEGmEHnXnQXQAAAABJRU5ErkJggg=="
+              alt="Thermometer" />
           </div>
           <div>
             <h4>Thermometer <span class="badge b-info" style="margin-left:6px;">Exclusive Celsius HUD</span></h4>
@@ -1110,8 +1408,10 @@
               <strong>Recipe:</strong> 2 Glass stacked vertically over 1 Redstone Dust.
             </p>
             <p style="margin:0; font-size:0.88rem; color:var(--muted);">
-              Holding the Thermometer reveals a graduated top-center Celsius bar (<strong>Air &minus;20.0 C to 50.0 C</strong>
-              with live needle + <strong>Body 32.0 C to 42.0 C</strong>). Right-click to log an exact Celsius reading in chat.
+              Holding the Thermometer reveals a graduated top-center Celsius bar (<strong>Air &minus;20.0 C to 50.0
+                C</strong>
+              with live needle + <strong>Body 32.0 C to 42.0 C</strong>). Right-click to log an exact Celsius reading in
+              chat.
             </p>
           </div>
         </div>
@@ -1122,8 +1422,10 @@
             <span class="badge b-safe">ESC Pause Menu</span>
           </div>
           <p>
-            Toggle <strong>Debug: 3D Temp Field</strong> from the pause menu to render translucent 3D air-block thermal pockets
-            around you using a continuous gradient (Deep Blue &rarr; Ice Blue &rarr; Cyan &rarr; Green &rarr; Yellow &rarr; Orange &rarr; Red)
+            Toggle <strong>Debug: 3D Temp Field</strong> from the pause menu to render translucent 3D air-block thermal
+            pockets
+            around you using a continuous gradient (Deep Blue &rarr; Ice Blue &rarr; Cyan &rarr; Green &rarr; Yellow
+            &rarr; Orange &rarr; Red)
             with a top-right HUD legend. Foliage is treated as air-passable.
           </p>
         </div>
@@ -1137,21 +1439,26 @@
       <h2 class="section-title">Realistic Linear Rest, Night Sleep &amp; Speed Scaling</h2>
       <p class="section-lead">
         Sleep at any time during the night (after dusk) on the ground or in a bed to wake at Dawn. Rest updates linearly
-        in real-life hourly proportions relative to an 8-hour night — and directly governs your movement and mining speeds.
+        in real-life hourly proportions relative to an 8-hour night — and combines with Nutrition to govern your
+        movement and mining speeds.
       </p>
 
       <div class="callout rest">
-        <strong class="title">Unified Linear Dawn Formula (1.0 Rest point = 1 MC hour relative to 8h baseline)</strong>
+        <strong class="title">Unified Dawn Rules (Rest &amp; Nutrition)</strong>
         <code>&Delta;Rest = (ticksSlept &minus; 8,000) / 1,000.0</code>, clamped to <code>[0, 20]</code>.
-        Staying awake past Dawn runs the exact same formula with <code>ticksSlept = 0</code> (<strong>&minus;8.0 Rest</strong>).
+        Staying awake past Dawn runs the exact same formula with <code>ticksSlept = 0</code> (<strong>&minus;8.0
+          Rest</strong>).
         If Rest hits <strong>0</strong> at Dawn after sleeping &lt; 8 hours (or pulling an all-nighter), you lose
-        <strong>2 permanent Health (1 full Heart)</strong>.
+        <strong>2 permanent Health (1 full Heart)</strong> &mdash; fatal displays <em>&ldquo;Died of sleep deprivation
+          at dawn&rdquo;</em> on the Death Screen.
+        If Nutrition is <strong>0</strong> at Dawn, you lose <strong>1 permanent Health (Half Heart)</strong> &mdash;
+        fatal displays <em>&ldquo;Died of starvation at dawn&rdquo;</em>.
       </div>
 
-      <!-- INTERACTIVE REST CALCULATOR -->
+      <!-- INTERACTIVE 5-BAR DAWN & SPEED SIMULATOR -->
       <div class="calc-box">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <strong style="color:#f8fafc; font-size:0.98rem;">Interactive Dawn Rest &amp; Speed Simulator</strong>
+          <strong style="color:#f8fafc; font-size:0.98rem;">Interactive 5-Bar Dawn &amp; Speed Simulator</strong>
           <label class="calc-toggle">
             <input type="checkbox" id="calcAllNighter" />
             Stayed awake all night (0h slept)
@@ -1166,11 +1473,39 @@
             <input type="range" id="calcTod" min="12000" max="23500" step="500" value="16000" />
           </div>
           <div class="calc-field">
+            <label for="calcHp">
+              <span>Health (HP)</span>
+              <span id="calcHpLabel" style="color:#fca5a5;">20 / 20</span>
+            </label>
+            <input type="range" id="calcHp" min="1" max="20" step="1" value="20" />
+          </div>
+          <div class="calc-field">
             <label for="calcRest">
               <span>Current Rest Before Dawn</span>
               <span id="calcRestLabel" style="color:#d8b4fe;">20.0 / 20</span>
             </label>
             <input type="range" id="calcRest" min="0" max="20" step="0.5" value="20" />
+          </div>
+          <div class="calc-field">
+            <label for="calcNut">
+              <span>Nutrition at Dawn</span>
+              <span id="calcNutLabel" style="color:#fcd34d;">20.0 / 20</span>
+            </label>
+            <input type="range" id="calcNut" min="0" max="20" step="0.5" value="20" />
+          </div>
+          <div class="calc-field">
+            <label for="calcHyd">
+              <span>Water / Hydration</span>
+              <span id="calcHydLabel" style="color:#7dd3fc;">20.0 / 20</span>
+            </label>
+            <input type="range" id="calcHyd" min="0.5" max="20" step="0.5" value="20" />
+          </div>
+          <div class="calc-field">
+            <label for="calcTemp">
+              <span>Body Temperature (Two-Tailed)</span>
+              <span id="calcTempLabel" style="color:#86efac;">10.0 / 20 (37.0 C)</span>
+            </label>
+            <input type="range" id="calcTemp" min="0.5" max="19.5" step="0.5" value="10" />
           </div>
         </div>
         <div class="calc-results">
@@ -1250,7 +1585,8 @@
               <td>All-Nighter</td>
               <td><code>0.0h</code></td>
               <td><span class="badge b-danger">&minus;8.0 Rest</span></td>
-              <td>&minus;4 moons; 3 sleepless nights drops <code>20 &rarr; 0</code> and inflicts <strong>&minus;2 HP (1 Heart)</strong></td>
+              <td>&minus;4 moons; 3 sleepless nights drops <code>20 &rarr; 0</code> and inflicts <strong>&minus;2 HP (1
+                  Heart)</strong></td>
             </tr>
           </tbody>
         </table>
@@ -1259,13 +1595,20 @@
       <div class="grid-3">
         <div class="card accent-rest">
           <div class="card-head">
-            <span class="card-title">Speeds Tied to Rest</span>
-            <span class="badge b-purple">Linear</span>
+            <span class="card-title">Speeds Tied to All 5 Survival Bars</span>
+            <span class="badge b-purple">5-Bar Combined</span>
           </div>
           <ul>
-            <li><strong>Walk, Strafe, Air &amp; Swim:</strong> <code>50% + 50% &times; (Rest / 20)</code> &mdash; smoothly scales <code>100% &rarr; 50%</code>.</li>
-            <li><strong>Block Mining Speed:</strong> <code>40% + 60% &times; (Rest / 20)</code> &mdash; smoothly scales <code>100% &rarr; 40%</code>.</li>
-            <li>No daytime Rest tick-drain or forced collapses.</li>
+            <li><strong>Walk, Strafe, Air &amp; Swim:</strong> Every bar scales <code>85% &ndash; 100%</code>
+              (<code>85% + 15% &times; w</code>); multiplied across Health, Rest, Nutrition, Water &amp; two-tailed Temp for
+              <code>44% &ndash; 100%</code>.
+            </li>
+            <li><strong>Block Mining Speed:</strong> Every bar scales <code>80% &ndash; 100%</code>
+              (<code>80% + 20% &times; w</code>); multiplied across all 5 bars for <code>33% &ndash; 100%</code>.</li>
+            <li><strong>Two-Tailed Temperature:</strong> Uses half-span <code>10</code> (<code>20 / 2</code>) via
+              <code>w = 1 &minus; |T &minus; 10| / 10</code>, so <code>5</code> or <code>15</code> matches
+              <code>10/20</code> on Health/Rest/Nutrition/Water.
+            </li>
           </ul>
         </div>
 
@@ -1275,8 +1618,12 @@
             <span class="badge b-safe">Indoors Safe</span>
           </div>
           <ul>
-            <li>Sleep allowed at <strong>any time at night</strong> (<code>tod &ge; 12,000</code>), even at <code>20/20</code> Rest.</li>
-            <li><strong>Ground</strong> (<kbd>Z</kbd> / empty-hand <kbd>Sneak</kbd>+<kbd>RClick</kbd>) &amp; <strong>Bed</strong> give identical Rest.</li>
+            <li>Sleep allowed at <strong>any time at night</strong> (<code>tod &ge; 12,000</code>), even at
+              <code>20/20</code> Rest.
+            </li>
+            <li><strong>Ground</strong> (<kbd>Z</kbd> / empty-hand <kbd>Sneak</kbd>+<kbd>RClick</kbd>) &amp;
+              <strong>Bed</strong> give identical Rest.
+            </li>
             <li>Only <strong>Bed Sleep</strong> updates the single Death-only checkpoint.</li>
           </ul>
         </div>
@@ -1287,8 +1634,10 @@
             <span class="badge b-danger">Fatal</span>
           </div>
           <p>
-            Sleeping outdoors (<code>hasSkyLight</code>) when your sleep window overlaps night (<code>13,000&ndash;23,000</code>)
-            results in a <strong>fatal monster attack in your sleep</strong>. No nightmare mob is spawned and your previous
+            Sleeping outdoors (<code>hasSkyLight</code>) when your sleep window overlaps night
+            (<code>13,000&ndash;23,000</code>)
+            results in a <strong>fatal monster attack in your sleep</strong>. No nightmare mob is spawned and your
+            previous
             checkpoint stays untouched.
           </p>
         </div>
@@ -1308,21 +1657,53 @@
       <div class="grid-2">
         <div class="card accent-nut">
           <div class="card-head">
-            <span class="card-title"><span class="hud-sprite sp-nut"></span> Food &rarr; Nutrition</span>
-            <span class="badge b-warn">Blocked at 20/20</span>
+            <span class="card-title"><span class="hud-sprite sp-nut"></span> Food &rarr; Nutrition (5-Day Linear
+              Drain)</span>
+            <span class="badge b-warn">0 at Dawn &rarr; &minus;1 HP</span>
           </div>
-          <p>Every food item (and each Cake slice) restores <strong>+1 Nutrition</strong> (~1 Minecraft day of food, never Health). Eating is blocked when Nutrition is already full.</p>
+          <p>
+            Nutrition drains linearly over <strong>5 MC days</strong> (<code>120,000</code> ticks, <code>4.0</code>
+            pts/day) and combines with Rest to scale walk &amp; mining speed.
+            Hitting <code>0</code> does not instantly kill you &mdash; instead, reaching Dawn at <code>0</code>
+            Nutrition deals <strong>&minus;1 permanent HP</strong> (starvation).
+            Every food item (and each Cake slice) restores <strong>+1 Nutrition</strong> (6 MC hours, never Health).
+            Eating is blocked when Nutrition is already full.
+          </p>
           <div class="table-wrap" style="margin:10px 0 0;">
             <table>
               <thead>
-                <tr><th>Food Item</th><th>Nutrition</th><th>Special Effect</th></tr>
+                <tr>
+                  <th>Food Item</th>
+                  <th>Nutrition</th>
+                  <th>Special Effect</th>
+                </tr>
               </thead>
               <tbody>
-                <tr><td>Cookie / Apple / Bread / Golden Apple</td><td><code>+1</code></td><td>Safe (zero healing)</td></tr>
-                <tr><td>Cooked Fish / Cooked Porkchop</td><td><code>+1</code></td><td>Safe</td></tr>
-                <tr><td>Cake (per slice, 6 slices)</td><td><code>+1</code></td><td>Safe</td></tr>
-                <tr><td>Raw Fish / Raw Porkchop</td><td><code>+1</code></td><td><span class="badge b-danger">&minus;1 HP Poison</span></td></tr>
-                <tr><td><strong>Mushroom Stew</strong></td><td><code>+1</code></td><td><span class="badge b-safe">+Full Hydration</span></td></tr>
+                <tr>
+                  <td>Cookie / Apple / Bread / Golden Apple</td>
+                  <td><code>+1</code></td>
+                  <td>Safe (zero healing)</td>
+                </tr>
+                <tr>
+                  <td>Cooked Fish / Cooked Porkchop</td>
+                  <td><code>+1</code></td>
+                  <td>Safe</td>
+                </tr>
+                <tr>
+                  <td>Cake (per slice, 6 slices)</td>
+                  <td><code>+1</code></td>
+                  <td>Safe</td>
+                </tr>
+                <tr>
+                  <td>Raw Fish / Raw Porkchop</td>
+                  <td><code>+1</code></td>
+                  <td><span class="badge b-danger">&minus;1 HP Poison</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Mushroom Stew</strong></td>
+                  <td><code>+1</code></td>
+                  <td><span class="badge b-safe">+Full Hydration</span></td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -1334,11 +1715,20 @@
             <span class="badge b-info">Cools Overheating</span>
           </div>
           <ul>
-            <li><strong>Dirty Water Drinking:</strong> Always requires <kbd>Sneak</kbd> + <kbd>Right-Click</kbd> (empty hand on water source, Water Bucket, or Dirty Water Bowl). Restores Hydration to <code>20/20</code>, cools overheating by <code>&minus;4</code>, and deals <strong>&minus;1 HP poison</strong>. Normal right-click with a Water Bucket places water like vanilla.</li>
-            <li><strong>Clean Water Drinking:</strong> Normal <kbd>Right-Click</kbd> on Clean Water Bowl or Clean Water Bucket &mdash; full Hydration + <code>&minus;4</code> cooling with <strong>zero poison</strong>.</li>
-            <li><strong>Collecting Water:</strong> Fill empty Bowls or Buckets from water sources, outdoors in <strong>Rain</strong>, or shapelessly with <strong>Snowballs / Snow Blocks</strong>.</li>
-            <li><strong>Shapeless Purification:</strong> Combine Dirty Water Bucket or Water Bowl with any ONE of: <strong>Sand, Gravel, any Wool, Charcoal, or Sugar</strong>.</li>
-            <li><strong>Furnace Boiling:</strong> Smelt a metal <strong>Water Bucket</strong> &rarr; <strong>Clean Water Bucket</strong> (wooden Water Bowls cannot be smelted).</li>
+            <li><strong>Dirty Water Drinking:</strong> Always requires <kbd>Sneak</kbd> + <kbd>Right-Click</kbd> (empty
+              hand on water source, Water Bucket, or Dirty Water Bowl). Restores Hydration to <code>20/20</code>, cools
+              overheating by <code>&minus;4</code>, and deals <strong>&minus;1 HP poison</strong>. Normal right-click
+              with a Water Bucket places water like vanilla.</li>
+            <li><strong>Clean Water Drinking:</strong> Normal <kbd>Right-Click</kbd> on Clean Water Bowl or Clean Water
+              Bucket &mdash; full Hydration + <code>&minus;4</code> cooling with <strong>zero poison</strong>.</li>
+            <li><strong>Collecting Water:</strong> Fill empty Bowls or Buckets from water sources, outdoors in
+              <strong>Rain</strong>, or shapelessly with <strong>Snowballs / Snow Blocks</strong>.
+            </li>
+            <li><strong>Shapeless Purification:</strong> Combine Dirty Water Bucket or Water Bowl with any ONE of:
+              <strong>Sand, Gravel, any Wool, Charcoal, or Sugar</strong>.
+            </li>
+            <li><strong>Furnace Boiling:</strong> Smelt a metal <strong>Water Bucket</strong> &rarr; <strong>Clean Water
+                Bucket</strong> (wooden Water Bowls cannot be smelted).</li>
           </ul>
         </div>
       </div>
@@ -1346,45 +1736,57 @@
       <h3>Custom Mod Items</h3>
       <div class="grid-2">
         <div class="item-card">
-          <div class="item-icon-box"><img class="pixel" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAATklEQVR42mNgGAXUAy7aov9JwRiaFxU5/j82KeJ/4+J0vBikBqQWxRCYASFlLkRhDAOQDSGEy/zUMTVTxQBiDMGrmZAhRGkmFKXDNAUDAErWslv/gvjJAAAAAElFTkSuQmCC" alt="Water Bowl" /></div>
+          <div class="item-icon-box"><img class="pixel"
+              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAATklEQVR42mNgGAXUAy7aov9JwRiaFxU5/j82KeJ/4+J0vBikBqQWxRCYASFlLkRhDAOQDSGEy/zUMTVTxQBiDMGrmZAhRGkmFKXDNAUDAErWslv/gvjJAAAAAElFTkSuQmCC"
+              alt="Water Bowl" /></div>
           <div>
             <h4>Water Bowl (Dirty)</h4>
             <code class="item-id">hardcoresurvival:water_bowl</code>
             <p style="margin:0; font-size:0.88rem; color:#cbd5e1;">
-              Collected with an empty Bowl from water sources, rain, or snow. <kbd>Sneak</kbd>+<kbd>RClick</kbd> drinks for full Hydration (&minus;1 HP poison), or purify into Clean Water Bowl.
+              Collected with an empty Bowl from water sources, rain, or snow. <kbd>Sneak</kbd>+<kbd>RClick</kbd> drinks
+              for full Hydration (&minus;1 HP poison), or purify into Clean Water Bowl.
             </p>
           </div>
         </div>
 
         <div class="item-card">
-          <div class="item-icon-box"><img class="pixel" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAVklEQVR42mNgGAXUAy7aov9JwRiaFxU5/j82KeJ/4vn/YAwCMDYyBqkBqUUxBGaAyaJfWDEIIPMxDEA2hBAu81PH1EwVA4gxBK9mQoYQpZlQlA7TFAwAd0jBCkcL8NcAAAAASUVORK5CYII=" alt="Clean Water Bowl" /></div>
+          <div class="item-icon-box"><img class="pixel"
+              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAVklEQVR42mNgGAXUAy7aov9JwRiaFxU5/j82KeJ/4vn/YAwCMDYyBqkBqUUxBGaAyaJfWDEIIPMxDEA2hBAu81PH1EwVA4gxBK9mQoYQpZlQlA7TFAwAd0jBCkcL8NcAAAAASUVORK5CYII="
+              alt="Clean Water Bowl" /></div>
           <div>
             <h4>Clean Water Bowl</h4>
             <code class="item-id">hardcoresurvival:clean_water_bowl</code>
             <p style="margin:0; font-size:0.88rem; color:#cbd5e1;">
-              Crafted shapelessly from Water Bowl + filter/sugar. Normal <kbd>Right-Click</kbd> restores full Hydration and cools overheating safely, returning an empty Bowl.
+              Crafted shapelessly from Water Bowl + filter/sugar. Normal <kbd>Right-Click</kbd> restores full Hydration
+              and cools overheating safely, returning an empty Bowl.
             </p>
           </div>
         </div>
 
         <div class="item-card">
-          <div class="item-icon-box"><img class="pixel" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAbElEQVR42mNgoAXQ1TX6jw0TrZkcOQwFuGzHaQhMAqbh4bN3KBjZIKyGwDQlnv+PF8MMw2rA0lWb/pss+gXGIABjI+PMvDLiDEDGyIbhNICQIQQ1IxuACxM0AJ8hRGmmigHYDCFJM6GUOPgAAIS5Aqgki8JVAAAAAElFTkSuQmCC" alt="Clean Water Bucket" /></div>
+          <div class="item-icon-box"><img class="pixel"
+              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAbElEQVR42mNgoAXQ1TX6jw0TrZkcOQwFuGzHaQhMAqbh4bN3KBjZIKyGwDQlnv+PF8MMw2rA0lWb/pss+gXGIABjI+PMvDLiDEDGyIbhNICQIQQ1IxuACxM0AJ8hRGmmigHYDCFJM6GUOPgAAIS5Aqgki8JVAAAAAElFTkSuQmCC"
+              alt="Clean Water Bucket" /></div>
           <div>
             <h4>Clean Water Bucket</h4>
             <code class="item-id">hardcoresurvival:clean_water_bucket</code>
             <p style="margin:0; font-size:0.88rem; color:#cbd5e1;">
-              Crafted shapelessly from Water Bucket + filter/sugar, or boiled in a Furnace. Normal <kbd>Right-Click</kbd> hydrates &amp; cools safely, returning an empty Bucket.
+              Crafted shapelessly from Water Bucket + filter/sugar, or boiled in a Furnace. Normal
+              <kbd>Right-Click</kbd> hydrates &amp; cools safely, returning an empty Bucket.
             </p>
           </div>
         </div>
 
         <div class="item-card">
-          <div class="item-icon-box"><img class="pixel" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAr0lEQVR4nGNkwAHkNK3/I/MfXT/KiEstVs0ffv7/uuvZ30swjG4gDDARY2Bvfo4uLjmiDCieOOUyRQbgcwFWAAuD99ra/99ra/8f5mGAYQA2v8JcgCscUDR/+Pn/6/+lS//DAhCGV4iI/F8hIvIf3RAMF/CvWcb1oa0Nr0V4DSBFM1YDsIGdL18yMDAwMJSJqmPIsSBzHl0/yqivaf2/6/VNnIah50qsWRRXaGPL0gAEGmEHnXnQXQAAAABJRU5ErkJggg==" alt="Thermometer" /></div>
+          <div class="item-icon-box"><img class="pixel"
+              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAr0lEQVR4nGNkwAHkNK3/I/MfXT/KiEstVs0ffv7/uuvZ30swjG4gDDARY2Bvfo4uLjmiDCieOOUyRQbgcwFWAAuD99ra/99ra/8f5mGAYQA2v8JcgCscUDR/+Pn/6/+lS//DAhCGV4iI/F8hIvIf3RAMF/CvWcb1oa0Nr0V4DSBFM1YDsIGdL18yMDAwMJSJqmPIsSBzHl0/yqivaf2/6/VNnIah50qsWRRXaGPL0gAEGmEHnXnQXQAAAABJRU5ErkJggg=="
+              alt="Thermometer" /></div>
           <div>
             <h4>Thermometer</h4>
             <code class="item-id">hardcoresurvival:thermometer</code>
             <p style="margin:0; font-size:0.88rem; color:#cbd5e1;">
-              Crafted from 2 Glass vertically over 1 Redstone Dust. Hold to view the exclusive Celsius Air/Body HUD scale; right-click to log a live reading in chat.
+              Crafted from 2 Glass vertically over 1 Redstone Dust. Hold to view the exclusive Celsius Air/Body HUD
+              scale; right-click to log a live reading in chat.
             </p>
           </div>
         </div>
@@ -1409,8 +1811,12 @@
           </div>
           <ul>
             <li><strong>Auto-Saved on First Spawn:</strong> Created automatically the moment you enter a new world.</li>
-            <li><strong>Updated Only by Bed Sleep:</strong> Ground sleep never overwrites the checkpoint; dying outdoors in your sleep preserves the previous checkpoint.</li>
-            <li><strong>No Save-Scumming While Alive:</strong> Only reloadable upon death via <strong>Load Save...</strong> on the Death Screen, or <strong>Respawn Save</strong> inside the Spectator Ghost <kbd>ESC</kbd> menu.</li>
+            <li><strong>Updated Only by Bed Sleep:</strong> Ground sleep never overwrites the checkpoint; dying outdoors
+              in your sleep preserves the previous checkpoint.</li>
+            <li><strong>No Save-Scumming While Alive:</strong> Only reloadable upon death via <strong>Load
+                Save...</strong> on the Death Screen, or <strong>Respawn Save</strong> inside the Spectator Ghost
+              <kbd>ESC</kbd> menu.
+            </li>
             <li>Supports an optional 40-character description tag on the checkpoint screen.</li>
           </ul>
         </div>
@@ -1421,9 +1827,16 @@
             <span class="badge b-purple">1 Shared World Checkpoint</span>
           </div>
           <ul>
-            <li><strong>Server-Authoritative:</strong> Dedicated Babric servers run all survival bars, Rest/Dawn math, ground sleep, and Hard difficulty authoritatively over StationAPI networking.</li>
-            <li><strong>All-in-Bed Same-Night Rule:</strong> The single shared world snapshot updates <strong>only</strong> when <em>every online player across all dimensions</em> (including checking no one is in the Nether) sleeps in a Bed on the same night and survives.</li>
-            <li><strong>Automatic World Rollback on Any Death:</strong> If <em>any single player</em> dies, the server broadcasts a 3-second warning, cleanly disconnects clients, restores <code>hsb_saves/sleep_save/</code> (Overworld, Nether, <code>level.dat</code>, and all <code>players/*.dat</code>), resets entity trackers, and hot-reloads the world live &mdash; reconnect immediately!</li>
+            <li><strong>Server-Authoritative:</strong> Dedicated Babric servers run all survival bars, Rest/Dawn math,
+              ground sleep, and Hard difficulty authoritatively over StationAPI networking.</li>
+            <li><strong>All-in-Bed Same-Night Rule:</strong> The single shared world snapshot updates
+              <strong>only</strong> when <em>every online player across all dimensions</em> (including checking no one
+              is in the Nether) sleeps in a Bed on the same night and survives.
+            </li>
+            <li><strong>Automatic World Rollback on Any Death:</strong> If <em>any single player</em> dies, the server
+              broadcasts a 3-second warning, cleanly disconnects clients, restores <code>hsb_saves/sleep_save/</code>
+              (Overworld, Nether, <code>level.dat</code>, and all <code>players/*.dat</code>), resets entity trackers,
+              and hot-reloads the world live &mdash; reconnect immediately!</li>
           </ul>
         </div>
       </div>
@@ -1435,11 +1848,14 @@
             <span class="badge b-info">Non-Destructive</span>
           </div>
           <p>
-            Replaces Respawn on the Death Screen so you can inspect your world after death without deleting or corrupting the save:
+            Replaces Respawn on the Death Screen so you can inspect your world after death without deleting or
+            corrupting the save:
           </p>
           <ul>
-            <li>Free vertical flight (<kbd>Space</kbd> up, <kbd>Shift</kbd> down) with <code>noClip</code> and no suffocation/wall overlay.</li>
-            <li>Completely ignored by hostile mobs and spiders; cannot break/place blocks, attack, pick up, or drop items.</li>
+            <li>Free vertical flight (<kbd>Space</kbd> up, <kbd>Shift</kbd> down) with <code>noClip</code> and no
+              suffocation/wall overlay.</li>
+            <li>Completely ignored by hostile mobs and spiders; cannot break/place blocks, attack, pick up, or drop
+              items.</li>
             <li>Press <kbd>ESC</kbd> at any time to choose <strong>Respawn Save</strong> or quit to title.</li>
           </ul>
         </div>
@@ -1450,12 +1866,14 @@
             <span class="badge b-danger">hardcore_memorial.txt</span>
           </div>
           <p>
-            On permadeath, the Death Screen renders a Memorial Card (Cause of Death, Minecraft Days Survived, Mobs Slain,
+            On permadeath, the Death Screen renders a Memorial Card (Cause of Death, Minecraft Days Survived, Mobs
+            Slain,
             Meals, Clean/Dirty Water, Dawn/Exhaustion Harm, Outdoor Attacks, Rain Collected) and writes a permanent
             <code>hardcore_memorial.txt</code> inside the world folder.
           </p>
           <p>
-            All <strong>8 custom survival statistics</strong> are also appended live to <code>Statistics &rarr; General</code>.
+            All <strong>8 custom survival statistics</strong> are also appended live to
+            <code>Statistics &rarr; General</code>.
           </p>
         </div>
       </div>
@@ -1467,7 +1885,8 @@
     <section id="tab-technical" class="tab-panel" role="tabpanel">
       <h2 class="section-title">Technical Reference, Mixins &amp; Lean 4 Formal Model</h2>
       <p class="section-lead">
-        Side-safe Babric + StationAPI architecture (Java 17), paired with a dependency-free 4-layer Lean 4 formal specification
+        Side-safe Babric + StationAPI architecture (Java 17), paired with a dependency-free 4-layer Lean 4 formal
+        specification
         that checks cross-feature compatibility.
       </p>
 
@@ -1481,7 +1900,9 @@
 $env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
 .\.gradle-local\gradle-8.10.2\bin\gradle.bat build --no-daemon</pre>
           </div>
-          <p style="font-size:0.84rem; color:var(--muted);">Output: <code>build/libs/harsh-survival-bars-b1.7.3-1.0.0.jar</code></p>
+          <p style="font-size:0.84rem; color:var(--muted);">Output:
+            <code>build/libs/harsh-survival-bars-b1.7.3-1.0.0.jar</code>
+          </p>
         </div>
         <div class="card">
           <div class="card-title" style="margin-bottom:6px;">Verify Lean 4 Formal Specs</div>
@@ -1490,7 +1911,8 @@ $env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
             <pre id="cmd-lean">cd formal
 lake build</pre>
           </div>
-          <p style="font-size:0.84rem; color:var(--muted);">Zero Mathlib dependencies &mdash; pure core Lean 4 (<code>Nat</code>/<code>Int</code>/<code>omega</code>).</p>
+          <p style="font-size:0.84rem; color:var(--muted);">Zero Mathlib dependencies &mdash; pure core Lean 4
+            (<code>Nat</code>/<code>Int</code>/<code>omega</code>).</p>
         </div>
       </div>
 
@@ -1499,21 +1921,36 @@ lake build</pre>
         <div class="card">
           <div class="card-title" style="margin-bottom:6px;">Layered Architecture</div>
           <ul>
-            <li><strong>Layer 1 &mdash; <code>HSB/State.lean</code>:</strong> Scaled integer constants (tenths <code>0..200</code>, ambient thousandths <code>0..1000</code>), <code>GameState</code>, <code>CoopWorldState</code>, and pure queries (<code>applyRestAtDawn</code>, <code>walkSpeedPct</code>, <code>miningSpeedPct</code>).</li>
-            <li><strong>Layer 2 &mdash; <code>HSB/Transitions.lean</code>:</strong> Pure state transitions unified under <code>stepLiving</code>, plus co-op transitions <code>coopNightSleep</code> &amp; <code>coopAnyPlayerDied</code>.</li>
-            <li><strong>Layer 3 &mdash; <code>HSB/Lemmas/</code>:</strong> Internal arithmetic, monotonicity, and case-split lemmas.</li>
-            <li><strong>Layer 4 &mdash; <code>HSB/Specs/</code>:</strong> Human-readable top-level theorems grouped by feature so regressions fail to compile immediately.</li>
+            <li><strong>Layer 1 &mdash; <code>HSB/State.lean</code>:</strong> Scaled integer constants (tenths
+              <code>0..200</code>, ambient thousandths <code>0..1000</code>), <code>GameState</code>,
+              <code>CoopWorldState</code>, and pure queries (<code>applyRestAtDawn</code>, <code>walkSpeedPct</code>,
+              <code>miningSpeedPct</code>).
+            </li>
+            <li><strong>Layer 2 &mdash; <code>HSB/Transitions.lean</code>:</strong> Pure state transitions unified under
+              <code>stepLiving</code>, plus co-op transitions <code>coopNightSleep</code> &amp;
+              <code>coopAnyPlayerDied</code>.
+            </li>
+            <li><strong>Layer 3 &mdash; <code>HSB/Lemmas/</code>:</strong> Internal arithmetic, monotonicity, and
+              case-split lemmas.</li>
+            <li><strong>Layer 4 &mdash; <code>HSB/Specs/</code>:</strong> Human-readable top-level theorems grouped by
+              feature so regressions fail to compile immediately.</li>
           </ul>
         </div>
         <div class="card">
           <div class="card-title" style="margin-bottom:6px;">Top-Level Feature Spec Modules</div>
           <ul>
-            <li><code>HealthSpec.lean</code> &mdash; zero healing, monotonic HP, Ghost immunity, locked Hard/Tiny settings.</li>
+            <li><code>HealthSpec.lean</code> &mdash; zero healing, monotonic HP, Ghost immunity, locked Hard/Tiny
+              settings.</li>
             <li><code>TemperatureSpec.lean</code> &mdash; Celsius mapping, HUD thresholds, water cooling bounds.</li>
-            <li><code>HydrationFoodSpec.lean</code> &mdash; full-bar guards, raw food poison, Sneak+RClick dirty water rule.</li>
+            <li><code>HydrationFoodSpec.lean</code> &mdash; full-bar guards, +1 Nutrition per food, raw food poison,
+              Sneak+RClick dirty water rule, instant death at 0 Water.</li>
             <li><code>ThermometerSpec.lean</code> &mdash; Celsius HUD exclusivity, involutive 3D temp debug toggle.</li>
-            <li><code>RestAndSleepSpec.lean</code> &mdash; night-only sleep, linear Dawn Rest, 0h all-nighter equivalence, zero-Rest Dawn HP loss, linear walk/mining speed scaling, fatal outdoor sleep.</li>
-            <li><code>CheckpointSpec.lean</code> &mdash; auto initial spawn, Bed-only overwrite, Death/Ghost reload (SP), all-in-bed shared save &amp; single-death rollback (MP).</li>
+            <li><code>RestAndSleepSpec.lean</code> &mdash; night-only sleep, linear Dawn Rest, 0h all-nighter
+              equivalence, zero-Rest (<code>&minus;2 HP</code>) &amp; zero-Nutrition (<code>&minus;1 HP</code>) Dawn
+              penalties with Death Screen causes, combined Rest &times; Nutrition speed scaling, fatal outdoor sleep.
+            </li>
+            <li><code>CheckpointSpec.lean</code> &mdash; auto initial spawn, Bed-only overwrite, Death/Ghost reload
+              (SP), all-in-bed shared save &amp; single-death rollback (MP).</li>
           </ul>
         </div>
       </div>
@@ -1522,28 +1959,73 @@ lake build</pre>
       <div class="grid-2">
         <div class="table-wrap" style="margin:0;">
           <table>
-            <thead><tr><th>NBT Key</th><th>Type</th><th>Purpose</th></tr></thead>
+            <thead>
+              <tr>
+                <th>NBT Key</th>
+                <th>Type</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
             <tbody>
-              <tr><td><code>HSB_Nutrition</code></td><td><code>float</code></td><td>Nutrition bar (<code>0..20</code>)</td></tr>
-              <tr><td><code>HSB_Hydration</code></td><td><code>float</code></td><td>Hydration bar (<code>0..20</code>)</td></tr>
-              <tr><td><code>HSB_Temperature</code></td><td><code>float</code></td><td>Body temperature (<code>0..20</code>, neutral <code>10</code>)</td></tr>
-              <tr><td><code>HSB_Rest</code></td><td><code>float</code></td><td>Linear Rest level (<code>0..20</code>)</td></tr>
-              <tr><td><code>HSB_LastDawnDay</code></td><td><code>long</code></td><td>Last processed Minecraft day Dawn index</td></tr>
-              <tr><td><code>HSB_Permadead</code> / <code>HSB_GhostMode</code></td><td><code>boolean</code></td><td>Permadeath &amp; Spectator Ghost flags</td></tr>
-              <tr><td><code>HSB_DeathCause</code> / <code>HSB_DaysSurvived</code></td><td><code>String</code> / <code>long</code></td><td>Death memorial summary</td></tr>
-              <tr><td><code>HSB_*</code> (8 counters)</td><td><code>int</code></td><td>Meals, Clean/Dirty Water, Rain, Dawn Harm, Outdoor Attacks, Poison, Mobs</td></tr>
+              <tr>
+                <td><code>HSB_Nutrition</code></td>
+                <td><code>float</code></td>
+                <td>Nutrition bar (<code>0..20</code>)</td>
+              </tr>
+              <tr>
+                <td><code>HSB_Hydration</code></td>
+                <td><code>float</code></td>
+                <td>Hydration bar (<code>0..20</code>)</td>
+              </tr>
+              <tr>
+                <td><code>HSB_Temperature</code></td>
+                <td><code>float</code></td>
+                <td>Body temperature (<code>0..20</code>, neutral <code>10</code>)</td>
+              </tr>
+              <tr>
+                <td><code>HSB_Rest</code></td>
+                <td><code>float</code></td>
+                <td>Linear Rest level (<code>0..20</code>)</td>
+              </tr>
+              <tr>
+                <td><code>HSB_LastDawnDay</code></td>
+                <td><code>long</code></td>
+                <td>Last processed Minecraft day Dawn index</td>
+              </tr>
+              <tr>
+                <td><code>HSB_Permadead</code> / <code>HSB_GhostMode</code></td>
+                <td><code>boolean</code></td>
+                <td>Permadeath &amp; Spectator Ghost flags</td>
+              </tr>
+              <tr>
+                <td><code>HSB_DeathCause</code> / <code>HSB_DaysSurvived</code></td>
+                <td><code>String</code> / <code>long</code></td>
+                <td>Death memorial summary</td>
+              </tr>
+              <tr>
+                <td><code>HSB_*</code> (8 counters)</td>
+                <td><code>int</code></td>
+                <td>Meals, Clean/Dirty Water, Rain, Dawn Harm, Outdoor Attacks, Poison, Mobs</td>
+              </tr>
             </tbody>
           </table>
         </div>
 
         <div class="table-wrap" style="margin:0;">
           <table>
-            <thead><tr><th>StationAPI Channel</th><th>Dir</th><th>Payload</th></tr></thead>
+            <thead>
+              <tr>
+                <th>StationAPI Channel</th>
+                <th>Dir</th>
+                <th>Payload</th>
+              </tr>
+            </thead>
             <tbody>
               <tr>
                 <td><code>hardcoresurvival:sync_stats</code></td>
                 <td><span class="badge b-info">S2C</span></td>
-                <td>5 floats (Nut, Hyd, Temp, Ambient, Rest), 2 booleans (permadead, ghost), 10 ints (8 counters + split 64-bit daysSurvived), 1 string (deathCause).</td>
+                <td>5 floats (Nut, Hyd, Temp, Ambient, Rest), 2 booleans (permadead, ghost), 10 ints (8 counters + split
+                  64-bit daysSurvived), 1 string (deathCause).</td>
               </tr>
               <tr>
                 <td><code>hardcoresurvival:req_ground_sleep</code></td>
@@ -1563,21 +2045,94 @@ lake build</pre>
       <h3>Registered Mixins (25 Total: 11 Common, 10 Client, 4 Server)</h3>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Mixin</th><th>Side</th><th>Responsibility</th></tr></thead>
+          <thead>
+            <tr>
+              <th>Mixin</th>
+              <th>Side</th>
+              <th>Responsibility</th>
+            </tr>
+          </thead>
           <tbody>
-            <tr><td><code>LivingEntityMixin</code></td><td><span class="badge b-safe">Common</span></td><td>Blocks all player healing; linearly scales player walk/swim speed (<code>50%&ndash;100%</code>) by Rest.</td></tr>
-            <tr><td><code>PlayerEntityMixin</code></td><td><span class="badge b-safe">Common</span></td><td>All 5 bars, Dawn Rest &amp; zero-Rest damage, mining speed scaling (<code>40%&ndash;100%</code>), night/ground sleep, Ghost physics, NBT persistence, MP rollback trigger.</td></tr>
-            <tr><td><code>WorldMixin</code></td><td><span class="badge b-safe">Common</span></td><td>Locks Hard difficulty, Wake-at-Dawn sleep, fatal outdoor night attacks, MP all-in-bed shared checkpoint trigger.</td></tr>
-            <tr><td><code>FoodItemMixin</code>, <code>MushroomStewItemMixin</code>, <code>CakeBlockMixin</code></td><td><span class="badge b-safe">Common</span></td><td>Redirects food to Nutrition, applies raw Pork/Fish poison, gives Mushroom Stew dual Nutrition + Hydration.</td></tr>
-            <tr><td><code>BucketItemMixin</code>, <code>BowlItemMixin</code></td><td><span class="badge b-safe">Common</span></td><td>Sneak+RClick dirty bucket drinking (normal RClick places water), Bowl water/rain collection.</td></tr>
-            <tr><td><code>ItemEntityMixin</code>, <code>MonsterEntityMixin</code>, <code>SpiderEntityMixin</code></td><td><span class="badge b-safe">Common</span></td><td>Blocks Ghost item pickup and prevents hostile mobs/spiders from targeting Ghosts.</td></tr>
-            <tr><td><code>InGameHudMixin</code></td><td><span class="badge b-info">Client</span></td><td>Renders 5 survival bars, center thermal indicator, Thermometer Celsius overlay, and 3D Temp Field legend.</td></tr>
-            <tr><td><code>MinecraftMixin</code></td><td><span class="badge b-info">Client</span></td><td>Locks Tiny/Hard, auto-saves SP Initial Spawn &amp; Bed checkpoints, handles water/ground-sleep right-click C2S requests.</td></tr>
-            <tr><td><code>DeathScreenMixin</code>, <code>GameMenuScreenMixin</code>, <code>TitleScreenMixin</code></td><td><span class="badge b-info">Client</span></td><td>Death Memorial, Spectator Ghost &amp; Load Save buttons, Survival Guide, Ghost Respawn Save, and 3D Temp Field toggle.</td></tr>
-            <tr><td><code>GameOptionsMixin</code>, <code>OptionsScreenMixin</code>, <code>VideoOptionsScreenMixin</code></td><td><span class="badge b-info">Client</span></td><td>Enforces locked Hard difficulty and Tiny render distance across options &amp; <kbd>F</kbd> fog key.</td></tr>
-            <tr><td><code>GeneralStatsListWidgetMixin</code>, <code>GameRendererMixin</code></td><td><span class="badge b-info">Client</span></td><td>Appends 8 survival stats to Statistics &rarr; General; renders 3D Temperature Field overlay.</td></tr>
-            <tr><td><code>MinecraftServerMixin</code></td><td><span class="badge b-purple">Server</span></td><td>Manages Initial Spawn save, all-online-in-beds shared checkpoint save, and 3-second live world rollback on any player death.</td></tr>
-            <tr><td><code>ServerPlayerEntityMixin</code>, <code>ServerPlayNetworkHandlerMixin</code>, <code>ServerPlayerInteractionManagerMixin</code></td><td><span class="badge b-purple">Server</span></td><td>Server health/inventory sync, ground-sleep packet broadcast, anti-dupe death clear, respawn-bypass block, Ghost interaction guards.</td></tr>
+            <tr>
+              <td><code>LivingEntityMixin</code></td>
+              <td><span class="badge b-safe">Common</span></td>
+              <td>Blocks all player healing; scales player walk/swim speed (<code>44%&ndash;100%</code>) across all 5
+                survival bars (Health, Rest, Nutrition, Hydration &amp; two-tailed Temperature).</td>
+            </tr>
+            <tr>
+              <td><code>PlayerEntityMixin</code></td>
+              <td><span class="badge b-safe">Common</span></td>
+              <td>All 5 bars, 5-day Nutrition &amp; Dawn penalties (<code>&minus;2 HP</code> sleep /
+                <code>&minus;1 HP</code> starvation), 5-bar mining speed scaling (<code>33%&ndash;100%</code>),
+                night/ground sleep, Ghost physics, NBT persistence, MP rollback trigger.
+              </td>
+            </tr>
+            <tr>
+              <td><code>WorldMixin</code></td>
+              <td><span class="badge b-safe">Common</span></td>
+              <td>Locks Hard difficulty, Wake-at-Dawn sleep, fatal outdoor night attacks, MP all-in-bed shared
+                checkpoint trigger.</td>
+            </tr>
+            <tr>
+              <td><code>FoodItemMixin</code>, <code>MushroomStewItemMixin</code>, <code>CakeBlockMixin</code></td>
+              <td><span class="badge b-safe">Common</span></td>
+              <td>Redirects food to Nutrition, applies raw Pork/Fish poison, gives Mushroom Stew dual Nutrition +
+                Hydration.</td>
+            </tr>
+            <tr>
+              <td><code>BucketItemMixin</code>, <code>BowlItemMixin</code></td>
+              <td><span class="badge b-safe">Common</span></td>
+              <td>Sneak+RClick dirty bucket drinking (normal RClick places water), Bowl water/rain collection.</td>
+            </tr>
+            <tr>
+              <td><code>ItemEntityMixin</code>, <code>MonsterEntityMixin</code>, <code>SpiderEntityMixin</code></td>
+              <td><span class="badge b-safe">Common</span></td>
+              <td>Blocks Ghost item pickup and prevents hostile mobs/spiders from targeting Ghosts.</td>
+            </tr>
+            <tr>
+              <td><code>InGameHudMixin</code></td>
+              <td><span class="badge b-info">Client</span></td>
+              <td>Renders 5 survival bars, center thermal indicator, Thermometer Celsius overlay, and 3D Temp Field
+                legend.</td>
+            </tr>
+            <tr>
+              <td><code>MinecraftMixin</code></td>
+              <td><span class="badge b-info">Client</span></td>
+              <td>Locks Tiny/Hard, auto-saves SP Initial Spawn &amp; Bed checkpoints, handles water/ground-sleep
+                right-click C2S requests.</td>
+            </tr>
+            <tr>
+              <td><code>DeathScreenMixin</code>, <code>GameMenuScreenMixin</code>, <code>TitleScreenMixin</code></td>
+              <td><span class="badge b-info">Client</span></td>
+              <td>Death Memorial, Spectator Ghost &amp; Load Save buttons, Survival Guide, Ghost Respawn Save, and 3D
+                Temp Field toggle.</td>
+            </tr>
+            <tr>
+              <td><code>GameOptionsMixin</code>, <code>OptionsScreenMixin</code>, <code>VideoOptionsScreenMixin</code>
+              </td>
+              <td><span class="badge b-info">Client</span></td>
+              <td>Enforces locked Hard difficulty and Tiny render distance across options &amp; <kbd>F</kbd> fog key.
+              </td>
+            </tr>
+            <tr>
+              <td><code>GeneralStatsListWidgetMixin</code>, <code>GameRendererMixin</code></td>
+              <td><span class="badge b-info">Client</span></td>
+              <td>Appends 8 survival stats to Statistics &rarr; General; renders 3D Temperature Field overlay.</td>
+            </tr>
+            <tr>
+              <td><code>MinecraftServerMixin</code></td>
+              <td><span class="badge b-purple">Server</span></td>
+              <td>Manages Initial Spawn save, all-online-in-beds shared checkpoint save, and 3-second live world
+                rollback on any player death.</td>
+            </tr>
+            <tr>
+              <td><code>ServerPlayerEntityMixin</code>, <code>ServerPlayNetworkHandlerMixin</code>,
+                <code>ServerPlayerInteractionManagerMixin</code>
+              </td>
+              <td><span class="badge b-purple">Server</span></td>
+              <td>Server health/inventory sync, ground-sleep packet broadcast, anti-dupe death clear, respawn-bypass
+                block, Ghost interaction guards.</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -1585,8 +2140,10 @@ lake build</pre>
   </main>
 
   <footer>
-    <span>HSB (Harsh Survival Bars) &bull; Vibecoded by Lorenzo Granado &bull; Minecraft Beta 1.7.3 (Babric + StationAPI)</span>
-    <span>Tip: Use <kbd>&larr;</kbd> / <kbd>&rarr;</kbd> keys to switch tabs &bull; Links support <code>#tab</code> hashes</span>
+    <span>HSB (Harsh Survival Bars) &bull; Vibecoded by Lorenzo Granado &bull; Minecraft Beta 1.7.3 (Babric +
+      StationAPI)</span>
+    <span>Tip: Use <kbd>&larr;</kbd> / <kbd>&rarr;</kbd> keys to switch tabs &bull; Links support <code>#tab</code>
+      hashes</span>
   </footer>
 
   <script>
@@ -1645,12 +2202,20 @@ lake build</pre>
         });
       });
 
-      // Interactive Rest & Speed Calculator
+      // Interactive 5-Bar Dawn & Speed Calculator
       const todSlider = document.getElementById('calcTod');
+      const hpSlider = document.getElementById('calcHp');
       const restSlider = document.getElementById('calcRest');
+      const nutSlider = document.getElementById('calcNut');
+      const hydSlider = document.getElementById('calcHyd');
+      const tempSlider = document.getElementById('calcTemp');
       const allNighter = document.getElementById('calcAllNighter');
       const todLabel = document.getElementById('calcTodLabel');
+      const hpLabel = document.getElementById('calcHpLabel');
       const restLabel = document.getElementById('calcRestLabel');
+      const nutLabel = document.getElementById('calcNutLabel');
+      const hydLabel = document.getElementById('calcHydLabel');
+      const tempLabel = document.getElementById('calcTempLabel');
       const resDelta = document.getElementById('resDelta');
       const resNewRest = document.getElementById('resNewRest');
       const resWalk = document.getElementById('resWalk');
@@ -1671,35 +2236,77 @@ lake build</pre>
         const awake = allNighter.checked;
         todSlider.disabled = awake;
         const tod = Number(todSlider.value);
+        const curHp = Number(hpSlider.value);
         const curRest = Number(restSlider.value);
+        const curNut = Number(nutSlider.value);
+        const curHyd = Number(hydSlider.value);
+        const curTemp = Number(tempSlider.value);
         const ticksSlept = awake ? 0 : (24000 - tod);
         const hoursSlept = ticksSlept / 1000;
 
         todLabel.textContent = awake
           ? 'Awake until Dawn (0.0h)'
-          : tod.toLocaleString() + ' (' + formatMcClock(tod) + ' • ' + hoursSlept.toFixed(1) + 'h)';
+          : tod.toLocaleString() + ' (' + formatMcClock(tod) + ' \u2022 ' + hoursSlept.toFixed(1) + 'h)';
+        hpLabel.textContent = curHp + ' / 20';
         restLabel.textContent = curRest.toFixed(1) + ' / 20';
+        nutLabel.textContent = curNut.toFixed(1) + ' / 20';
+        hydLabel.textContent = curHyd.toFixed(1) + ' / 20';
+        const bodyC = (32.0 + curTemp * 0.5).toFixed(1);
+        tempLabel.textContent = curTemp.toFixed(1) + ' / 20 (' + bodyC + ' C)';
+        tempLabel.style.color = curTemp <= 6 ? '#7dd3fc' : (curTemp >= 14 ? '#fca5a5' : '#86efac');
 
         const delta = (ticksSlept - 8000) / 1000;
         const newRest = Math.max(0, Math.min(20, curRest + delta));
-        const walkPct = Math.round((0.50 + 0.50 * (newRest / 20)) * 100);
-        const minePct = Math.round((0.40 + 0.60 * (newRest / 20)) * 100);
-        const takesDmg = newRest <= 0 && ticksSlept < 8000;
+        const sleepDmg = (newRest <= 0 && ticksSlept < 8000) ? 2 : 0;
+        const starveDmg = (curNut <= 0) ? 1 : 0;
+        const totalDmg = sleepDmg + starveDmg;
+        const postDawnHp = Math.max(0, curHp - totalDmg);
+
+        const wHp = postDawnHp / 20;
+        const wRest = newRest / 20;
+        const wNut = curNut / 20;
+        const wHyd = curHyd / 20;
+        const wTemp = Math.max(0, Math.min(1, 1.0 - Math.abs(curTemp - 10.0) / 10.0));
+
+        const walkFactor = (0.85 + 0.15 * wHp) * (0.85 + 0.15 * wRest) * (0.85 + 0.15 * wNut) * (0.85 + 0.15 * wHyd) * (0.85 + 0.15 * wTemp);
+        const mineFactor = (0.80 + 0.20 * wHp) * (0.80 + 0.20 * wRest) * (0.80 + 0.20 * wNut) * (0.80 + 0.20 * wHyd) * (0.80 + 0.20 * wTemp);
+        const walkPct = Math.round(walkFactor * 100);
+        const minePct = Math.round(mineFactor * 100);
 
         resDelta.textContent = (delta >= 0 ? '+' : '') + delta.toFixed(1);
         resDelta.style.color = delta > 0 ? '#86efac' : (delta < 0 ? '#fca5a5' : '#7dd3fc');
         resNewRest.textContent = newRest.toFixed(1) + ' / 20';
         resWalk.textContent = walkPct + '%';
         resMine.textContent = minePct + '%';
-        resDmg.textContent = takesDmg ? '-2 HP (1 Heart)' : 'None';
-        resDmg.style.color = takesDmg ? '#f87171' : '#86efac';
+
+        if (totalDmg === 0) {
+          resDmg.textContent = 'None';
+          resDmg.style.color = '#86efac';
+        } else if (postDawnHp === 0) {
+          resDmg.textContent = '-' + totalDmg + ' HP (FATAL!)';
+          resDmg.style.color = '#ef4444';
+        } else if (sleepDmg > 0 && starveDmg > 0) {
+          resDmg.textContent = '-3 HP (Sleep + Starve)';
+          resDmg.style.color = '#f87171';
+        } else if (sleepDmg > 0) {
+          resDmg.textContent = '-2 HP (Sleep Deprivation)';
+          resDmg.style.color = '#f87171';
+        } else {
+          resDmg.textContent = '-1 HP (Starvation)';
+          resDmg.style.color = '#fbbf24';
+        }
       }
 
       todSlider.addEventListener('input', updateCalc);
+      hpSlider.addEventListener('input', updateCalc);
       restSlider.addEventListener('input', updateCalc);
+      nutSlider.addEventListener('input', updateCalc);
+      hydSlider.addEventListener('input', updateCalc);
+      tempSlider.addEventListener('input', updateCalc);
       allNighter.addEventListener('change', updateCalc);
       updateCalc();
     })();
   </script>
 </body>
+
 </html>

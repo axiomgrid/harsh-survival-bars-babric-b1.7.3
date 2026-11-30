@@ -25,11 +25,14 @@ public class HardcoreSurvivalMod {
     public static Item CLEAN_WATER_BUCKET;
     public static Item THERMOMETER;
 
-    // 3 Minecraft weeks = 21 days * 24,000 ticks/day = 504,000 ticks (~1 Nutrition point per Minecraft day)
-    // Every food item (and Cake slice) restores exactly 1.0 Nutrition point
+    // Nutrition: linear drain over 5 Minecraft days (120,000 ticks = 4.0 pts/day);
+    // Every food item (and Cake slice) restores exactly 1.0 Nutrition point.
+    // Reaching 0 Nutrition does NOT kill instantly — instead, if Nutrition is 0 at Dawn, lose 1 HP (half heart),
+    // and low Nutrition linearly slows walking/swimming and mining speeds (just like Rest).
     public static final float MAX_NUTRITION = 20.0f;
     public static final float FOOD_NUTRITION_GAIN = 1.0f;
-    public static final float NUTRITION_DECAY_PER_TICK = 20.0f / (21.0f * 24000.0f);
+    public static final float NUTRITION_DECAY_PER_TICK = 20.0f / (5.0f * 24000.0f);
+    public static final int DAWN_ZERO_NUTRITION_DAMAGE = 1;
 
     // 3 Minecraft days = 3 days * 24,000 ticks/day = 72,000 ticks
     public static final float MAX_HYDRATION = 20.0f;
@@ -68,26 +71,60 @@ public class HardcoreSurvivalMod {
     //     *  4h (20,000 -> Dawn):      -4.0 Rest
     //     *  0h (all-nighter at Dawn): -8.0 Rest
     // - If Rest reaches 0 at Dawn after < 8h sleep (or no sleep), lose 2 permanent Health (1 full Heart).
-    // - Walking/swimming speed scales linearly 50%..100% with Rest; Mining speed scales 40%..100%.
+    // - ALL FIVE survival bars (Health, Rest, Nutrition, Hydration, and two-tailed Temperature around neutral 10.0)
+    //   linearly scale movement and mining speeds with equal per-bar weight:
+    //     * Health, Rest, Nutrition, Hydration: one-tailed wellbeing = value / 20.0 (critical threshold <= 4.0)
+    //     * Temperature: two-tailed around 10.0, so half-span is 20.0 / 2 = 10.0:
+    //       wellbeing = 1.0 - |temp - 10.0| / 10.0 (critical threshold <= 2.0 or >= 18.0, i.e., 4.0 / 2)
+    //     * Walk/swim speed: 85%..100% per bar -> 44.37%..100% combined across all 5 bars
+    //     * Mining speed:    80%..100% per bar -> 32.77%..100% combined across all 5 bars
+    public static final float MAX_HEALTH = 20.0f;
     public static final float MAX_REST = 20.0f;
     public static final long NIGHT_SLEEP_START_TOD = 12000L;
     public static final long REST_BASELINE_SLEEP_TICKS = 8000L;
     public static final int DAWN_ZERO_REST_DAMAGE = 2;
-    public static final float MIN_WALK_SPEED_MULTIPLIER = 0.50f;
-    public static final float MIN_MINING_SPEED_MULTIPLIER = 0.40f;
+    public static final float LOW_BAR_CRITICAL_THRESHOLD = 4.0f;
+    public static final float TEMP_CRITICAL_MARGIN = LOW_BAR_CRITICAL_THRESHOLD / 2.0f;
+    public static final float MIN_WALK_BAR_FACTOR = 0.85f;
+    public static final float MIN_MINING_BAR_FACTOR = 0.80f;
 
     public static float computeDawnRestDelta(long ticksSlept) {
         return (float) (ticksSlept - REST_BASELINE_SLEEP_TICKS) / 1000.0f;
     }
 
-    public static float computeWalkSpeedMultiplier(float rest) {
-        float ratio = Math.max(0.0f, Math.min(1.0f, rest / MAX_REST));
-        return MIN_WALK_SPEED_MULTIPLIER + (1.0f - MIN_WALK_SPEED_MULTIPLIER) * ratio;
+    /** Two-tailed Temperature wellbeing in [0..1]: 1.0 at neutral 10.0, 0.0 at 0.0 (hypothermia) or 20.0 (heatstroke). */
+    public static float computeTemperatureWellbeing(float temperature) {
+        float halfSpan = MAX_TEMPERATURE / 2.0f;
+        float distFromNeutral = Math.abs(temperature - NEUTRAL_TEMPERATURE);
+        return Math.max(0.0f, Math.min(1.0f, 1.0f - (distFromNeutral / halfSpan)));
     }
 
-    public static float computeMiningSpeedMultiplier(float rest) {
-        float ratio = Math.max(0.0f, Math.min(1.0f, rest / MAX_REST));
-        return MIN_MINING_SPEED_MULTIPLIER + (1.0f - MIN_MINING_SPEED_MULTIPLIER) * ratio;
+    public static float computeWalkSpeedMultiplier(float health, float rest, float nutrition, float hydration, float temperature) {
+        float hp = Math.max(0.0f, Math.min(1.0f, health / MAX_HEALTH));
+        float r = Math.max(0.0f, Math.min(1.0f, rest / MAX_REST));
+        float n = Math.max(0.0f, Math.min(1.0f, nutrition / MAX_NUTRITION));
+        float h = Math.max(0.0f, Math.min(1.0f, hydration / MAX_HYDRATION));
+        float t = computeTemperatureWellbeing(temperature);
+        float fHp = MIN_WALK_BAR_FACTOR + (1.0f - MIN_WALK_BAR_FACTOR) * hp;
+        float fRest = MIN_WALK_BAR_FACTOR + (1.0f - MIN_WALK_BAR_FACTOR) * r;
+        float fNut = MIN_WALK_BAR_FACTOR + (1.0f - MIN_WALK_BAR_FACTOR) * n;
+        float fHyd = MIN_WALK_BAR_FACTOR + (1.0f - MIN_WALK_BAR_FACTOR) * h;
+        float fTemp = MIN_WALK_BAR_FACTOR + (1.0f - MIN_WALK_BAR_FACTOR) * t;
+        return fHp * fRest * fNut * fHyd * fTemp;
+    }
+
+    public static float computeMiningSpeedMultiplier(float health, float rest, float nutrition, float hydration, float temperature) {
+        float hp = Math.max(0.0f, Math.min(1.0f, health / MAX_HEALTH));
+        float r = Math.max(0.0f, Math.min(1.0f, rest / MAX_REST));
+        float n = Math.max(0.0f, Math.min(1.0f, nutrition / MAX_NUTRITION));
+        float h = Math.max(0.0f, Math.min(1.0f, hydration / MAX_HYDRATION));
+        float t = computeTemperatureWellbeing(temperature);
+        float fHp = MIN_MINING_BAR_FACTOR + (1.0f - MIN_MINING_BAR_FACTOR) * hp;
+        float fRest = MIN_MINING_BAR_FACTOR + (1.0f - MIN_MINING_BAR_FACTOR) * r;
+        float fNut = MIN_MINING_BAR_FACTOR + (1.0f - MIN_MINING_BAR_FACTOR) * n;
+        float fHyd = MIN_MINING_BAR_FACTOR + (1.0f - MIN_MINING_BAR_FACTOR) * h;
+        float fTemp = MIN_MINING_BAR_FACTOR + (1.0f - MIN_MINING_BAR_FACTOR) * t;
+        return fHp * fRest * fNut * fHyd * fTemp;
     }
 
     @EventListener

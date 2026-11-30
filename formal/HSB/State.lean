@@ -19,6 +19,7 @@ def tempComfortMax : Nat := 700      -- 0.700 ambient
 def fullNightTicks : Nat := 8000     -- 8 Minecraft hours (linear sleep baseline)
 def restThresholdTenths : Nat := 80  -- 8.0 hours in tenths (1.0 Rest per hour relative to 8h)
 def dawnZeroRestDamage : Nat := 2    -- 1 full Heart lost at Dawn if Rest hits 0 after < 8h sleep
+def dawnZeroNutritionDamage : Nat := 1 -- 1 HP (half heart) lost at Dawn if Nutrition is 0
 def dayTicks : Nat := 24000
 def duskStart : Nat := 12000         -- 6:00 PM (sleep window starts; 12h max sleep to Dawn)
 def nightStart : Nat := 13000        -- Outdoor night danger starts
@@ -66,6 +67,15 @@ inductive CheckpointSource where
   | bedSleep
   deriving DecidableEq, Repr
 
+inductive DeathCause where
+  | none
+  | general
+  | starvation
+  | sleepDeprivation
+  | dehydration
+  | outdoorSleep
+  deriving DecidableEq, Repr
+
 structure Checkpoint where
   source : CheckpointSource
   health : Nat
@@ -85,6 +95,7 @@ structure WorldEnv where
 
 structure GameState where
   status : LifeStatus
+  deathCause : DeathCause
   health : Nat
   lowestHealth : Nat
   nutrition : Nat
@@ -124,13 +135,44 @@ def applyRestAtDawn (rest ticksSlept : Nat) : Nat :=
   else
     rest - (restThresholdTenths - sleptTenths)
 
-/-- Walking & swimming speed percentage linearly tied to Rest (`50%` at `0/20` .. `100%` at `20/20`). -/
-def walkSpeedPct (rest : Nat) : Nat :=
-  50 + (min rest maxBar * 50) / maxBar
+/-- Two-tailed distance from neutral body temperature `10.0` (`100` tenths). -/
+def tempDistFromNeutral (temp : Nat) : Nat :=
+  if temp ≥ neutralTemp then temp - neutralTemp else neutralTemp - temp
 
-/-- Block mining speed percentage linearly tied to Rest (`40%` at `0/20` .. `100%` at `20/20`). -/
-def miningSpeedPct (rest : Nat) : Nat :=
-  40 + (min rest maxBar * 60) / maxBar
+/-- Two-tailed Temperature wellbeing normalized onto `[0..200]` by dividing the tail span by 2
+    (`maxBar / 2 = 100` tenths per tail): `10.0 -> 200`, `5.0` or `15.0 -> 100`, `0.0` or `20.0 -> 0`. -/
+def tempWellbeing (temp : Nat) : Nat :=
+  maxBar - min maxBar (2 * tempDistFromNeutral temp)
+
+/-- Critical one-tailed low-bar warning/shake threshold (`<= 4.0`, i.e. 20% of `20.0`). -/
+def isLowBarCritical (bar : Nat) : Bool :=
+  decide (bar ≤ 40)
+
+/-- Critical two-tailed Temperature warning/shake threshold (`<= 2.0` or `>= 18.0`, i.e. `4.0 / 2` from either extreme). -/
+def isTempCritical (temp : Nat) : Bool :=
+  decide (tempWellbeing temp ≤ 40)
+
+/-- Per-bar walking speed factor (`85%` at `0` wellbeing .. `100%` at full `200` wellbeing). -/
+def walkBarFactorPct (wellbeing : Nat) : Nat :=
+  85 + (min wellbeing maxBar * 15) / maxBar
+
+/-- Walking & swimming speed percentage across ALL FIVE survival bars
+    (Health, Rest, Nutrition, Hydration, and two-tailed Temperature):
+    `44%` (44.37%) at all extremes .. `100%` at full/neutral. -/
+def walkSpeedPct (health rest nutrition hydration temperature : Nat) : Nat :=
+  (walkBarFactorPct (health * 10) * walkBarFactorPct rest * walkBarFactorPct nutrition *
+    walkBarFactorPct hydration * walkBarFactorPct (tempWellbeing temperature)) / 100000000
+
+/-- Per-bar mining speed factor (`80%` at `0` wellbeing .. `100%` at full `200` wellbeing). -/
+def miningBarFactorPct (wellbeing : Nat) : Nat :=
+  80 + (min wellbeing maxBar * 20) / maxBar
+
+/-- Block mining speed percentage across ALL FIVE survival bars
+    (Health, Rest, Nutrition, Hydration, and two-tailed Temperature):
+    `32%` (32.77%) at all extremes .. `100%` at full/neutral. -/
+def miningSpeedPct (health rest nutrition hydration temperature : Nat) : Nat :=
+  (miningBarFactorPct (health * 10) * miningBarFactorPct rest * miningBarFactorPct nutrition *
+    miningBarFactorPct hydration * miningBarFactorPct (tempWellbeing temperature)) / 100000000
 
 /-- Centered HUD thermal indicator between Hearts and Drumsticks. -/
 def hudTempIndicator (ambient : Nat) : TempIndicator :=

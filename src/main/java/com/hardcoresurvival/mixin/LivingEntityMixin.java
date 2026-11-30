@@ -20,7 +20,7 @@ public abstract class LivingEntityMixin {
         }
     }
 
-    // Scale walking, strafing, air control, and swimming speed linearly with player Rest (50%..100%)
+    // Scale walking, strafing, air control, and swimming speed linearly across all 5 survival bars (44%..100%)
     @Redirect(
             method = "travel",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;moveNonSolid(FFF)V")

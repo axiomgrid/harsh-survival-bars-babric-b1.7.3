@@ -239,12 +239,16 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Survival
 
     @Override
     public float hsb$getWalkSpeedMultiplier() {
-        return HardcoreSurvivalMod.computeWalkSpeedMultiplier(this.hsb$rest);
+        return HardcoreSurvivalMod.computeWalkSpeedMultiplier(
+                this.health, this.hsb$rest, this.hsb$nutrition, this.hsb$hydration, this.hsb$temperature
+        );
     }
 
     @Override
     public float hsb$getMiningSpeedMultiplier() {
-        return HardcoreSurvivalMod.computeMiningSpeedMultiplier(this.hsb$rest);
+        return HardcoreSurvivalMod.computeMiningSpeedMultiplier(
+                this.health, this.hsb$rest, this.hsb$nutrition, this.hsb$hydration, this.hsb$temperature
+        );
     }
 
     @Override
@@ -337,16 +341,18 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Survival
         HardcoreNetworking.sendSyncToClient((PlayerEntity) (Object) this);
     }
 
-    @Override
-    public void hsb$damageFromPoison(int amount, String cause) {
+    @Unique
+    private void hsb$damageDirect(int amount, String cause, boolean isPoison) {
         if ((this.world != null && this.world.isRemote) || this.hsb$ghostMode || this.hsb$permadead || amount <= 0) {
             return;
         }
-        this.hsb$poisonDamageTaken += amount;
+        if (isPoison) {
+            this.hsb$poisonDamageTaken += amount;
+        }
         this.hsb$deathCause = cause;
         this.hsb$customDeathCauseSet = true;
 
-        // Apply direct poison health loss so armor and hurt-invulnerability frames can never negate it
+        // Apply direct health loss so armor and hurt-invulnerability frames can never negate it
         int newHealth = Math.max(0, this.health - amount);
         this.health = newHealth;
         this.hsb$lastRecordedHealth = Math.min(this.hsb$lastRecordedHealth, newHealth);
@@ -363,6 +369,11 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Survival
                 sh.hsb$syncServerHealthAndInventory();
             }
         }
+    }
+
+    @Override
+    public void hsb$damageFromPoison(int amount, String cause) {
+        hsb$damageDirect(amount, cause, true);
     }
 
     @Override
@@ -481,8 +492,8 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Survival
                 out.println("Dirty Water Drunk:    " + this.hsb$dirtyWaterDrunk);
                 out.println("Rainwater Collected:  " + this.hsb$rainCollected);
                 out.println("Poison Damage Taken:  " + this.hsb$poisonDamageTaken);
-                out.println("Exhaustion Collapses: " + this.hsb$exhaustionCollapses);
-                out.println("Nightmares Endured:   " + this.hsb$nightmaresEndured);
+                out.println("Dawn Harm Penalties:  " + this.hsb$exhaustionCollapses);
+                out.println("Outdoor Attacks:      " + this.hsb$nightmaresEndured);
                 out.println("Mobs Slain:           " + this.hsb$mobsSlain);
                 out.println("====================================================");
             }
@@ -624,7 +635,20 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Survival
 
         if (this.hsb$rest <= 0.0f && ticksSlept < HardcoreSurvivalMod.REST_BASELINE_SLEEP_TICKS) {
             this.hsb$exhaustionCollapses++;
-            hsb$damageFromPoison(HardcoreSurvivalMod.DAWN_ZERO_REST_DAMAGE, "Died from severe sleep deprivation at dawn");
+            hsb$damageDirect(HardcoreSurvivalMod.DAWN_ZERO_REST_DAMAGE, "Died of sleep deprivation at dawn", false);
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Applies the Dawn zero-Nutrition penalty: if Nutrition is 0 at Dawn, lose 1 HP (half heart).
+     * Returns true if starvation Dawn damage was inflicted.
+     */
+    @Unique
+    private boolean hsb$applyDawnNutritionUpdate() {
+        if (this.hsb$nutrition <= 0.0f && !this.hsb$permadead && this.health > 0) {
+            hsb$damageDirect(HardcoreSurvivalMod.DAWN_ZERO_NUTRITION_DAMAGE, "Died of starvation at dawn", false);
             return true;
         }
         return false;
@@ -652,10 +676,6 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Survival
             return;
         }
 
-        if (this.hsb$nutrition <= 0.0f) {
-            hsb$triggerPermadeath("Starved to death in your sleep");
-            return;
-        }
         if (this.hsb$hydration <= 0.0f) {
             hsb$triggerPermadeath("Died of dehydration in your sleep");
             return;
@@ -675,12 +695,17 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Survival
         if (this.hsb$permadead || this.health <= 0) {
             return;
         }
+        boolean tookStarveDmg = hsb$applyDawnNutritionUpdate();
+        if (this.hsb$permadead || this.health <= 0) {
+            return;
+        }
 
         double hours = ticksSlept / 1000.0;
         String deltaStr = (delta >= 0.0f)
                 ? String.format(Locale.US, "\u00a7a+%.1f Rest", delta)
                 : String.format(Locale.US, "\u00a7c%.1f Rest", delta);
-        String dmgNote = tookZeroRestDmg ? " \u00a7c(-1 Heart at 0 Rest!)" : "";
+        String dmgNote = (tookZeroRestDmg ? " \u00a7c(-2 HP sleep deprivation!)" : "")
+                + (tookStarveDmg ? " \u00a7c(-1 HP starvation!)" : "");
         String summary = String.format(
                 Locale.US,
                 "%.1fh (%s\u00a7d -> %.1f/20)%s",
@@ -960,13 +985,14 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Survival
                 this.hsb$ambientSampleCooldown--;
             }
 
-            // Decay Nutrition (3 weeks), Hydration (3 days), and update Temperature
+            // Decay Nutrition (5 MC days), Hydration (3 MC days), and update Temperature
             this.hsb$nutrition = Math.max(0.0f, this.hsb$nutrition - HardcoreSurvivalMod.NUTRITION_DECAY_PER_TICK * elapsedTicks);
             this.hsb$hydration = Math.max(0.0f, this.hsb$hydration - HardcoreSurvivalMod.HYDRATION_DECAY_PER_TICK * elapsedTicks);
             hsb$applyTemperatureTicks(elapsedTicks, this.hsb$cachedAmbientTemp);
 
-            // Dawn check when awake: if Dawn arrives without sleeping, drop Rest as if 0 hours were slept (-8.0)
-            // and inflict 2 permanent HP (1 Heart) damage if Rest hits 0!
+            // Dawn check when awake:
+            // - Rest drops as if 0 hours were slept (-8.0); if Rest hits 0, lose 2 HP (sleep deprivation)
+            // - If Nutrition is 0 at Dawn, lose 1 HP (starvation)
             if (this.world != null) {
                 long currentDay = Math.floorDiv(this.world.getTime(), 24000L);
                 if (this.hsb$lastDawnDay < 0L) {
@@ -975,11 +1001,16 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Survival
                     long missedDawns = currentDay - this.hsb$lastDawnDay;
                     this.hsb$lastDawnDay = currentDay;
                     for (long d = 0; d < missedDawns; d++) {
-                        boolean tookDmg = hsb$applyDawnRestUpdate(0L);
+                        boolean tookRestDmg = hsb$applyDawnRestUpdate(0L);
                         if (this.hsb$permadead || this.health <= 0) {
                             return;
                         }
-                        String dmgNote = tookDmg ? " \u00a7c(-1 Heart at 0 Rest!)" : "";
+                        boolean tookStarveDmg = hsb$applyDawnNutritionUpdate();
+                        if (this.hsb$permadead || this.health <= 0) {
+                            return;
+                        }
+                        String dmgNote = (tookRestDmg ? " \u00a7c(-2 HP sleep deprivation!)" : "")
+                                + (tookStarveDmg ? " \u00a7c(-1 HP starvation!)" : "");
                         self.sendMessage(String.format(
                                 Locale.US,
                                 "\u00a7d[Survival] Dawn broke without sleep! (\u00a7c-8.0 Rest\u00a7d -> %.1f/20)%s",
@@ -991,56 +1022,54 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Survival
             }
 
             // Low-bar / extreme warnings
-            if (this.hsb$nutrition > 0.0f && this.hsb$nutrition <= 4.0f) {
+            if (this.hsb$nutrition <= 4.0f) {
                 if (!this.hsb$lowNutritionWarned) {
                     this.hsb$lowNutritionWarned = true;
-                    self.sendMessage("\u00a76[Survival] You are starving! Eat food soon.");
+                    self.sendMessage("\u00a76[Survival] You are starving! Eat food to restore speed and avoid losing health at dawn.");
                 }
             } else if (this.hsb$nutrition > 5.0f) {
                 this.hsb$lowNutritionWarned = false;
             }
 
-            if (this.hsb$hydration > 0.0f && this.hsb$hydration <= 4.0f) {
+            if (this.hsb$hydration > 0.0f && this.hsb$hydration <= HardcoreSurvivalMod.LOW_BAR_CRITICAL_THRESHOLD) {
                 if (!this.hsb$lowHydrationWarned) {
                     this.hsb$lowHydrationWarned = true;
-                    self.sendMessage("\u00a7b[Survival] You are severely dehydrated! Drink water soon.");
+                    self.sendMessage("\u00a7b[Survival] You are severely dehydrated! Drink water soon to restore speed and avoid death.");
                 }
-            } else if (this.hsb$hydration > 5.0f) {
+            } else if (this.hsb$hydration > HardcoreSurvivalMod.LOW_BAR_CRITICAL_THRESHOLD + 1.0f) {
                 this.hsb$lowHydrationWarned = false;
             }
 
-            if (this.hsb$rest <= 4.0f) {
+            if (this.hsb$rest <= HardcoreSurvivalMod.LOW_BAR_CRITICAL_THRESHOLD) {
                 if (!this.hsb$lowRestWarned) {
                     this.hsb$lowRestWarned = true;
                     self.sendMessage("\u00a7d[Survival] You are severely fatigued! Sleep early tonight to recover Rest and speed.");
                 }
-            } else if (this.hsb$rest > 5.0f) {
+            } else if (this.hsb$rest > HardcoreSurvivalMod.LOW_BAR_CRITICAL_THRESHOLD + 1.0f) {
                 this.hsb$lowRestWarned = false;
             }
 
-            if (this.hsb$temperature > 0.0f && this.hsb$temperature <= 4.0f) {
+            // Two-tailed temperature critical warnings use TEMP_CRITICAL_MARGIN (4.0 / 2 = 2.0 from either lethal extreme)
+            if (this.hsb$temperature > 0.0f && this.hsb$temperature <= HardcoreSurvivalMod.TEMP_CRITICAL_MARGIN) {
                 if (!this.hsb$coldWarned) {
                     this.hsb$coldWarned = true;
-                    self.sendMessage("\u00a7b[Survival] You are freezing! Seek fire, torches, shelter, or leather armor.");
+                    self.sendMessage("\u00a7b[Survival] You are freezing! Seek fire, torches, shelter, or leather armor to restore speed and warmth.");
                 }
-            } else if (this.hsb$temperature > 5.5f) {
+            } else if (this.hsb$temperature > HardcoreSurvivalMod.TEMP_CRITICAL_MARGIN + 1.0f) {
                 this.hsb$coldWarned = false;
             }
 
-            if (this.hsb$temperature < HardcoreSurvivalMod.MAX_TEMPERATURE && this.hsb$temperature >= 16.0f) {
+            if (this.hsb$temperature < HardcoreSurvivalMod.MAX_TEMPERATURE
+                    && this.hsb$temperature >= HardcoreSurvivalMod.MAX_TEMPERATURE - HardcoreSurvivalMod.TEMP_CRITICAL_MARGIN) {
                 if (!this.hsb$hotWarned) {
                     this.hsb$hotWarned = true;
-                    self.sendMessage("\u00a7c[Survival] You are overheating! Seek shade, water, or underground shelter.");
+                    self.sendMessage("\u00a7c[Survival] You are overheating! Seek shade, water, or underground shelter to restore speed and cool down.");
                 }
-            } else if (this.hsb$temperature < 14.5f) {
+            } else if (this.hsb$temperature < HardcoreSurvivalMod.MAX_TEMPERATURE - HardcoreSurvivalMod.TEMP_CRITICAL_MARGIN - 1.0f) {
                 this.hsb$hotWarned = false;
             }
 
-            // Lethal checks
-            if (this.hsb$nutrition <= 0.0f) {
-                hsb$triggerPermadeath("Starved to death");
-                return;
-            }
+            // Instant-lethal checks (Water, Temperature extremes, Health; Nutrition & Rest deal Dawn damage at 0)
             if (this.hsb$hydration <= 0.0f) {
                 hsb$triggerPermadeath("Died of dehydration");
                 return;

@@ -3,10 +3,15 @@
   "id": "hardcoresurvival",
   "version": "${version}",
   "name": "HSB (Harsh Survival Bars)",
-  "description": "Harsh Beta 1.7.3 wilderness survival mod adding five survival bars (Health, Temperature, Nutrition, Hydration, Rest), locked Hard/Tiny settings, water purification, world save files, in-game Survival Guide, Death Memorial, custom statistics, and non-destructive Spectator Ghost View.",
+  "description": "Harsh Beta 1.7.3 wilderness survival mod adding five survival bars (Health, Water, Temperature, Nutrition, Rest) with unified 5-bar speed scaling, 5-day Nutrition & linear Dawn Rest penalties, locked Hard/Tiny settings, smooth biome climate & Thermometer, water purification, single Bed checkpoints with co-op rollback, 6-page Survival Guide, Death Memorial, custom statistics, and non-destructive Spectator Ghost View.",
   "authors": [
-    "Custom Babric Mod"
+    "Lorenzo Granado"
   ],
+  "contact": {
+    "homepage": "https://axiomgrid.github.io/harsh-survival-bars-babric-b1.7.3/",
+    "sources": "https://github.com/axiomgrid/harsh-survival-bars-babric-b1.7.3",
+    "issues": "https://github.com/axiomgrid/harsh-survival-bars-babric-b1.7.3/issues"
+  },
   "license": "MIT",
   "icon": "assets/hardcoresurvival/icon.png",
   "environment": "*",

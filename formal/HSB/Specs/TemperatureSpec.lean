@@ -70,4 +70,17 @@ theorem can_drink_water_with_full_hydration_when_overheating (s : GameState)
   unfold canDrinkWater
   simp [hAlive, hFullHyd, hHot]
 
+/-- Two-tailed Temperature wellbeing is symmetric around neutral `10.0` (`100` tenths),
+    and critical shake/warning triggers at `<= 2.0` or `>= 18.0` (exact half of the `<= 4.0` one-tailed threshold). -/
+theorem two_tailed_temperature_symmetry_and_critical_threshold (d temp : Nat)
+    (hd : d ≤ neutralTemp) (hLe : temp ≤ maxBar) :
+    tempWellbeing (neutralTemp - d) = tempWellbeing (neutralTemp + d) ∧
+    (isTempCritical temp = true ↔ temp ≤ 20 ∨ temp ≥ 180) := by
+  refine ⟨?_, ?_⟩
+  · unfold tempWellbeing tempDistFromNeutral neutralTemp maxBar
+    split <;> split <;> omega
+  · unfold isTempCritical tempWellbeing tempDistFromNeutral neutralTemp maxBar
+    simp only [decide_eq_true_eq]
+    split <;> omega
+
 end HSB.Specs.Temperature
